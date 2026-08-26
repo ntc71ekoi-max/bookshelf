@@ -1,0 +1,3306 @@
+<!DOCTYPE html>
+
+<!-- v-chrome-fix-2026-0401-p10b -->
+<!-- AI構造化本棚 トヨタ生産方式 v3 -->
+<html lang="ja"><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="no-cache, no-store, must-revalidate" http-equiv="Cache-Control"/>
+<meta content="no-cache" http-equiv="Pragma"/>
+<meta content="0" http-equiv="Expires"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI構造化本棚｜トヨタ生産方式</title>
+<style>
+:root {
+  --blue:#C0392B; --blue2:#E74C3C;
+  --border:#D0DCE8; --text:#222; --sub:#555;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Arial','Hiragino Sans','Yu Gothic',sans-serif;
+  background:#F0F4F8;color:var(--text);font-size:15px;line-height:1.7;}
+.header{background:var(--blue);color:white;padding:20px 40px 16px;}
+.header .label{font-size:11px;letter-spacing:2px;opacity:.7;margin-bottom:4px;}
+.header h1{font-size:22px;font-weight:bold;margin-bottom:3px;}
+.header .meta{font-size:12px;opacity:.75;}
+.header .hint{margin-top:10px;font-size:13px;opacity:.88;
+  background:rgba(255,255,255,0.12);padding:8px 12px;border-radius:5px;
+  border-left:3px solid rgba(255,255,255,0.4);}
+.nav{background:white;border-bottom:1px solid var(--border);
+  padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;
+  position:sticky;top:0;z-index:100;align-items:center;}
+.nav a{font-size:13px;padding:5px 12px;border-radius:20px;text-decoration:none;
+  border:1px solid var(--border);color:var(--sub);
+  -webkit-tap-highlight-color:transparent;touch-action:auto;}
+.nav a:hover,.nav a:active{background:var(--blue);color:white;border-color:var(--blue);}
+.nav-index-btn{margin-left:auto;background:var(--blue);color:white!important;
+  border-color:var(--blue)!important;font-weight:bold;}
+.main{max-width:960px;margin:0 auto;padding:24px 16px 140px;}
+.chapter{margin-bottom:40px;}
+.chapter-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  padding-bottom:10px;border-bottom:2px solid #ccc;}
+.chapter-num{font-size:11px;font-weight:bold;letter-spacing:1px;
+  padding:3px 10px;border-radius:3px;color:white;}
+.chapter-title{font-size:17px;font-weight:bold;}
+.chapter-sub{font-size:12px;margin-top:2px;color:var(--sub);}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px;}
+.card{background:white;border-radius:8px;border:1px solid var(--border);overflow:hidden;}
+.card-bar{height:3px;}
+.card-head{padding:14px 16px 12px;display:flex;justify-content:space-between;
+  align-items:flex-start;gap:8px;background:white;
+  -webkit-tap-highlight-color:transparent;touch-action:auto;
+  user-select:none;-webkit-user-select:none;}
+.card-title{font-size:14px;font-weight:bold;line-height:1.5;flex:1;}
+.toggle-btn{font-size:20px;color:var(--sub);flex-shrink:0;min-width:28px;text-align:center;}
+.card-summary{font-size:13px;color:var(--sub);line-height:1.65;padding:0 16px 10px;}
+.card-tts{font-size:13px;color:var(--blue2);background:none;
+  border:1px solid var(--border);border-radius:6px;padding:8px 12px;min-height:40px;
+  -webkit-tap-highlight-color:transparent;touch-action:auto;cursor:pointer;}
+.card-detail{display:none;}
+.card.open .card-detail{display:block;}
+.detail-summary{font-size:13px;font-weight:500;padding:10px 16px;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);line-height:1.7;}
+.detail-body{font-size:14px;color:var(--sub);padding:13px 16px 15px;line-height:1.9;}
+.intro-card{background:white;border-radius:8px;border-left:4px solid var(--blue);
+  padding:14px 18px;margin-bottom:24px;}
+.intro-card h2{font-size:14px;color:var(--blue);margin-bottom:8px;font-weight:bold;}
+.intro-card p{font-size:14px;color:var(--sub);line-height:1.9;}
+/* 章カラー */
+.ch0 .card-bar,.ch0_ato .card-bar{background:#4A4A4A;}
+.ch0 .detail-summary,.ch0_ato .detail-summary{background:#F5F5F5;color:#4A4A4A;border-left:4px solid #4A4A4A;}
+.ch0-ato .card-bar{background:#4A4A4A;}
+.ch1 .card-bar{background:#C0392B;} .ch1 .detail-summary{background:#FDECEA;color:#C0392B;border-left:4px solid #C0392B;}
+.ch2 .card-bar{background:#1A5276;} .ch2 .detail-summary{background:#EAF2FB;color:#1A5276;border-left:4px solid #1A5276;}
+.ch3 .card-bar{background:#1A6B3C;} .ch3 .detail-summary{background:#E8F5EE;color:#1A6B3C;border-left:4px solid #1A6B3C;}
+.ch4 .card-bar{background:#7B3200;} .ch4 .detail-summary{background:#FBF0E8;color:#7B3200;border-left:4px solid #7B3200;}
+.ch5 .card-bar{background:#5C2D91;} .ch5 .detail-summary{background:#F2EDF9;color:#5C2D91;border-left:4px solid #5C2D91;}
+.ch_app .card-bar{background:#0B5563;} .ch_app .detail-summary{background:#E0F4F7;color:#0B5563;border-left:4px solid #0B5563;}
+/* INDEX */
+.index-toggle{position:fixed;right:0;top:50%;transform:translateY(-50%);
+  background:var(--blue);color:white;border:none;border-radius:6px 0 0 6px;
+  padding:14px 8px;cursor:pointer;z-index:150;font-size:13px;min-height:80px;
+  writing-mode:vertical-rl;letter-spacing:2px;
+  -webkit-tap-highlight-color:transparent;touch-action:auto;}
+.index-panel{display:none;pointer-events:none;position:fixed;right:0;top:0;
+  width:min(300px,92vw);height:100%;background:white;
+  border-left:2px solid var(--blue);z-index:140;flex-direction:column;}
+.index-panel.open{display:flex;pointer-events:auto;}
+.index-panel-scroll{flex:1;overflow-y:scroll;-webkit-overflow-scrolling:touch;}
+.index-head{background:var(--blue);color:white;padding:12px 16px;
+  display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+.index-head h3{font-size:13px;font-weight:bold;}
+.index-close{background:none;border:none;color:white;font-size:22px;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.index-tabs{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--border);flex-shrink:0;}
+.index-tab{flex:1;min-width:50px;padding:7px 3px;text-align:center;font-size:11px;
+  font-weight:bold;cursor:pointer;color:var(--sub);background:white;border:none;
+  border-bottom:3px solid transparent;
+  -webkit-tap-highlight-color:transparent;touch-action:auto;
+  pointer-events:auto;position:relative;z-index:1;}
+.index-tab.active{color:#333;background:#F8F8F8;}
+.index-ch-panel{display:none;}
+.index-ch-panel.active{display:block;}
+.index-ch-label{padding:7px 14px;font-size:11px;font-weight:bold;
+  letter-spacing:1px;color:white;}
+.index-list{list-style:none;padding:0;margin:0;}
+.index-list li a{display:block;padding:8px 16px 8px 18px;font-size:13px;
+  color:#333;text-decoration:none;border-bottom:1px solid #F0F4F8;line-height:1.4;
+  -webkit-tap-highlight-color:transparent;touch-action:auto;}
+.index-list li a.active{font-weight:bold;border-left:3px solid var(--blue);
+  padding-left:15px;background:#FFF0EE;color:var(--blue);}
+.index-num{font-size:10px;color:#aaa;margin-right:5px;}
+.index-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:139;}
+.index-overlay.show{display:block;}
+/* 読み上げバー */
+.tts-bar{display:flex;position:fixed;pointer-events:none;bottom:-120px;left:0;right:0;background:white;
+  border-top:2px solid var(--blue);padding:8px 16px;
+  flex-wrap:wrap;align-items:center;gap:10px;z-index:200;
+  box-shadow:0 -3px 16px rgba(0,0,0,.12);
+  transition:bottom 0.3s ease;}
+.tts-bar.show{bottom:0;pointer-events:auto;}
+.tts-title{font-size:12px;font-weight:bold;color:var(--blue);flex:1;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.tts-btn{border:none;border-radius:50%;width:42px;height:42px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent;touch-action:auto;}
+.tts-play{background:var(--blue);color:white;}
+.tts-stop-btn{background:#eee;color:#555;}
+.tts-speed{font-size:12px;border:1px solid var(--border);border-radius:4px;padding:4px 8px;background:white;}
+.tts-progress{height:3px;background:var(--border);border-radius:2px;flex:1;min-width:60px;}
+.tts-progress-fill{height:100%;background:var(--blue);border-radius:2px;width:0%;}
+.footer{text-align:center;padding:20px;font-size:12px;color:#999;border-top:1px solid var(--border);}
+.footer a{color:var(--blue2);text-decoration:none;}
+.card.speaking{outline:2px solid var(--blue);outline-offset:2px;}
+
+/* ===== AI書評・自己増殖システム ===== */
+.ai-zone {
+  border-top: 1px dashed #ddd;
+  padding: 12px 16px 14px;
+  background: #fafafa;
+}
+.ai-zone-title {
+  font-size: 11px; font-weight: bold; letter-spacing: 1px;
+  color: #999; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.ai-zone-title::before { content: ''; display:inline-block; width:6px; height:6px; border-radius:50%; background:#ccc; }
+.ai-memo-area {
+  width: 100%; box-sizing: border-box;
+  border: 1px solid #ddd; border-radius: 6px;
+  padding: 8px 10px; font-size: 13px; font-family: inherit;
+  resize: vertical; min-height: 60px; background: white;
+  transition: border-color 0.2s;
+  color: #333;
+}
+.ai-memo-area:focus { outline: none; border-color: var(--blue); }
+.ai-memo-area::placeholder { color: #bbb; }
+.ai-analyze-btn {
+  margin-top: 8px;
+  background: var(--blue); color: white;
+  border: none; border-radius: 6px;
+  padding: 8px 16px; font-size: 13px; font-weight: bold;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  transition: opacity 0.2s;
+}
+.ai-analyze-btn:hover { opacity: 0.85; }
+.ai-analyze-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ai-result-block {
+  margin-top: 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+  display: none;
+}
+.ai-result-block.show { display: block; }
+.ai-result-header {
+  background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%);
+  color: white; font-size: 11px; font-weight: bold;
+  padding: 7px 12px; letter-spacing: 1px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ai-result-body {
+  padding: 12px 14px;
+  background: white;
+  font-size: 13px; line-height: 1.9; color: #333;
+}
+.ai-result-body h4 {
+  font-size: 12px; font-weight: bold; color: var(--blue);
+  margin: 10px 0 4px; letter-spacing: 0.5px;
+}
+.ai-result-body h4:first-child { margin-top: 0; }
+.ai-result-body p { margin: 0 0 6px; }
+.ai-result-body .tag {
+  display: inline-block; background: #f0f4f8;
+  border: 1px solid #dde; border-radius: 20px;
+  padding: 2px 10px; font-size: 11px; color: #555;
+  margin: 2px 3px 2px 0;
+}
+.ai-loading {
+  padding: 16px; text-align: center; color: #999; font-size: 13px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.ai-spinner {
+  width: 16px; height: 16px; border: 2px solid #eee;
+  border-top-color: var(--blue); border-radius: 50%;
+  animation: spin 0.7s linear infinite; flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.ai-saved-badge {
+  display: inline-block; background: #e8f5ee;
+  color: #1A6B3C; border-radius: 4px;
+  padding: 1px 7px; font-size: 11px; margin-left: 8px;
+}
+.ai-history-list { margin-top: 10px; }
+.ai-history-item {
+  border: 1px solid #eee; border-radius: 6px;
+  margin-bottom: 8px; overflow: hidden;
+}
+.ai-history-meta {
+  background: #f5f5f5; padding: 5px 10px;
+  font-size: 11px; color: #888;
+  display: flex; justify-content: space-between;
+}
+.ai-history-content {
+  padding: 8px 10px; font-size: 12px; color: #444; line-height: 1.7;
+  max-height: 80px; overflow: hidden; position: relative;
+}
+.ai-history-content::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 24px; background: linear-gradient(transparent, white);
+}
+.ai-growth-counter {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; color: #888; margin-left: 6px;
+}
+.ai-growth-counter .count {
+  background: var(--blue); color: white;
+  border-radius: 10px; padding: 0 6px; font-size: 10px; font-weight: bold;
+}
+/* 全体書評パネル */
+.global-review-btn {
+  position: fixed; bottom: 70px; right: 16px;
+  background: #1a1a2e; color: white;
+  border: none; border-radius: 50%; width: 52px; height: 52px;
+  font-size: 22px; cursor: pointer; z-index: 190;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  transition: transform 0.2s;
+}
+.global-review-btn:hover { transform: scale(1.1); }
+.global-panel {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0;
+  max-height: 70vh; background: white;
+  border-top: 2px solid #1a1a2e; z-index: 200;
+  flex-direction: column; border-radius: 16px 16px 0 0;
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.15);
+}
+.global-panel.show { display: flex; }
+.global-panel-head {
+  background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%);
+  color: white; padding: 14px 18px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-radius: 16px 16px 0 0; flex-shrink: 0;
+}
+.global-panel-body { padding: 16px; overflow-y: auto; flex: 1; }
+.global-close-btn {
+  background: none; border: none; color: white; font-size: 22px; cursor: pointer;
+}
+.insights-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap: 10px;
+  margin-top: 12px;
+}
+.insight-card {
+  background: #f8f9ff; border: 1px solid #e0e4f0;
+  border-radius: 8px; padding: 12px 14px;
+}
+.insight-card .ic-title { font-size: 12px; font-weight: bold; color: #1a1a2e; margin-bottom: 4px; }
+.insight-card .ic-body { font-size: 12px; color: #555; line-height: 1.7; }
+@media(max-width:600px){
+  .header{padding:14px 16px;}
+  .nav{padding:8px 12px;}
+  .cards{grid-template-columns:1fr;}
+  .tts-title{display:none;}
+}
+
+  .card-back { background:none; border:none; font-size:15px; cursor:pointer;
+    padding:2px 4px; opacity:0.5; flex-shrink:0;
+    -webkit-tap-highlight-color:transparent; touch-action:auto; }
+  .card-back:hover,.card-back:active { opacity:1; }
+
+</style>
+</head>
+<body>
+<button class="index-toggle" id="indexToggle">INDEX</button>
+<div class="index-overlay" id="indexOverlay"></div>
+<div class="index-panel" id="indexPanel">
+<div class="index-head">
+<h3>📖 目次（全98節）</h3>
+<button class="index-close" id="indexClose">×</button>
+</div>
+<div class="index-tabs">
+<button class="index-tab active" data-tab="1" style="border-bottom-color:#4A4A4A">まえがき<br/><small>1節</small></button>
+<button class="index-tab" data-tab="2" style="border-bottom-color:#C0392B">第１章<br/><small>13節</small></button>
+<button class="index-tab" data-tab="3" style="border-bottom-color:#1A5276">第２章<br/><small>38節</small></button>
+<button class="index-tab" data-tab="4" style="border-bottom-color:#1A6B3C">第３章<br/><small>10節</small></button>
+<button class="index-tab" data-tab="5" style="border-bottom-color:#7B3200">第４章<br/><small>8節</small></button>
+<button class="index-tab" data-tab="6" style="border-bottom-color:#5C2D91">第５章<br/><small>3節</small></button>
+<button class="index-tab" data-tab="7" style="border-bottom-color:#0B5563">付録<br/><small>24節</small></button>
+<button class="index-tab" data-tab="8" style="border-bottom-color:#4A4A4A">あとがき<br/><small>1節</small></button>
+</div>
+<div class="index-panel-scroll">
+<div class="index-ch-panel active" id="idx-panel-1">
+<div class="index-ch-label" style="background:#4A4A4A;">まえがき まえがき</div>
+<ul class="index-list">
+<li><a class="" data-close-index="1" href="#sec-0"><span class="index-num">1.</span>まえがきを読む</a></li>
+</ul>
+</div>
+<div class="index-ch-panel" id="idx-panel-2">
+<div class="index-ch-label" style="background:#C0392B;">第１章 ニーズからの出発</div>
+<ul class="index-list">
+<li><a data-close-index="1" href="#sec-1"><span class="index-num">1.</span>オイル・ショックで目が覚めた</a></li>
+<li><a class="active" data-close-index="1" href="#sec-2"><span class="index-num">2.</span>「低成長」は恐い</a></li>
+<li><a data-close-index="1" href="#sec-3"><span class="index-num">3.</span>「アメリカに追いつけ」</a></li>
+<li><a data-close-index="1" href="#sec-4"><span class="index-num">4.</span>トヨタ生産方式の2本柱</a></li>
+<li><a data-close-index="1" href="#sec-5"><span class="index-num">5.</span>脱常識をはたらかす</a></li>
+<li><a data-close-index="1" href="#sec-6"><span class="index-num">6.</span>機械に人間の知恵を授ける</a></li>
+<li><a data-close-index="1" href="#sec-7"><span class="index-num">7.</span>個人技とチーム・プレーの相乗効果</a></li>
+<li><a data-close-index="1" href="#sec-8"><span class="index-num">8.</span>原価低減が目的</a></li>
+<li><a data-close-index="1" href="#sec-9"><span class="index-num">9.</span>日本企業の錯覚</a></li>
+<li><a data-close-index="1" href="#sec-10"><span class="index-num">10.</span>生産の流れをつくる</a></li>
+<li><a data-close-index="1" href="#sec-11"><span class="index-num">11.</span>「でかんしょ」生産にまいった！</a></li>
+<li><a data-close-index="1" href="#sec-12"><span class="index-num">12.</span>初めにニーズありき</a></li>
+<li><a data-close-index="1" href="#sec-13"><span class="index-num">13.</span>意識改革が不可欠</a></li>
+</ul>
+</div>
+<div class="index-ch-panel" id="idx-panel-3">
+<div class="index-ch-label" style="background:#1A5276;">第２章 トヨタ生産方式の展開</div>
+<ul class="index-list">
+<li><a data-close-index="1" href="#sec-14"><span class="index-num">1.</span>「なぜ」を5回繰り返すことができるか</a></li>
+<li><a data-close-index="1" href="#sec-15"><span class="index-num">2.</span>ムダの徹底分析</a></li>
+<li><a data-close-index="1" href="#sec-16"><span class="index-num">3.</span>私の現場主義</a></li>
+<li><a data-close-index="1" href="#sec-17"><span class="index-num">4.</span>自らの手で標準作業を書いてみよ！</a></li>
+<li><a data-close-index="1" href="#sec-18"><span class="index-num">5.</span>チーム・ワークこそすべて</a></li>
+<li><a data-close-index="1" href="#sec-19"><span class="index-num">6.</span>バトン・タッチの妙</a></li>
+<li><a data-close-index="1" href="#sec-20"><span class="index-num">7.</span>スーパーマーケットからヒント</a></li>
+<li><a data-close-index="1" href="#sec-21"><span class="index-num">8.</span>「かんばん」とは何か</a></li>
+<li><a data-close-index="1" href="#sec-22"><span class="index-num">9.</span>生兵法は大怪我のもと</a></li>
+<li><a data-close-index="1" href="#sec-23"><span class="index-num">10.</span>逆常識を常識化する才気と胆力</a></li>
+<li><a data-close-index="1" href="#sec-24"><span class="index-num">11.</span>「流れをつくる」のが基礎条件</a></li>
+<li><a data-close-index="1" href="#sec-25"><span class="index-num">12.</span>権限を活用してハッパをかける</a></li>
+<li><a data-close-index="1" href="#sec-26"><span class="index-num">13.</span>山を低く谷を浅く</a></li>
+<li><a data-close-index="1" href="#sec-27"><span class="index-num">14.</span>「平準化」に挑む</a></li>
+<li><a data-close-index="1" href="#sec-28"><span class="index-num">15.</span>「平準化」と「多様化」</a></li>
+<li><a data-close-index="1" href="#sec-29"><span class="index-num">16.</span>改善を促進する「かんばん」</a></li>
+<li><a data-close-index="1" href="#sec-30"><span class="index-num">17.</span>台車とコンビを組む「かんばん」</a></li>
+<li><a data-close-index="1" href="#sec-31"><span class="index-num">18.</span>「かんばん」の弾力性</a></li>
+<li><a data-close-index="1" href="#sec-32"><span class="index-num">19.</span>企業体に自律神経を</a></li>
+<li><a data-close-index="1" href="#sec-33"><span class="index-num">20.</span>必要なときに必要な情報を</a></li>
+<li><a data-close-index="1" href="#sec-34"><span class="index-num">21.</span>トヨタ式情報システム</a></li>
+<li><a data-close-index="1" href="#sec-35"><span class="index-num">22.</span>微調整のはたらき</a></li>
+<li><a data-close-index="1" href="#sec-36"><span class="index-num">23.</span>変化への対応</a></li>
+<li><a data-close-index="1" href="#sec-37"><span class="index-num">24.</span>真の経済性とは何か</a></li>
+<li><a data-close-index="1" href="#sec-38"><span class="index-num">25.</span>再びムダの悪を問う</a></li>
+<li><a data-close-index="1" href="#sec-39"><span class="index-num">26.</span>"余力"を生み出せ</a></li>
+<li><a data-close-index="1" href="#sec-40"><span class="index-num">27.</span>「認識」することの意味</a></li>
+<li><a data-close-index="1" href="#sec-41"><span class="index-num">28.</span>フルワーク・システムで武装</a></li>
+<li><a data-close-index="1" href="#sec-42"><span class="index-num">29.</span>虚勢は張らない</a></li>
+<li><a data-close-index="1" href="#sec-43"><span class="index-num">30.</span>｢必要数｣こそオールマイティ</a></li>
+<li><a data-close-index="1" href="#sec-44"><span class="index-num">31.</span>兎と亀</a></li>
+<li><a data-close-index="1" href="#sec-45"><span class="index-num">32.</span>年功の設備を大切に</a></li>
+<li><a data-close-index="1" href="#sec-46"><span class="index-num">33.</span>現実を直視すれば</a></li>
+<li><a data-close-index="1" href="#sec-47"><span class="index-num">34.</span>０．１人も1人である</a></li>
+<li><a data-close-index="1" href="#sec-48"><span class="index-num">35.</span>忍術の経営</a></li>
+<li><a data-close-index="1" href="#sec-49"><span class="index-num">36.</span>「術」には行動が必要</a></li>
+<li><a data-close-index="1" href="#sec-50"><span class="index-num">37.</span>「もうけるIE」の提唱</a></li>
+<li><a data-close-index="1" href="#sec-51"><span class="index-num">38.</span>低成長経済に生き抜く</a></li>
+</ul>
+</div>
+<div class="index-ch-panel" id="idx-panel-4">
+<div class="index-ch-label" style="background:#1A6B3C;">第３章 トヨタ生産方式の系譜</div>
+<ul class="index-list">
+<li><a data-close-index="1" href="#sec-52"><span class="index-num">1.</span>普遍の世界が身近にあった！</a></li>
+<li><a data-close-index="1" href="#sec-53"><span class="index-num">2.</span>二人の傑物</a></li>
+<li><a data-close-index="1" href="#sec-54"><span class="index-num">3.</span>負けじ魂に学ぶ</a></li>
+<li><a data-close-index="1" href="#sec-55"><span class="index-num">4.</span>科学性と合理性のトヨタイズム</a></li>
+<li><a data-close-index="1" href="#sec-56"><span class="index-num">5.</span>工場はバラックでも良い機械を</a></li>
+<li><a data-close-index="1" href="#sec-57"><span class="index-num">6.</span>日本式製造方法の追求</a></li>
+<li><a data-close-index="1" href="#sec-58"><span class="index-num">7.</span>価値ある商品づくり</a></li>
+<li><a data-close-index="1" href="#sec-59"><span class="index-num">8.</span>大局観と詰め</a></li>
+<li><a data-close-index="1" href="#sec-60"><span class="index-num">9.</span>日本のオリジナルを求めて</a></li>
+<li><a data-close-index="1" href="#sec-61"><span class="index-num">10.</span>弁証法的な発展をみる</a></li>
+</ul>
+</div>
+<div class="index-ch-panel" id="idx-panel-5">
+<div class="index-ch-label" style="background:#7B3200;">第４章 フォード・システムの真意</div>
+<ul class="index-list">
+<li><a data-close-index="1" href="#sec-62"><span class="index-num">1.</span>フォード式とトヨタ式</a></li>
+<li><a data-close-index="1" href="#sec-63"><span class="index-num">2.</span>ロットは小さく、段取り替えをすみやかに</a></li>
+<li><a data-close-index="1" href="#sec-64"><span class="index-num">3.</span>ヘンリー・フォード1世の先見性</a></li>
+<li><a data-close-index="1" href="#sec-65"><span class="index-num">4.</span>「標準」とは自らつくり出すもの</a></li>
+<li><a data-close-index="1" href="#sec-66"><span class="index-num">5.</span>治療より予防</a></li>
+<li><a data-close-index="1" href="#sec-67"><span class="index-num">6.</span>フォードの後にフォードなし</a></li>
+<li><a data-close-index="1" href="#sec-68"><span class="index-num">7.</span>逆転の発想と企業家精神と</a></li>
+<li><a data-close-index="1" href="#sec-69"><span class="index-num">8.</span>量とスピードからの脱却</a></li>
+</ul>
+</div>
+<div class="index-ch-panel" id="idx-panel-6">
+<div class="index-ch-label" style="background:#5C2D91;">第５章 低成長時代を生き抜く</div>
+<ul class="index-list">
+<li><a data-close-index="1" href="#sec-70"><span class="index-num">1.</span>昭和30年代の後半から日本は世界でも希有な高度経済成長の時代に入っていく。</a></li>
+<li><a data-close-index="1" href="#sec-71"><span class="index-num">2.</span>低成長時代に生産性をあげるには</a></li>
+<li><a data-close-index="1" href="#sec-72"><span class="index-num">3.</span>古人の柔軟な頭に学ぶ</a></li>
+</ul>
+</div>
+<div class="index-ch-panel" id="idx-panel-7">
+<div class="index-ch-label" style="background:#0B5563;">付録 主要用語辞典</div>
+<ul class="index-list">
+<li><a data-close-index="1" href="#sec-73"><span class="index-num">1.</span>トヨタ生産方式</a></li>
+<li><a data-close-index="1" href="#sec-74"><span class="index-num">2.</span>ジャスト・イン・タイム</a></li>
+<li><a data-close-index="1" href="#sec-75"><span class="index-num">3.</span>自働化</a></li>
+<li><a data-close-index="1" href="#sec-76"><span class="index-num">4.</span>目で見る管理</a></li>
+<li><a data-close-index="1" href="#sec-77"><span class="index-num">5.</span>アンドン</a></li>
+<li><a data-close-index="1" href="#sec-78"><span class="index-num">6.</span>かんばん</a></li>
+<li><a data-close-index="1" href="#sec-79"><span class="index-num">7.</span>５Ｗ１Ｈを自らに問え！</a></li>
+<li><a data-close-index="1" href="#sec-80"><span class="index-num">8.</span>「原因」より「真因」</a></li>
+<li><a data-close-index="1" href="#sec-81"><span class="index-num">9.</span>「省力化」→「省人化」→「少人化」</a></li>
+<li><a data-close-index="1" href="#sec-82"><span class="index-num">10.</span>「動き」を「働き」にする</a></li>
+<li><a data-close-index="1" href="#sec-83"><span class="index-num">11.</span>ムダを認識し撲滅する</a></li>
+<li><a data-close-index="1" href="#sec-84"><span class="index-num">12.</span>バカヨケ</a></li>
+<li><a data-close-index="1" href="#sec-85"><span class="index-num">13.</span>標準作業の徹底</a></li>
+<li><a data-close-index="1" href="#sec-86"><span class="index-num">14.</span>「流れ作業」と「流し作業」</a></li>
+<li><a data-close-index="1" href="#sec-87"><span class="index-num">15.</span>多工程持ち</a></li>
+<li><a data-close-index="1" href="#sec-88"><span class="index-num">16.</span>バトンタッチ・ゾーンをつくれ！</a></li>
+<li><a data-close-index="1" href="#sec-89"><span class="index-num">17.</span>離れ小島をつくらない</a></li>
+<li><a data-close-index="1" href="#sec-90"><span class="index-num">18.</span>生産の平準化</a></li>
+<li><a data-close-index="1" href="#sec-91"><span class="index-num">19.</span>ロットを小さく、段取り替えをすみやかに</a></li>
+<li><a data-close-index="1" href="#sec-92"><span class="index-num">20.</span>ライン・ストップを恐れるな！</a></li>
+<li><a data-close-index="1" href="#sec-93"><span class="index-num">21.</span>必要数＝生産量</a></li>
+<li><a data-close-index="1" href="#sec-94"><span class="index-num">22.</span>稼動率と可動率</a></li>
+<li><a data-close-index="1" href="#sec-95"><span class="index-num">23.</span>作業改善から設備改善へ</a></li>
+<li><a data-close-index="1" href="#sec-96"><span class="index-num">24.</span>もうけるＩＥ</a></li>
+</ul>
+</div>
+<div class="index-ch-panel" id="idx-panel-8">
+<div class="index-ch-label" style="background:#4A4A4A;">あとがき あとがき</div>
+<ul class="index-list">
+<li><a data-close-index="1" href="#sec-97"><span class="index-num">1.</span>あとがきを読む</a></li>
+</ul>
+</div>
+</div><!-- /.index-panel-scroll -->
+</div><!-- /.index-panel -->
+<div class="header">
+<div class="label">AI構造化本棚</div>
+<h1>トヨタ生産方式</h1>
+<div class="meta">大野耐一 著（ダイヤモンド社、昭和53年）｜まえがき・全5章・付録・あとがき AI要約付き</div>
+<div class="hint">カードをタップで詳細展開 ▶ 読み上げ対応 📖 右端INDEXで節ジャンプ</div>
+<div style="margin-top:10px;font-size:11px;opacity:.7;letter-spacing:1px;">⚡ POWERED BY CLAUDE（Anthropic）</div>
+</div>
+<nav class="nav">
+<a href="#ch0">まえがき</a>
+<a href="#ch1">第１章</a>
+<a href="#ch2">第２章</a>
+<a href="#ch3">第３章</a>
+<a href="#ch4">第４章</a>
+<a href="#ch5">第５章</a>
+<a class="nav-index-btn" href="#" id="navIndexBtn">📖 目次</a>
+</nav>
+<div class="main">
+<div class="intro-card">
+<h2>本書について</h2>
+<p>トヨタ生産方式（TPS）の生みの親・大野耐一が自ら語る、まえがき〜全5章〜付録・あとがきの完全収録版。ジャスト・イン・タイムと自働化という二本柱の思想と実践、TPSの系譜、フォードシステムとの比較、低成長時代への処方箋を全98節で収録。</p>
+</div>
+<div class="chapter ch0" id="ch0">
+<div class="chapter-header">
+<span class="chapter-num" style="background:#4A4A4A;">まえがき</span>
+<div>
+<div class="chapter-title">まえがき</div>
+<div class="chapter-sub">著者・大野耐一 自身の言葉でTPSの本質を語る（1節）</div>
+</div>
+</div>
+<div class="cards">
+<div class="card ch0" id="sec-0">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">まえがきを読む</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">TPSが注目されたのはオイル・ショックがきっかけだが、本質は多種少量生産という宿命の中からムダを徹底排除する生産システムの確立にある。「かんばん」は手段であり、TPS＝かんばんという短絡は誤解である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="0">🔊 この節を読む</button>
+<button class="card-tts" data-readall="0" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">TPSが注目されたのはオイル・ショックがきっかけだが、本質は多種少量生産という宿命の中からムダを徹底排除する生産システムの確立にある。「かんばん」は手段であり、TPS＝かんばんという短絡は誤解である。</div>
+<div class="detail-body">本書は、トヨタ生産方式が注目されるようになった経緯から説き起こされている。昭和48年秋のオイル・ショック後の低成長期に、トヨタの業績が他社に比べて相対的に強かったことで、その生産方式が改めて注目されるようになったという。トヨタ生産方式は、戦後日本の自動車工業が背負っていた「多種少量生産」という市場条件の中から生まれてきたものであり、目的はあらゆる種類のムダを徹底的に排除して生産効率を高めることにある。「かんばん方式」という言葉だけが独り歩きし、トヨタ生産方式＝かんばん方式という誤解が広まっていることに、著者は懸念を示している。下請け企業への圧迫によって親企業が利益を上げるような発想とは、まったく相容れないものであるとも強調されている。</div>
+<div class="ai-zone" id="ai-zone-0">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-0">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-0" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('0')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-0"></div>
+<div class="ai-history-list" id="history-0"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="chapter ch1" id="ch1">
+<div class="chapter-header">
+<span class="chapter-num" style="background:#C0392B;">第１章</span>
+<div>
+<div class="chapter-title">ニーズからの出発</div>
+<div class="chapter-sub">多種少量生産という宿命からTPSは生まれた（13節）</div>
+</div>
+</div>
+<div class="cards">
+<div class="card ch1" id="sec-1">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">オイル・ショックで目が覚めた</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">オイル・ショック後にトヨタの強さが際立った。高度成長期のアメリカ式量産方式が通用しなくなり、多種少量でも安くつくる日本式生産システムの優位性が証明された。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="1">🔊 この節を読む</button>
+<button class="card-tts" data-readall="1" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">オイル・ショック後にトヨタの強さが際立った。高度成長期のアメリカ式量産方式が通用しなくなり、多種少量でも安くつくる日本式生産システムの優位性が証明された。</div>
+<div class="detail-body">1973年のオイルショック後、日本経済がゼロ成長に落ち込む中、トヨタの業績は相対的に強さを見せた。それまでの高度経済成長期には、大量生産を前提とするアメリカ式の生産方式でも通用していたが、成長率が低下するとその方式は立ち行かなくなる。戦後の昭和25年ごろから、日本企業には「多種少量生産でどう原価を下げるか」という独自の課題があり、それに応える形で生まれたのがトヨタ生産方式である、と説明されている。</div>
+<div class="ai-zone" id="ai-zone-1">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-1">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-1" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('1')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-1"></div>
+<div class="ai-history-list" id="history-1"></div>
+</div>
+</div>
+</div> <div class="card ch1" id="sec-2">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「低成長」は恐い</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">量産効果（マクシー・シルバーストーン曲線）への依存が終わった。ロットを大きくして量産効果を狙う生産方式が通用しない時代に入り、それ自体があらゆるムダを生み出している。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="2">🔊 この節を読む</button>
+<button class="card-tts" data-readall="2" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">量産効果（マクシー・シルバーストーン曲線）への依存が終わった。ロットを大きくして量産効果を狙う生産方式が通用しない時代に入り、それ自体があらゆるムダを生み出している。</div>
+<div class="detail-body">「量産効果」と呼ばれる、生産量が増えるほどコストが下がるという原理は、高度成長期には強く実証され、業界関係者の常識として定着していた。しかし、ロットを大きくして量産効果を狙う生産方式は、成長が止まった時代にはもはや通用しない。それどころか、量産効果を追い求める発想そのものが、様々なムダを生み出す要因になっている、と指摘されている。</div>
+<div class="ai-zone" id="ai-zone-2">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-2">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-2" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('2')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-2"></div>
+<div class="ai-history-list" id="history-2"></div>
+</div>
+</div>
+</div> <div class="card ch1" id="sec-3">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「アメリカに追いつけ」</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">1対9という生産性格差を埋めるには、日本人が無意識にやっている「ムダ」をなくすだけでよい——大野耐一はそう看破した。100人の仕事を10人でやる発想の転換が出発点。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="3">🔊 この節を読む</button>
+<button class="card-tts" data-readall="3" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">1対9という生産性格差を埋めるには、日本人が無意識にやっている「ムダ」をなくすだけでよい——大野耐一はそう看破した。100人の仕事を10人でやる発想の転換が出発点。</div>
+<div class="detail-body">終戦直後の昭和20年、当時の社長が「3年でアメリカに追いつけ」と号令をかけたという。当時、日米の生産性の差はおよそ9倍あったとされ、3年でそれに追いつくのは容易ではない目標だった。著者は、日本人が何か大きなムダをしているに違いないと考え、そのムダをなくすだけで生産性は大きく向上するはずだと捉えた、と述べている。</div>
+<div class="ai-zone" id="ai-zone-3">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-3">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-3" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('3')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-3"></div>
+<div class="ai-history-list" id="history-3"></div>
+</div>
+</div>
+</div> <div class="card ch1" id="sec-4">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">トヨタ生産方式の2本柱</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">TPSの2本柱は「ジャスト・イン・タイム」と「自働化」。必要なものを必要なときに必要なだけ——在庫をゼロに近づけ、機械に良否判断をさせることで人と設備の無駄を極限まで削る。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="4">🔊 この節を読む</button>
+<button class="card-tts" data-readall="4" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">TPSの2本柱は「ジャスト・イン・タイム」と「自働化」。必要なものを必要なときに必要なだけ——在庫をゼロに近づけ、機械に良否判断をさせることで人と設備の無駄を極限まで削る。</div>
+<div class="detail-body">トヨタ生産方式の基本思想は「徹底したムダの排除」であり、それを支える2本の柱として「ジャスト・イン・タイム」と「自働化」が挙げられている。ジャスト・イン・タイムとは、必要な部品が、必要なときに、必要なだけ、生産ラインのわきに届く状態を指し、在庫をゼロに近づけることを目指す考え方である。ただし、何千もの部品からなる自動車の生産計画すべてを、この状態に揃えることは容易ではないとも述べられている。</div>
+<div class="ai-zone" id="ai-zone-4">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-4">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-4" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('4')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-4"></div>
+<div class="ai-history-list" id="history-4"></div>
+</div>
+</div>
+</div> <div class="card ch1" id="sec-5">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">脱常識をはたらかす</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「後工程が前工程に引き取りに行く」という発想の逆転が「かんばん」を生んだ。従来の計画指示型を廃し、現場間の情報を可視化することで生産量をコントロールする。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="5">🔊 この節を読む</button>
+<button class="card-tts" data-readall="5" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「後工程が前工程に引き取りに行く」という発想の逆転が「かんばん」を生んだ。従来の計画指示型を廃し、現場間の情報を可視化することで生産量をコントロールする。</div>
+<div class="detail-body">生産の流れを従来とは逆向きに考え、「後工程が前工程に、必要なものを必要なときに必要なだけ引き取りに行く」という発想が示されている。前工程は引き取られた分だけをつくればよく、工程間で必要な情報を伝える手段として使われたのが「かんばん」である。最終的には、製造工程の最後にあたる総組立ラインだけに生産計画を示せばよいという仕組みへと発展した。</div>
+<div class="ai-zone" id="ai-zone-5">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-5">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-5" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('5')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-5"></div>
+<div class="ai-history-list" id="history-5"></div>
+</div>
+</div>
+</div> <div class="card ch1" id="sec-6">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">機械に人間の知恵を授ける</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「ニンベンのある自働化」——豊田佐吉の自働織機に源を持つ思想。機械に異常検知と自動停止をビルトインすることで、不良品ゼロと省人化を同時に実現する。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="6">🔊 この節を読む</button>
+<button class="card-tts" data-readall="6" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「ニンベンのある自働化」——豊田佐吉の自働織機に源を持つ思想。機械に異常検知と自動停止をビルトインすることで、不良品ゼロと省人化を同時に実現する。</div>
+<div class="detail-body">「ニンベンのある自働化」という発想は、創業者一族の一人が発明した自動織機に由来する。この織機は、糸が切れるなどの異常が起きると自動的に停止する仕組みを持っていた。この考え方を機械だけでなく作業ラインにも広げ、異常が発生した際には作業者自身がラインを止める体制を徹底することで、不良品の発生を防ぎ、同時に人員の効率化にもつなげたと説明されている。</div>
+<div class="ai-zone" id="ai-zone-6">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-6">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-6" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('6')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-6"></div>
+<div class="ai-history-list" id="history-6"></div>
+</div>
+</div>
+</div> <div class="card ch1" id="sec-7">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">個人技とチーム・プレーの相乗効果</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">JITとは連携プレー、自働化とは個人技の向上。両者の組み合わせで「目で見る管理」が徹底され、現場の弱点が浮き彫りになり、即座に改善できる体制が整う。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="7">🔊 この節を読む</button>
+<button class="card-tts" data-readall="7" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">JITとは連携プレー、自働化とは個人技の向上。両者の組み合わせで「目で見る管理」が徹底され、現場の弱点が浮き彫りになり、即座に改善できる体制が整う。</div>
+<div class="detail-body">ジャスト・イン・タイムとチームプレー、自働化とは個人の技量向上に例えられている。両方が組み合わさることで、生産現場全体の弱点が見えるようになり、直ちに改善策を講じることができるようになる、という考え方が示されている。</div>
+<div class="ai-zone" id="ai-zone-7">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-7">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-7" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('7')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-7"></div>
+<div class="ai-history-list" id="history-7"></div>
+</div>
+</div>
+</div> <div class="card ch1" id="sec-8">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">原価低減が目的</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">原価低減こそ至上命令。「かかった原価＋利潤＝価格」という原価主義を否定し、市場価格から逆算する。ムダ排除だけが真の原価低減手段である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="8">🔊 この節を読む</button>
+<button class="card-tts" data-readall="8" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">原価低減こそ至上命令。「かかった原価＋利潤＝価格」という原価主義を否定し、市場価格から逆算する。ムダ排除だけが真の原価低減手段である。</div>
+<div class="detail-body">企業が効率を追求する根本的な理由は「原価の低減」にあるとされる。かかった原価に利益を上乗せして値段を決める「原価主義」の発想は、結局そのツケを消費者に回すことになる。むしろ、市場が認める価格から逆算して原価を下げていく発想への転換こそが、自由競争市場で生き残るために不可欠だと説かれている。</div>
+<div class="ai-zone" id="ai-zone-8">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-8">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-8" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('8')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-8"></div>
+<div class="ai-history-list" id="history-8"></div>
+</div>
+</div>
+</div> <div class="card ch1" id="sec-9">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">日本企業の錯覚</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">アメリカは職能別組合で量産でしかコストを下げられない。日本では多能工化が可能であり、それこそが1人多台持ちと生産の流れを実現する鍵だった。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="9">🔊 この節を読む</button>
+<button class="card-tts" data-readall="9" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">アメリカは職能別組合で量産でしかコストを下げられない。日本では多能工化が可能であり、それこそが1人多台持ちと生産の流れを実現する鍵だった。</div>
+<div class="detail-body">アメリカでは職能別組合の制約により、旋盤工は旋盤しか扱わないといった分業体制が一般的で、コストダウンは量産によってしか実現できなかった。一方、日本では一人の作業者が複数の機械・複数の工程を担当する「多能工化」が可能であり、これがアメリカとは異なる生産方式を模索する出発点になった、と述べられている。</div>
+<div class="ai-zone" id="ai-zone-9">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-9">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-9" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('9')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-9"></div>
+<div class="ai-history-list" id="history-9"></div>
+</div>
+</div>
+</div> <div class="card ch1" id="sec-10">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">生産の流れをつくる</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">機械を工程順に並べ替え、1個流しで生産の流れをつくる試みは抵抗だらけだった。しかし朝鮮戦争特需を機に実行し、多能工化と生産フローの原型を確立した。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="10">🔊 この節を読む</button>
+<button class="card-tts" data-readall="10" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">機械を工程順に並べ替え、1個流しで生産の流れをつくる試みは抵抗だらけだった。しかし朝鮮戦争特需を機に実行し、多能工化と生産フローの原型を確立した。</div>
+<div class="detail-body">機械の配置を工程の順番通りに並べ替え、1個ずつ加工していく「流れ」をつくる試みが紹介されている。当初は現場から強い抵抗を受けたが、朝鮮戦争特需による増産の必要性を機に実行に移された。多能工としての働き方が求められることへの抵抗や、機械の仕様上の課題など、多くの困難があったことも記されている。</div>
+<div class="ai-zone" id="ai-zone-10">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-10">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-10" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('10')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-10"></div>
+<div class="ai-history-list" id="history-10"></div>
+</div>
+</div>
+</div> <div class="card ch1" id="sec-11">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「でかんしょ」生産にまいった！</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">月末に部品が集まり月末に組み立てが集中する「でかんしょ生産」。平準化・平均化こそ解決策であり、まず内部から、次に協力会社との連携で山谷をなくしていった。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="11">🔊 この節を読む</button>
+<button class="card-tts" data-readall="11" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">月末に部品が集まり月末に組み立てが集中する「でかんしょ生産」。平準化・平均化こそ解決策であり、まず内部から、次に協力会社との連携で山谷をなくしていった。</div>
+<div class="detail-body">月の前半には作業が進まず、月末に部品や組み立てが集中してしまう非効率な状態が、当時「でかんしょ生産」と呼ばれていたという。著者はまず社内から、この生産の集中を平準化・平均化する取り組みを始め、その後、協力企業にも積極的に働きかけて理解と協力を求めていった。</div>
+<div class="ai-zone" id="ai-zone-11">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-11">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-11" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('11')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-11"></div>
+<div class="ai-history-list" id="history-11"></div>
+</div>
+</div>
+</div> <div class="card ch1" id="sec-12">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">初めにニーズありき</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">ニーズは待っていても生まれない——自らぎりぎりの状況に追い込んでつかみ取るもの。低成長下での真のニーズは「量が増えなくとも生産性を上げること」であった。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="12">🔊 この節を読む</button>
+<button class="card-tts" data-readall="12" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">ニーズは待っていても生まれない——自らぎりぎりの状況に追い込んでつかみ取るもの。低成長下での真のニーズは「量が増えなくとも生産性を上げること」であった。</div>
+<div class="detail-body">ニーズとは待っていて生まれるものではなく、自らつかみ取りに行くべきものだと説かれている。作業者一人一人が幅広い技術を身につけ、生産現場全体の仕組みづくりに参画することが、働きがいにもつながる。低成長下における企業の最大のニーズは「量が増えなくても生産性を上げる方法」だと位置づけられている。</div>
+<div class="ai-zone" id="ai-zone-12">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-12">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-12" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('12')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-12"></div>
+<div class="ai-history-list" id="history-12"></div>
+</div>
+</div>
+</div> <div class="card ch1" id="sec-13">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">意識改革が不可欠</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">農耕民族的な「つくりだめ・買いだめ」心理を脱し、狩猟民族的に「必要なものを必要なときに調達する」勇気を持つこと——これがTPSの精神的基盤である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="13">🔊 この節を読む</button>
+<button class="card-tts" data-readall="13" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">農耕民族的な「つくりだめ・買いだめ」心理を脱し、狩猟民族的に「必要なものを必要なときに調達する」勇気を持つこと——これがTPSの精神的基盤である。</div>
+<div class="detail-body">オイルショックの際、物資が十分にあるにもかかわらず人々がティッシュペーパーや洗剤を買いだめした行動を、著者は「農耕民族的な買いだめ心理」と表現している。これに対し、必要なものを必要なときにだけ調達する「狩猟民族」的な発想への転換こそが、低成長時代を生き抜くために欠かせないと説かれている。</div>
+<div class="ai-zone" id="ai-zone-13">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-13">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-13" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('13')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-13"></div>
+<div class="ai-history-list" id="history-13"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="chapter ch2" id="ch2">
+<div class="chapter-header">
+<span class="chapter-num" style="background:#1A5276;">第２章</span>
+<div>
+<div class="chapter-title">トヨタ生産方式の展開</div>
+<div class="chapter-sub">かんばん・平準化・自働化の全貌（38節）</div>
+</div>
+</div>
+<div class="cards">
+<div class="card ch2" id="sec-14">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「なぜ」を5回繰り返すことができるか</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「なぜ」を5回繰り返すことで、表面的な症状でなく根本原因にたどり着ける。ヒューズ切れという現象の奥に、ストレーナー未設置という真因が潜んでいた。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="14">🔊 この節を読む</button>
+<button class="card-tts" data-readall="14" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「なぜ」を5回繰り返すことで、表面的な症状でなく根本原因にたどり着ける。ヒューズ切れという現象の奥に、ストレーナー未設置という真因が潜んでいた。</div>
+<div class="detail-body">機械が停止した際、その原因を「なぜ」と5回問い直すことで、ヒューズが切れたという表面的な現象の奥にある、部品の摩耗という真の原因にたどり着けるという例が示されている。この「なぜ」を繰り返す思考法によって、物事の因果関係や本当の原因を突き止めることができると説かれている。</div>
+<div class="ai-zone" id="ai-zone-14">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-14">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-14" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('14')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-14"></div>
+<div class="ai-history-list" id="history-14"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-15">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">ムダの徹底分析</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">ムダとは「原価のみを高める」生産要素であり、7種類に分類される。真の能率向上とは必要数だけをつくることであり、つくり過ぎは最大の悪性ムダである。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="15">🔊 この節を読む</button>
+<button class="card-tts" data-readall="15" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">ムダとは「原価のみを高める」生産要素であり、7種類に分類される。真の能率向上とは必要数だけをつくることであり、つくり過ぎは最大の悪性ムダである。</div>
+<div class="detail-body">ムダを徹底的に排除するための基本的な考え方が説明されている。能率の向上は原価低減に結びついて初めて意味を持ち、必要なものだけを最小の人数でつくることが目指される。ムダは、つくり過ぎ・手待ち・運搬・加工そのもの・在庫・動作・不良品づくりの7種類に分類されている。</div>
+<div class="ai-zone" id="ai-zone-15">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-15">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-15" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('15')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-15"></div>
+<div class="ai-history-list" id="history-15"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-16">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">私の現場主義</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">経営の知恵は副社長室でなく現場にある。標準作業は机上でなく現場で繰り返し手直しして完成させるものであり、「目で見る管理」が現場を支配する。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="16">🔊 この節を読む</button>
+<button class="card-tts" data-readall="16" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">経営の知恵は副社長室でなく現場にある。標準作業は机上でなく現場で繰り返し手直しして完成させるものであり、「目で見る管理」が現場を支配する。</div>
+<div class="detail-body">副社長室で考え込むよりも、生産管理部の現場に席を置くほうが、生きた経営情報が入りやすく、良い刺激も得られると述べられている。標準作業は机上で考えるものではなく、現場で何度も手直しをしながらつくり上げるものであるとされ、現場には「目で見る管理」が徹底されている様子が描かれている。</div>
+<div class="ai-zone" id="ai-zone-16">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-16">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-16" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('16')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-16"></div>
+<div class="ai-history-list" id="history-16"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-17">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">自らの手で標準作業を書いてみよ！</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">標準作業の3要素はサイクルタイム・作業順序・標準手持ち。物と機械と人の働きを最も有効に組み合わせた標準作業表こそ、現場の「縁の下の力持ち」である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="17">🔊 この節を読む</button>
+<button class="card-tts" data-readall="17" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">標準作業の3要素はサイクルタイム・作業順序・標準手持ち。物と機械と人の働きを最も有効に組み合わせた標準作業表こそ、現場の「縁の下の力持ち」である。</div>
+<div class="detail-body">標準作業には、サイクル・タイム（1個・1台あたりの所要時間）、作業順序、標準手持ち（工程内に必要な仕掛品）という3つの要素があると説明されている。標準作業表は、現場を支える縁の下の力持ちであり、物・機械・人の働きを最も有効に組み合わせることが肝要だとされている。</div>
+<div class="ai-zone" id="ai-zone-17">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-17">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-17" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('17')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-17"></div>
+<div class="ai-history-list" id="history-17"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-18">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">チーム・ワークこそすべて</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">チームワークでは少人数のほうが勝つ場合がある。責任制を設けるだけでうまくいくわけでなく、構成員の真の協力が組織の力を引き出す。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="18">🔊 この節を読む</button>
+<button class="card-tts" data-readall="18" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">チームワークでは少人数のほうが勝つ場合がある。責任制を設けるだけでうまくいくわけでなく、構成員の真の協力が組織の力を引き出す。</div>
+<div class="detail-body">チームワークなど様々な要因が絡むと、かえって少人数のほうが良い結果を出すことがあると述べられている。単に責任制度を導入しただけではうまくいくとは限らない、という指摘がなされている。</div>
+<div class="ai-zone" id="ai-zone-18">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-18">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-18" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('18')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-18"></div>
+<div class="ai-history-list" id="history-18"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-19">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">バトン・タッチの妙</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">リレーのバトンタッチ式「助け合い運動」が、能力の不揃いなチームを機能させる。訓練を耐え抜く根性こそが、スポーツと仕事に共通する勝利の道である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="19">🔊 この節を読む</button>
+<button class="card-tts" data-readall="19" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">リレーのバトンタッチ式「助け合い運動」が、能力の不揃いなチームを機能させる。訓練を耐え抜く根性こそが、スポーツと仕事に共通する勝利の道である。</div>
+<div class="detail-body">力量が均等でないメンバーが集まっても、陸上のリレーのバトンタッチのように互いに助け合う仕組みをつくれば、チームとしての力を発揮できるという考え方が「助け合い運動」として紹介されている。スポーツと仕事の共通点として、訓練を重ねることの大切さにも触れられている。</div>
+<div class="ai-zone" id="ai-zone-19">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-19">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-19" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('19')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-19"></div>
+<div class="ai-history-list" id="history-19"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-20">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">スーパーマーケットからヒント</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">アメリカのスーパーマーケットから着想を得た「かんばん方式」。後工程が前工程に必要な分だけ引き取りに行く仕組みを生産ラインに応用した。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="20">🔊 この節を読む</button>
+<button class="card-tts" data-readall="20" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">アメリカのスーパーマーケットから着想を得た「かんばん方式」。後工程が前工程に必要な分だけ引き取りに行く仕組みを生産ラインに応用した。</div>
+<div class="detail-body">「かんばん方式」の着想は、アメリカ視察の際に見たスーパーマーケットから得られたという。客が必要な分だけを買いに行き、店側がその分を補充するという仕組みを、生産ラインの前工程・後工程の関係に置き換えて考えたことが、かんばん方式の出発点になったと説明されている。</div>
+<div class="ai-zone" id="ai-zone-20">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-20">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-20" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('20')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-20"></div>
+<div class="ai-history-list" id="history-20"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-21">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「かんばん」とは何か</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「かんばん」は引き取り情報と生産指示情報の2種類で構成される。早すぎる生産・多すぎる在庫を防ぎ、何をいつどれだけつくるかを現物で管理する。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="21">🔊 この節を読む</button>
+<button class="card-tts" data-readall="21" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「かんばん」は引き取り情報と生産指示情報の2種類で構成される。早すぎる生産・多すぎる在庫を防ぎ、何をいつどれだけつくるかを現物で管理する。</div>
+<div class="detail-body">「かんばん」は、長方形のビニール袋に入った紙切れの形が代表的で、「引き取り情報（運搬指示情報）」と「生産指示情報」という2つの役割を持つ。これにより、必要以上に早くつくりすぎることを防ぎ、余分な在庫や、それを管理するための人員・倉庫を不要にできると説明されている。</div>
+<div class="ai-zone" id="ai-zone-21">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-21">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-21" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('21')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-21"></div>
+<div class="ai-history-list" id="history-21"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-22">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">生兵法は大怪我のもと</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「かんばん」は正しく使わないと重大なトラブルを招く。6つの役割と5つの使用ルールを厳守してこそ、ジャスト・イン・タイムとムダ排除が実現する。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="22">🔊 この節を読む</button>
+<button class="card-tts" data-readall="22" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「かんばん」は正しく使わないと重大なトラブルを招く。6つの役割と5つの使用ルールを厳守してこそ、ジャスト・イン・タイムとムダ排除が実現する。</div>
+<div class="detail-body">「かんばん」は正しく使わなければ、さまざまなトラブルの原因になると警告されている。かんばんはジャスト・イン・タイムを実現するための手段であると同時に、ムダを発見するための道具でもあり、そのルールを理解せずに導入しても本来の効果は得られないと述べられている。</div>
+<div class="ai-zone" id="ai-zone-22">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-22">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-22" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('22')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-22"></div>
+<div class="ai-history-list" id="history-22"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-23">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">逆常識を常識化する才気と胆力</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">後工程が引き取りに行くという逆常識を実践するには、トップの意識改革と意思決定が不可欠である。知識の理解だけでなく、企業全体の流れを逆転させる胆力が問われる。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="23">🔊 この節を読む</button>
+<button class="card-tts" data-readall="23" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">後工程が引き取りに行くという逆常識を実践するには、トップの意識改革と意思決定が不可欠である。知識の理解だけでなく、企業全体の流れを逆転させる胆力が問われる。</div>
+<div class="detail-body">「後工程が前工程に引き取りに行く」という発想は、従来の常識を逆転させるものだった。これを実行するには、単なる知識の理解だけでは足りず、企業のトップ自身が意識を改革し、生産・運搬・納入の流れを転換する意思決定を下す必要があったと述べられている。当時は周囲から横暴とも見られかねない実践だったが、それを見守り続けた経営陣の姿勢にも言及されている。</div>
+<div class="ai-zone" id="ai-zone-23">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-23">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-23" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('23')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-23"></div>
+<div class="ai-history-list" id="history-23"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-24">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「流れをつくる」のが基礎条件</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「かんばん方式」の前提は生産の流れをつくること。流れができていない工程に「かんばん」を導入しても機能せず、前工程から順にさかのぼって整備する必要がある。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="24">🔊 この節を読む</button>
+<button class="card-tts" data-readall="24" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「かんばん方式」の前提は生産の流れをつくること。流れができていない工程に「かんばん」を導入しても機能せず、前工程から順にさかのぼって整備する必要がある。</div>
+<div class="detail-body">「かんばん方式」はあくまで管理の方式であり、トヨタ生産方式そのものは「つくり方」を指す。オイルショック以前から、なるべく流れるようにつくるという考え方を現場に根付かせておかなければ、いざかんばん方式を導入しようとしてもうまくいかない、と説明されている。</div>
+<div class="ai-zone" id="ai-zone-24">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-24">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-24" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('24')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-24"></div>
+<div class="ai-history-list" id="history-24"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-25">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">権限を活用してハッパをかける</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">トヨタ社内で「かんばん方式」を定着させるのに10年以上かかった。トップが現場に権限を委ね、任せ切る太っ腹の姿勢があってこそ改革は成就する。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="25">🔊 この節を読む</button>
+<button class="card-tts" data-readall="25" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">トヨタ社内で「かんばん方式」を定着させるのに10年以上かかった。トップが現場に権限を委ね、任せ切る太っ腹の姿勢があってこそ改革は成就する。</div>
+<div class="detail-body">社内で「かんばん」を定着させるだけでも10年以上を要したと振り返られている。その間、経営トップが細かく口を出さず、現場に任せ続けたことが、貴重な経験につながったと述べられている。</div>
+<div class="ai-zone" id="ai-zone-25">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-25">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-25" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('25')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-25"></div>
+<div class="ai-history-list" id="history-25"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-26">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">山を低く谷を浅く</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">最終工程の生産変動は前工程へ増幅して伝播する。「平準化」によって山を低く谷を浅くすることが、前工程の余分な人員・設備の抑制につながる。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="26">🔊 この節を読む</button>
+<button class="card-tts" data-readall="26" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">最終工程の生産変動は前工程へ増幅して伝播する。「平準化」によって山を低く谷を浅くすることが、前工程の余分な人員・設備の抑制につながる。</div>
+<div class="detail-body">後工程が引き取る量にバラツキが大きいほど、前工程は余分な人員や設備を抱え込まざるを得なくなる。最終工程における生産の波をできるだけ小さくならすことを「生産の平準化」と呼び、これによって前工程への悪影響の連鎖を防ぐことができると説明されている。</div>
+<div class="ai-zone" id="ai-zone-26">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-26">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-26" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('26')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-26"></div>
+<div class="ai-history-list" id="history-26"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-27">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「平準化」に挑む</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">平準化とは機種を混流させ、1日の中で各車種を均等に生産する細密な工程管理である。まとめ生産をせず、セダン・ハードトップ・ワゴンを一定比率で流す。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="27">🔊 この節を読む</button>
+<button class="card-tts" data-readall="27" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">平準化とは機種を混流させ、1日の中で各車種を均等に生産する細密な工程管理である。まとめ生産をせず、セダン・ハードトップ・ワゴンを一定比率で流す。</div>
+<div class="detail-body">同じ生産ラインで複数の車種を、まとめてではなく1台おき・3台おきといった形で交互に流すことで、ロットを最小限に抑える工夫が紹介されている。プレス部門にとっては当初過酷な要求であったが、段取り替えの時間は昭和20年代の2〜3時間から、後には3分にまで短縮されたという。</div>
+<div class="ai-zone" id="ai-zone-27">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-27">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-27" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('27')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-27"></div>
+<div class="ai-history-list" id="history-27"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-28">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「平準化」と「多様化」</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">市場の多様化と生産の平準化は相反するように見えるが、最小限の設備変更で汎用性を持たせた専用工程を設けることで両立できる。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="28">🔊 この節を読む</button>
+<button class="card-tts" data-readall="28" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">市場の多様化と生産の平準化は相反するように見えるが、最小限の設備変更で汎用性を持たせた専用工程を設けることで両立できる。</div>
+<div class="detail-body">市場の「多様化」と生産の「平準化」は、本来相反する性質を持つ。これを両立させるための対策として、汎用性を持たせた専用設備の考え方が示されている。最小限の設備や治具を加えることで、量産効果を損なわずに多様な製品に対応できる工程をつくる工夫が重要だと説かれている。</div>
+<div class="ai-zone" id="ai-zone-28">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-28">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-28" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('28')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-28"></div>
+<div class="ai-history-list" id="history-28"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-29">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">改善を促進する「かんばん」</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「かんばん」はつくり過ぎを防止し、不良品を即座に前工程に返すことで再発防止を促す。不良部品だけでなく不良作業も排除する改善促進ツールである。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="29">🔊 この節を読む</button>
+<button class="card-tts" data-readall="29" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「かんばん」はつくり過ぎを防止し、不良品を即座に前工程に返すことで再発防止を促す。不良部品だけでなく不良作業も排除する改善促進ツールである。</div>
+<div class="detail-body">「かんばん」によって「つくり過ぎ」という最大のロスを未然に防ぐことができる。不良品が発生した場合には、後工程がライン・ストップをかけ、誰の目にも分かる形で前工程に不良品を戻す。ルールを守らずに導入しても、かんばん本来の効果は発揮されないと注意が促されている。</div>
+<div class="ai-zone" id="ai-zone-29">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-29">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-29" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('29')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-29"></div>
+<div class="ai-history-list" id="history-29"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-30">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">台車とコンビを組む「かんばん」</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">台車自体がかんばんの役割を果たすケースがある。引き取り数量を台車の積載量で管理し、現場の合意によって運搬ルールを決めることで「かんばん」を簡略化できる。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="30">🔊 この節を読む</button>
+<button class="card-tts" data-readall="30" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">台車自体がかんばんの役割を果たすケースがある。引き取り数量を台車の積載量で管理し、現場の合意によって運搬ルールを決めることで「かんばん」を簡略化できる。</div>
+<div class="detail-body">エンジンなど重量のあるユニット部品の引き取りには、一定量しか積めない台車が使われ、台車自体が「かんばん」の役割を果たす例が紹介されている。前工程と後工程が話し合い、台車の数などの引き取りルールを決めることで、簡単な番号札でも同等の効果を得られると説明されている。</div>
+<div class="ai-zone" id="ai-zone-30">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-30">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-30" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('30')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-30"></div>
+<div class="ai-history-list" id="history-30"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-31">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「かんばん」の弾力性</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">使用量が不規則な部品にも「かんばん」は有効である。プロペラシャフトのバランスウェイトの例が示すように、弾力的な設計により変動に対応できる。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="31">🔊 この節を読む</button>
+<button class="card-tts" data-readall="31" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">使用量が不規則な部品にも「かんばん」は有効である。プロペラシャフトのバランスウェイトの例が示すように、弾力的な設計により変動に対応できる。</div>
+<div class="detail-body">使用量が不規則な部品（プロペラシャフトのバランス・ウェイトなど）にも「かんばん」は有効であると述べられている。「かんばんは安定した需要のものにしか使えない」という思い込みは誤りであり、現物にかんばんを取り付けることで在庫の種類と量を正確に把握できるようになったという。</div>
+<div class="ai-zone" id="ai-zone-31">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-31">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-31" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('31')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-31"></div>
+<div class="ai-history-list" id="history-31"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-32">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">企業体に自律神経を</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">企業は変化に対して自律神経のような微調整機能を持つべきである。生産管理部が伝票を切るような硬直した体制ではなく、現場レベルで変更に即応する仕組みが必要。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="32">🔊 この節を読む</button>
+<button class="card-tts" data-readall="32" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">企業は変化に対して自律神経のような微調整機能を持つべきである。生産管理部が伝票を切るような硬直した体制ではなく、現場レベルで変更に即応する仕組みが必要。</div>
+<div class="detail-body">計画は世の中の変化に応じて柔軟に変えていく必要があり、変更のたびに複雑な手続きを要するような硬直した体制では企業は立ち行かなくなると警告されている。小さな変更を自然に吸収できる「反射神経」のような仕組みを、企業内に備えることの重要性が説かれている。</div>
+<div class="ai-zone" id="ai-zone-32">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-32">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-32" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('32')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-32"></div>
+<div class="ai-history-list" id="history-32"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-33">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">必要なときに必要な情報を</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">コンピュータが生み出す過剰情報は現場を混乱させる。早すぎる情報はムダな前倒し発注を生み、必要なときに必要な情報だけを流すトヨタ式が本来の姿である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="33">🔊 この節を読む</button>
+<button class="card-tts" data-readall="33" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">コンピュータが生み出す過剰情報は現場を混乱させる。早すぎる情報はムダな前倒し発注を生み、必要なときに必要な情報だけを流すトヨタ式が本来の姿である。</div>
+<div class="detail-body">コンピュータは優れた発明品だが、過剰な情報はかえって現場を混乱させる。早すぎる情報は不要な前倒し発注を招き、多すぎる情報は現場を混乱させる。トヨタではコンピュータを拒否するのではなく、道具として使いこなしつつ、それに振り回されないよう努めていると述べられている。</div>
+<div class="ai-zone" id="ai-zone-33">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-33">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-33" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('33')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-33"></div>
+<div class="ai-history-list" id="history-33"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-34">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">トヨタ式情報システム</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">トヨタ式情報システムの特徴は、最終組立ラインだけに順序計画を送ること。「かんばん」が前工程への指示を担い、多段階の情報伝達を省略する。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="34">🔊 この節を読む</button>
+<button class="card-tts" data-readall="34" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">トヨタ式情報システムの特徴は、最終組立ラインだけに順序計画を送ること。「かんばん」が前工程への指示を担い、多段階の情報伝達を省略する。</div>
+<div class="detail-body">年間計画、月度生産計画、内示、確定という流れを経て、日程計画がつくられる。この日程計画をさらに平準化した「順序計画」を、最終組立ラインの先頭にだけ送ればよいという点が、トヨタ式情報システムの大きな特徴として説明されている。</div>
+<div class="ai-zone" id="ai-zone-34">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-34">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-34" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('34')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-34"></div>
+<div class="ai-history-list" id="history-34"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-35">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">微調整のはたらき</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「かんばん」は計画の細部を現場が自動的に微調整する機能を持つ。車種比率が想定と変わっても誰かが指示しなくとも現場が対応できる柔軟性がある。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="35">🔊 この節を読む</button>
+<button class="card-tts" data-readall="35" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「かんばん」は計画の細部を現場が自動的に微調整する機能を持つ。車種比率が想定と変わっても誰かが指示しなくとも現場が対応できる柔軟性がある。</div>
+<div class="detail-body">「かんばん」は、ある範囲内で計画のズレを自動的に微調整する機能を持つと説明されている。想定していた車種の比率が実際には逆転していても、誰かが指示を出すことなく、かんばんの出た通りに対応できてしまう柔軟性が特徴とされている。</div>
+<div class="ai-zone" id="ai-zone-35">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-35">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-35" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('35')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-35"></div>
+<div class="ai-history-list" id="history-35"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-36">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">変化への対応</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">変化への対応とは、決めたとおりに無理やり動かすのでなく、状況の変化に応じてやり方を変える柔軟性を持つことである。微調整の機能がストップの原因を発見させてくれる。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="36">🔊 この節を読む</button>
+<button class="card-tts" data-readall="36" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">変化への対応とは、決めたとおりに無理やり動かすのでなく、状況の変化に応じてやり方を変える柔軟性を持つことである。微調整の機能がストップの原因を発見させてくれる。</div>
+<div class="detail-body">先の見通しが完全には立たない以上、状況が変わればやり方も変えるのが当然であり、変化に対応できる現場の体質と、柔軟な思考を保つことの大切さが説かれている。「微調整」の機能は、計画が順調に進んでいるかどうかだけでなく、止まった場合にその原因を発見できるようにする役割も担うと述べられている。</div>
+<div class="ai-zone" id="ai-zone-36">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-36">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-36" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('36')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-36"></div>
+<div class="ai-history-list" id="history-36"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-37">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">真の経済性とは何か</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">真の経済性は原価低減に結びつく工数低減にある。内製か外注かの判断も、余力があるかどうかで変動費のみを比較すればよく、原価比較の必要すらない。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="37">🔊 この節を読む</button>
+<button class="card-tts" data-readall="37" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">真の経済性は原価低減に結びつく工数低減にある。内製か外注かの判断も、余力があるかどうかで変動費のみを比較すればよく、原価比較の必要すらない。</div>
+<div class="detail-body">すべての判断基準は「原価低減につながるかどうか」に置かれるべきだと説かれている。判断には、二つの選択肢のどちらが有利かを見る「判定問題」と、複数案の中から最善を選ぶ「選択問題」があり、内製か外注かといった具体例を挙げながら、多角的に検討する重要性が述べられている。</div>
+<div class="ai-zone" id="ai-zone-37">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-37">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-37" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('37')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-37"></div>
+<div class="ai-history-list" id="history-37"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-38">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">再びムダの悪を問う</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">ムダとは原価のみを高めるものであり、過剰在庫が最大のムダである。在庫は倉庫・運搬作業者・管理要員という二次的ムダを連鎖的に生み出す。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="38">🔊 この節を読む</button>
+<button class="card-tts" data-readall="38" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">ムダとは原価のみを高めるものであり、過剰在庫が最大のムダである。在庫は倉庫・運搬作業者・管理要員という二次的ムダを連鎖的に生み出す。</div>
+<div class="detail-body">ムダとは、原価だけを高める生産要素であり、過剰な人員・在庫・設備がその代表例とされる。ムダが原因となって、さらに二次的なムダが派生していく構造が、過剰在庫を例に具体的に描かれている。</div>
+<div class="ai-zone" id="ai-zone-38">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-38">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-38" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('38')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-38"></div>
+<div class="ai-history-list" id="history-38"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-39">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">"余力"を生み出せ</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">余力がある設備でロットを小さくして生産することが得策である。余力があるうちに段取り替えの練習をすることで、将来の多品種対応力を高めることができる。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="39">🔊 この節を読む</button>
+<button class="card-tts" data-readall="39" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">余力がある設備でロットを小さくして生産することが得策である。余力があるうちに段取り替えの練習をすることで、将来の多品種対応力を高めることができる。</div>
+<div class="detail-body">生産能力に余力がある場合は、新たに発生する費用が変動費のみであるため、内製と外注のコスト比較をするまでもなく内製が有利になる、という考え方が示されている。余力の有無を日頃からはっきりさせておくことの重要性が説かれている。</div>
+<div class="ai-zone" id="ai-zone-39">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-39">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-39" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('39')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-39"></div>
+<div class="ai-history-list" id="history-39"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-40">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「認識」することの意味</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「認識」とは漠然と見ることでなく、ムダ・付加価値のない作業・正味作業の三層を峻別すること。「動き」を「働き」に変えることが改善の第一歩である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="40">🔊 この節を読む</button>
+<button class="card-tts" data-readall="40" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「認識」とは漠然と見ることでなく、ムダ・付加価値のない作業・正味作業の三層を峻別すること。「動き」を「働き」に変えることが改善の第一歩である。</div>
+<div class="detail-body">現場を「認識」するとは、漠然と眺めることではなく、全体像と各部分の役割・機能を正確につかむことだと説明されている。作業には「付加価値のない作業」と「付加価値を高める正味作業」があり、「動き」と「働き」は明確に区別されるべきだと述べられている。</div>
+<div class="ai-zone" id="ai-zone-40">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-40">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-40" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('40')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-40"></div>
+<div class="ai-history-list" id="history-40"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-41">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">フルワーク・システムで武装</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「フルワーク・システム」は手待ちを可視化し、つくり過ぎのムダを防ぐ仕組みである。つくり過ぎは他のムダを隠蔽する最も根源的な悪であり、撲滅が最優先課題。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="41">🔊 この節を読む</button>
+<button class="card-tts" data-readall="41" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「フルワーク・システム」は手待ちを可視化し、つくり過ぎのムダを防ぐ仕組みである。つくり過ぎは他のムダを隠蔽する最も根源的な悪であり、撲滅が最優先課題。</div>
+<div class="detail-body">「仕事の進み過ぎ」は、本来手待ちになるはずの時間に次の作業を進めてしまうことで生じ、これが在庫の増加や他のムダを覆い隠してしまう、最も根源的なムダとして位置づけられている。各工程が連動してこの「つくり過ぎのムダ」を防ぐ仕組みを「フルワーク・システム」と呼ぶと説明されている。</div>
+<div class="ai-zone" id="ai-zone-41">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-41">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-41" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('41')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-41"></div>
+<div class="ai-history-list" id="history-41"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-42">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">虚勢は張らない</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「タクト」は1日の稼働時間を必要数で割って算出する生産リズムである。「稼働率」でなく「可動率」100%を目指し、動かしたいときに必ず動く保全体制を整える。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="42">🔊 この節を読む</button>
+<button class="card-tts" data-readall="42" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「タクト」は1日の稼働時間を必要数で割って算出する生産リズムである。「稼働率」でなく「可動率」100%を目指し、動かしたいときに必ず動く保全体制を整える。</div>
+<div class="detail-body">「タクト」とは、1日の稼働時間を必要数で割って算出される、製品1個あたりの所要時間を指す。能率が上がっても市場の必要数が減っていれば、その分人員を減らすことが本来の効率化であり、必要数を無視して生産量を維持することは「見かけの能率」に過ぎないと説かれている。</div>
+<div class="ai-zone" id="ai-zone-42">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-42">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-42" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('42')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-42"></div>
+<div class="ai-history-list" id="history-42"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-43">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">｢必要数｣こそオールマイティ</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「必要数」＝「売れ行き」を厳格に守ることが原価低減の絶対条件である。増産体制と同時に減産体制への移行システムを用意してこそ、真の能率向上が実現する。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="43">🔊 この節を読む</button>
+<button class="card-tts" data-readall="43" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「必要数」＝「売れ行き」を厳格に守ることが原価低減の絶対条件である。増産体制と同時に減産体制への移行システムを用意してこそ、真の能率向上が実現する。</div>
+<div class="detail-body">好況期には忘れられがちな「必要数」の観念について、企業は増産体制だけでなく減産への移行も可能な仕組みを備えておくべきだと述べられている。能率向上とは生産量を増やすか人数を減らすかのいずれかであり、目的は常に原価低減にあるとされている。</div>
+<div class="ai-zone" id="ai-zone-43">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-43">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-43" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('43')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-43"></div>
+<div class="ai-history-list" id="history-43"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-44">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">兎と亀</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">速い設備より休まず動き続ける設備が勝る。スピードの速さを生産性と混同してはならず、持続的に必要数を安定供給できる設備こそが真に価値ある設備である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="44">🔊 この節を読む</button>
+<button class="card-tts" data-readall="44" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">速い設備より休まず動き続ける設備が勝る。スピードの速さを生産性と混同してはならず、持続的に必要数を安定供給できる設備こそが真に価値ある設備である。</div>
+<div class="detail-body">昼寝をする兎よりも、休まずたゆまず進む亀のほうがムダが少ないという例えを用いて、「生産性の高い設備＝スピードの速い設備」という短絡的な考え方に疑問が投げかけられている。瞬発的なスピードよりも持続性が重視されるべきだと説かれている。</div>
+<div class="ai-zone" id="ai-zone-44">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-44">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-44" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('44')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-44"></div>
+<div class="ai-history-list" id="history-44"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-45">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">年功の設備を大切に</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">減価償却ゼロの旧設備でも使用価値はある。会計上の帳簿価値と実質的な使用価値は無関係であり、改善を加えた年功の設備は新鋭機を凌駕することがある。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="45">🔊 この節を読む</button>
+<button class="card-tts" data-readall="45" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">減価償却ゼロの旧設備でも使用価値はある。会計上の帳簿価値と実質的な使用価値は無関係であり、改善を加えた年功の設備は新鋭機を凌駕することがある。</div>
+<div class="detail-body">帳簿上の価値がゼロに近いからといって古い設備を安易に買い替えるのは誤りであり、設備の価値は会計上の数字ではなく、実際にどれだけ稼ぐ力（可動率）を維持しているかで決まると述べられている。十分な保全が行われていれば、古い設備でも高い価値を保てるとされている。</div>
+<div class="ai-zone" id="ai-zone-45">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-45">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-45" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('45')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-45"></div>
+<div class="ai-history-list" id="history-45"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-46">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">現実を直視すれば</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">高度成長期に「真の能率」を問わず機械と人を増やし続けた企業は、低成長期に利益率を確保できなくなる。現実を直視した経営合理化こそが企業存続の条件。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="46">🔊 この節を読む</button>
+<button class="card-tts" data-readall="46" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">高度成長期に「真の能率」を問わず機械と人を増やし続けた企業は、低成長期に利益率を確保できなくなる。現実を直視した経営合理化こそが企業存続の条件。</div>
+<div class="detail-body">高度成長期にこそ、本質的な経営の合理化に取り組んでおくべきだったと振り返られている。売上が伸びても利益率が伸びない企業の姿を例に、好調な時期にこそ設備や人員を安易に増やさない姿勢が、後の低成長期を生き抜く力になると説かれている。</div>
+<div class="ai-zone" id="ai-zone-46">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-46">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-46" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('46')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-46"></div>
+<div class="ai-history-list" id="history-46"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-47">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">０．１人も1人である</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「0.9人分の省力化」は省力化にならない。人間の数で考え、工程全体を再設計して初めて人員削減が実現する。部分的な自動化は往々にしてコストを増大させる。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="47">🔊 この節を読む</button>
+<button class="card-tts" data-readall="47" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「0.9人分の省力化」は省力化にならない。人間の数で考え、工程全体を再設計して初めて人員削減が実現する。部分的な自動化は往々にしてコストを増大させる。</div>
+<div class="detail-body">部分的な自動化だけを進める省力化は、かえってコストを高める結果になると警告されている。工数ではなく「人間の数」で効率化を考えるべきであり、0.9人分の工数削減では実質的な省力化にはならないと説明されている。</div>
+<div class="ai-zone" id="ai-zone-47">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-47">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-47" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('47')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-47"></div>
+<div class="ai-history-list" id="history-47"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-48">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">忍術の経営</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">在庫は財産でなく不良在庫である可能性が高い。生産台数が倍になっても人員を倍増させることを拒否し、少ない人数でより多くをつくる工夫を強制することが改善の源泉。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="48">🔊 この節を読む</button>
+<button class="card-tts" data-readall="48" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">在庫は財産でなく不良在庫である可能性が高い。生産台数が倍になっても人員を倍増させることを拒否し、少ない人数でより多くをつくる工夫を強制することが改善の源泉。</div>
+<div class="detail-body">「5000台を100人以下でつくれ」という指示に対し、単純な比例計算で答えを出した部下を、著者は一喝したというエピソードが紹介されている。著者はこれを「算術の経営ではなく、忍術の経営でやるべきだ」と表現し、訓練によって本当の実力を身につけることの重要性を説いている。</div>
+<div class="ai-zone" id="ai-zone-48">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-48">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-48" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('48')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-48"></div>
+<div class="ai-history-list" id="history-48"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-49">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「術」には行動が必要</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「技術者」の「術」には行動が要求されている。知識を述べるだけの「技述者」でなく、自ら現場で実践してこそ「術」の名に値する。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="49">🔊 この節を読む</button>
+<button class="card-tts" data-readall="49" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「技術者」の「術」には行動が要求されている。知識を述べるだけの「技述者」でなく、自ら現場で実践してこそ「術」の名に値する。</div>
+<div class="detail-body">「技術者」の「術」という字には「行」の中に「求」が入っていることに触れ、行動を伴わない「技術者」ならぬ「技述者」が増えているのではないかという問題提起がなされている。</div>
+<div class="ai-zone" id="ai-zone-49">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-49">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-49" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('49')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-49"></div>
+<div class="ai-history-list" id="history-49"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-50">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「もうけるIE」の提唱</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">トヨタ式IEは「もうけるIE」でなければならない。原価低減と利益増につながらないIEは、どれほど高度でも意味がない。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="50">🔊 この節を読む</button>
+<button class="card-tts" data-readall="50" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">トヨタ式IEは「もうけるIE」でなければならない。原価低減と利益増につながらないIEは、どれほど高度でも意味がない。</div>
+<div class="detail-body">アメリカの進んだ生産技術を学びつつも、それをそのまま模倣するのではなく、原価低減や利益増につながる独自のIE（インダストリアル・エンジニアリング）として再構築した取り組みが、「もうけるIE」として紹介されている。</div>
+<div class="ai-zone" id="ai-zone-50">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-50">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-50" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('50')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-50"></div>
+<div class="ai-history-list" id="history-50"></div>
+</div>
+</div>
+</div> <div class="card ch2" id="sec-51">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">低成長経済に生き抜く</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">自動車産業とて構造不況に転落しないという保証はない。トヨタ生産方式への全面切り替えには超積極的な決断が必要であり、中途半端な導入は逆に大混乱を招く。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="51">🔊 この節を読む</button>
+<button class="card-tts" data-readall="51" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">自動車産業とて構造不況に転落しないという保証はない。トヨタ生産方式への全面切り替えには超積極的な決断が必要であり、中途半端な導入は逆に大混乱を招く。</div>
+<div class="detail-body">オイルショック後、自動車産業も国内需要の頭打ちや円高による国際競争力の低下といった逆風にさらされた。従来の計画的量産体制からトヨタ生産方式への転換は、いわば「意識革命」であり、中途半端に行えばかえって混乱を招く危険があると警告されている。</div>
+<div class="ai-zone" id="ai-zone-51">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-51">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-51" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('51')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-51"></div>
+<div class="ai-history-list" id="history-51"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="chapter ch3" id="ch3">
+<div class="chapter-header">
+<span class="chapter-num" style="background:#1A6B3C;">第３章</span>
+<div>
+<div class="chapter-title">トヨタ生産方式の系譜</div>
+<div class="chapter-sub">豊田佐吉・喜一郎から大野耐一へ（10節）</div>
+</div>
+</div>
+<div class="cards">
+<div class="card ch3" id="sec-52">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">普遍の世界が身近にあった！</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「ジャスト・イン・タイム」という言葉は豊田喜一郎氏の発案である。大野耐一自身も昭和7年に入社以来この言葉にとりつかれ、生産システムとして具現化することに生涯を捧げた。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="52">🔊 この節を読む</button>
+<button class="card-tts" data-readall="52" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「ジャスト・イン・タイム」という言葉は豊田喜一郎氏の発案である。大野耐一自身も昭和7年に入社以来この言葉にとりつかれ、生産システムとして具現化することに生涯を捧げた。</div>
+<div class="detail-body">創業者一族の一人が語った「部品がジャスト・イン・タイムにラインの脇に集まるのが一番よい」という一言に、著者自身も強く影響を受けたと振り返られている。著者自身の経歴として、紡織会社から自動車会社へ転じた経緯にも触れられている。</div>
+<div class="ai-zone" id="ai-zone-52">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-52">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-52" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('52')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-52"></div>
+<div class="ai-history-list" id="history-52"></div>
+</div>
+</div>
+</div> <div class="card ch3" id="sec-53">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">二人の傑物</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「自働化」は豊田佐吉翁の自働織機から、「ジャスト・イン・タイム」は豊田喜一郎氏から生まれた。この二人の傑物の思想がTPSの二本柱を形成している。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="53">🔊 この節を読む</button>
+<button class="card-tts" data-readall="53" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「自働化」は豊田佐吉翁の自働織機から、「ジャスト・イン・タイム」は豊田喜一郎氏から生まれた。この二人の傑物の思想がTPSの二本柱を形成している。</div>
+<div class="detail-body">「自働化」は自動織機の発明者の思想から、「ジャスト・イン・タイム」は自動車会社の創業者の発想から生まれたとされ、トヨタ生産方式の2本柱が、異なる世代・異なる分野の発想の融合であったことが説明されている。</div>
+<div class="ai-zone" id="ai-zone-53">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-53">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-53" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('53')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-53"></div>
+<div class="ai-history-list" id="history-53"></div>
+</div>
+</div>
+</div> <div class="card ch3" id="sec-54">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">負けじ魂に学ぶ</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">佐吉翁も喜一郎氏も強烈な「負けじ魂」を持ち、日本人独自の発明で世界に貢献しようとした。その精神がトヨタの技術開発を支えた原動力である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="54">🔊 この節を読む</button>
+<button class="card-tts" data-readall="54" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">佐吉翁も喜一郎氏も強烈な「負けじ魂」を持ち、日本人独自の発明で世界に貢献しようとした。その精神がトヨタの技術開発を支えた原動力である。</div>
+<div class="detail-body">自動織機の発明者は「日本人は模倣の国民だと言われている、日本人だけの力で一大発明を遂げよう」という趣旨の言葉を残したとされる。その志は後継者にも受け継がれ、「自動車で国のために尽くせ」という言葉が遺言のように伝えられたというエピソードが紹介されている。</div>
+<div class="ai-zone" id="ai-zone-54">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-54">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-54" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('54')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-54"></div>
+<div class="ai-history-list" id="history-54"></div>
+</div>
+</div>
+</div> <div class="card ch3" id="sec-55">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">科学性と合理性のトヨタイズム</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">豊田喜一郎氏が描いた自動車事業の5つの指針——大衆車・乗用車工業・売れる値段・販売力・基礎資材——は、科学性と合理性を備えたトヨタイズムの原点である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="55">🔊 この節を読む</button>
+<button class="card-tts" data-readall="55" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">豊田喜一郎氏が描いた自動車事業の5つの指針——大衆車・乗用車工業・売れる値段・販売力・基礎資材——は、科学性と合理性を備えたトヨタイズムの原点である。</div>
+<div class="detail-body">自動車事業の理念として、「あくまで大衆車を目指す」「売れる値段でつくる」「販売力があってこそ計画が生きる」といった、実務に即した考え方が示されていたと説明されている。</div>
+<div class="ai-zone" id="ai-zone-55">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-55">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-55" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('55')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-55"></div>
+<div class="ai-history-list" id="history-55"></div>
+</div>
+</div>
+</div> <div class="card ch3" id="sec-56">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">工場はバラックでも良い機械を</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">良い機械を求め、それを使いこなすことへの執念が喜一郎氏の品質哲学の核心であった。工場はバラックでも機械は最高のものをという姿勢が品質を担保した。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="56">🔊 この節を読む</button>
+<button class="card-tts" data-readall="56" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">良い機械を求め、それを使いこなすことへの執念が喜一郎氏の品質哲学の核心であった。工場はバラックでも機械は最高のものをという姿勢が品質を担保した。</div>
+<div class="detail-body">工場の外観よりも、品質を支える良い機械を求めることに徹底してこだわった様子が描かれている。それを使いこなすための努力の重要性にも触れられている。</div>
+<div class="ai-zone" id="ai-zone-56">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-56">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-56" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('56')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-56"></div>
+<div class="ai-history-list" id="history-56"></div>
+</div>
+</div>
+</div> <div class="card ch3" id="sec-57">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">日本式製造方法の追求</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">喜一郎氏は日本の土壌を踏まえた日本式製造方法の確立を追求した。欧米の模倣でなく、日本固有の条件を生かしたものづくりの道を切り開いた。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="57">🔊 この節を読む</button>
+<button class="card-tts" data-readall="57" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">喜一郎氏は日本の土壌を踏まえた日本式製造方法の確立を追求した。欧米の模倣でなく、日本固有の条件を生かしたものづくりの道を切り開いた。</div>
+<div class="detail-body">自動車事業という新しい分野において、欧米の模倣に頼るのではなく、日本の実情に合った独自の製造方法を模索する姿勢があったと説明されている。</div>
+<div class="ai-zone" id="ai-zone-57">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-57">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-57" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('57')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-57"></div>
+<div class="ai-history-list" id="history-57"></div>
+</div>
+</div>
+</div> <div class="card ch3" id="sec-58">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">価値ある商品づくり</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">市場が求める値段で売れる商品をつくること——これが喜一郎氏の根っからの企業家精神であり、原価主義を拒否したトヨタ式価格論の源流である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="58">🔊 この節を読む</button>
+<button class="card-tts" data-readall="58" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">市場が求める値段で売れる商品をつくること——これが喜一郎氏の根っからの企業家精神であり、原価主義を拒否したトヨタ式価格論の源流である。</div>
+<div class="detail-body">法制度が整備された当時も、市場で問われたのは「売れる値段で提供できるかどうか」であり、そこに企業家精神の本質があったと評されている。</div>
+<div class="ai-zone" id="ai-zone-58">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-58">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-58" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('58')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-58"></div>
+<div class="ai-history-list" id="history-58"></div>
+</div>
+</div>
+</div> <div class="card ch3" id="sec-59">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">大局観と詰め</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">佐吉翁も喜一郎氏も大局観と詰めを兼ね備えていた。世界を俯瞰しながら現場に立ち尽くし、全体像と細部の両方をリアルかつクールに見続けた。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="59">🔊 この節を読む</button>
+<button class="card-tts" data-readall="59" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">佐吉翁も喜一郎氏も大局観と詰めを兼ね備えていた。世界を俯瞰しながら現場に立ち尽くし、全体像と細部の両方をリアルかつクールに見続けた。</div>
+<div class="detail-body">現場に立ちつくして細部を見つめる姿勢と、世界を見渡す大局観との両立が、トヨタ生産方式を築いた二人の傑物に共通する資質だったと評されている。</div>
+<div class="ai-zone" id="ai-zone-59">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-59">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-59" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('59')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-59"></div>
+<div class="ai-history-list" id="history-59"></div>
+</div>
+</div>
+</div> <div class="card ch3" id="sec-60">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">日本のオリジナルを求めて</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">佐吉翁の25年をかけた自働織機の完成は、日本人の力だけで世界に通じる発明を成し遂げる悲願の実現であった。その特許料がトヨタ自動車誕生の資金となった。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="60">🔊 この節を読む</button>
+<button class="card-tts" data-readall="60" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">佐吉翁の25年をかけた自働織機の完成は、日本人の力だけで世界に通じる発明を成し遂げる悲願の実現であった。その特許料がトヨタ自動車誕生の資金となった。</div>
+<div class="detail-body">自動織機の発明には着想から完成まで25年を要したとされる。特許の実施権譲渡で得た資金を自動車の研究に充てるという判断も含め、日本人固有の知恵を育て、それを世界に発信するという一貫した世界観があったと述べられている。</div>
+<div class="ai-zone" id="ai-zone-60">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-60">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-60" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('60')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-60"></div>
+<div class="ai-history-list" id="history-60"></div>
+</div>
+</div>
+</div> <div class="card ch3" id="sec-61">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">弁証法的な発展をみる</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">佐吉翁から喜一郎氏へ、喜一郎氏から大野耐一へという弁証法的発展がTPSを形成した。先代の成果を否定的に乗り越えることが新たな創造につながる。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="61">🔊 この節を読む</button>
+<button class="card-tts" data-readall="61" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">佐吉翁から喜一郎氏へ、喜一郎氏から大野耐一へという弁証法的発展がTPSを形成した。先代の成果を否定的に乗り越えることが新たな創造につながる。</div>
+<div class="detail-body">創業者の世代から次の世代へ、そして著者自身の世代へと、事業には山も谷も、成功も失敗もあったと振り返られている。アメリカの大量生産方式に学びつつも、そのまま模倣するのではなく、国情に合った独自の生産方式を考案するという一貫した姿勢が、後の発想の原点になったと説明されている。</div>
+<div class="ai-zone" id="ai-zone-61">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-61">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-61" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('61')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-61"></div>
+<div class="ai-history-list" id="history-61"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="chapter ch4" id="ch4">
+<div class="chapter-header">
+<span class="chapter-num" style="background:#7B3200;">第４章</span>
+<div>
+<div class="chapter-title">フォード・システムの真意</div>
+<div class="chapter-sub">フォードを超えたトヨタ式の本質（8節）</div>
+</div>
+</div>
+<div class="cards">
+<div class="card ch4" id="sec-62">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">フォード式とトヨタ式</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">フォード式は同一製品の大量生産を極めたシステムである。トヨタ式はその精神を継承しつつ、多種少量生産に適合した流れ生産システムへと発展させた。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="62">🔊 この節を読む</button>
+<button class="card-tts" data-readall="62" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">フォード式は同一製品の大量生産を極めたシステムである。トヨタ式はその精神を継承しつつ、多種少量生産に適合した流れ生産システムへと発展させた。</div>
+<div class="detail-body">アメリカの自動車王が確立した大量生産方式は、ベルトコンベアによる流れ作業を基本としている。トヨタ生産方式もこの流れ作業を土台にしているが、決定的な違いは倉庫の要否にあるとされ、フォード式が部品倉庫の管理に苦心していたのに対し、トヨタ式は倉庫そのものを不要にしたと説明されている。</div>
+<div class="ai-zone" id="ai-zone-62">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-62">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-62" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('62')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-62"></div>
+<div class="ai-history-list" id="history-62"></div>
+</div>
+</div>
+</div> <div class="card ch4" id="sec-63">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">ロットは小さく、段取り替えをすみやかに</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">フォード式の「ロットを大きく」に対し、トヨタ式は「ロットを小さく、段取り替えをすみやかに」で逆をゆく。1個流しの同期化生産こそトヨタ式の核心である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="63">🔊 この節を読む</button>
+<button class="card-tts" data-readall="63" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">フォード式の「ロットを大きく」に対し、トヨタ式は「ロットを小さく、段取り替えをすみやかに」で逆をゆく。1個流しの同期化生産こそトヨタ式の核心である。</div>
+<div class="detail-body">同じ部品をまとめてつくるほうが効率的という考え方が当時の生産現場の常識だったが、トヨタ式はあえてその逆、「ロットは小さく、段取り替えは素早く」を追求した。プレス金型の段取り替えは、昭和20年代の2〜3時間から、昭和30年代には15分にまで短縮されたと述べられている。</div>
+<div class="ai-zone" id="ai-zone-63">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-63">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-63" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('63')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-63"></div>
+<div class="ai-history-list" id="history-63"></div>
+</div>
+</div>
+</div> <div class="card ch4" id="sec-64">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">ヘンリー・フォード1世の先見性</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">フォード1世は廃物をムダにしないことを説いた。材料は労働を表すという認識が、真の節約と再利用への真摯な取り組みを生み出す。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="64">🔊 この節を読む</button>
+<button class="card-tts" data-readall="64" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">フォード1世は廃物をムダにしないことを説いた。材料は労働を表すという認識が、真の節約と再利用への真摯な取り組みを生み出す。</div>
+<div class="detail-body">物資を単なる物資としてではなく、そこに投じられた労働の結晶として捉えれば、より注意深く扱うようになるという考え方が、フォードの著書から紹介されている。廃物利用そのものにも労働が必要であり、理想は廃物を出さないことだとされている。</div>
+<div class="ai-zone" id="ai-zone-64">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-64">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-64" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('64')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-64"></div>
+<div class="ai-history-list" id="history-64"></div>
+</div>
+</div>
+</div> <div class="card ch4" id="sec-65">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「標準」とは自らつくり出すもの</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">標準は外から与えられるものでなく、現場の当事者が自らつくるものである。フォードの後継者たちがロット大量生産に流れたのは、この精神を失ったからである。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="65">🔊 この節を読む</button>
+<button class="card-tts" data-readall="65" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">標準は外から与えられるものでなく、現場の当事者が自らつくるものである。フォードの後継者たちがロット大量生産に流れたのは、この精神を失ったからである。</div>
+<div class="detail-body">標準を定めるのは現場の当事者自身であるべきだと説かれている。フォードの後継者たちが、本来の「流れ作業」の意図を継承できず、結果として「ロットは大きいほうがよい」という考え方に回帰してしまったことが指摘されている。</div>
+<div class="ai-zone" id="ai-zone-65">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-65">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-65" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('65')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-65"></div>
+<div class="ai-history-list" id="history-65"></div>
+</div>
+</div>
+</div> <div class="card ch4" id="sec-66">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">治療より予防</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">機械が壊れてからつくり置きするのでなく、壊れないように予防保全する発想への転換こそTPSの本質である。治療より予防という原則を全工程に浸透させた。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="66">🔊 この節を読む</button>
+<button class="card-tts" data-readall="66" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">機械が壊れてからつくり置きするのでなく、壊れないように予防保全する発想への転換こそTPSの本質である。治療より予防という原則を全工程に浸透させた。</div>
+<div class="detail-body">機械が止まって作れなくなることを恐れ、動くうちに作れるだけ作っておくという考え方が広く定着していた中、トヨタ生産方式は「予防」という発想を現場全体に浸透させようとした。フォード自身も著書の中で「治療より予防」に通じる考え方を述べていたことが紹介されている。</div>
+<div class="ai-zone" id="ai-zone-66">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-66">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-66" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('66')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-66"></div>
+<div class="ai-history-list" id="history-66"></div>
+</div>
+</div>
+</div> <div class="card ch4" id="sec-67">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">フォードの後にフォードなし</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">フォード社がGMに追い上げられた背景には、多様化する市場に対応できなかった硬直性がある。均一車種の大量生産という強みが、変化への弱さになった。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="67">🔊 この節を読む</button>
+<button class="card-tts" data-readall="67" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">フォード社がGMに追い上げられた背景には、多様化する市場に対応できなかった硬直性がある。均一車種の大量生産という強みが、変化への弱さになった。</div>
+<div class="detail-body">1920年代、ライバル企業が「絶えず進化する高級大衆車市場」という戦略で急追し、フォード自身が本来目指していた生産システムの深化が十分に果たされなかったと分析されている。多様な車種を扱う中で、フォード・システムが本質的な進化を遂げられなかった経緯が述べられている。</div>
+<div class="ai-zone" id="ai-zone-67">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-67">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-67" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('67')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-67"></div>
+<div class="ai-history-list" id="history-67"></div>
+</div>
+</div>
+</div> <div class="card ch4" id="sec-68">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">逆転の発想と企業家精神と</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">現状に甘んじていては一片の進歩も生まれない。フォード1世の逆転の発想から学び、大野耐一もまた常識をひっくり返すことで新たな生産システムを創出した。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="68">🔊 この節を読む</button>
+<button class="card-tts" data-readall="68" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">現状に甘んじていては一片の進歩も生まれない。フォード1世の逆転の発想から学び、大野耐一もまた常識をひっくり返すことで新たな生産システムを創出した。</div>
+<div class="detail-body">フォードの著書『Today and Tomorrow』（1926年刊）について、見事な逆転の発想の連続であり、大いに刺激を受けたと評されている。現状に甘んじるところからは進歩が生まれないという姿勢が語られている。</div>
+<div class="ai-zone" id="ai-zone-68">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-68">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-68" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('68')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-68"></div>
+<div class="ai-history-list" id="history-68"></div>
+</div>
+</div>
+</div> <div class="card ch4" id="sec-69">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">量とスピードからの脱却</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">効率とはスピードと量の関数ではない。トヨタ生産方式は、マス・プロダクションとマス・セールスへのアンチテーゼとして、真の効率を追求するシステムである。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="69">🔊 この節を読む</button>
+<button class="card-tts" data-readall="69" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">効率とはスピードと量の関数ではない。トヨタ生産方式は、マス・プロダクションとマス・セールスへのアンチテーゼとして、真の効率を追求するシステムである。</div>
+<div class="detail-body">「効率とは、まずい方法をやめて最も良い方法で仕事をすること」というフォードの言葉が引用され、効率とは決して量とスピードの関数ではないと説かれている。トヨタ生産方式は、量とスピードをひたすら追求するマス・プロダクションへのアンチテーゼとして位置づけられている。</div>
+<div class="ai-zone" id="ai-zone-69">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-69">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-69" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('69')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-69"></div>
+<div class="ai-history-list" id="history-69"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="chapter ch5" id="ch5">
+<div class="chapter-header">
+<span class="chapter-num" style="background:#5C2D91;">第５章</span>
+<div>
+<div class="chapter-title">低成長時代を生き抜く</div>
+<div class="chapter-sub">量の論理からの脱却と人間知恵への信頼（3節）</div>
+</div>
+</div>
+<div class="cards">
+<div class="card ch5" id="sec-70">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">昭和30年代の後半から日本は世界でも希有な高度経済成長の時代に入っていく。</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">高度経済成長期の低賃金競争が終焉し、自働化が注目された時代に、トヨタ式の協力企業への展開が本格化した。省力化でなく省人化を目指す考え方が広まった。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="70">🔊 この節を読む</button>
+<button class="card-tts" data-readall="70" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">高度経済成長期の低賃金競争が終焉し、自働化が注目された時代に、トヨタ式の協力企業への展開が本格化した。省力化でなく省人化を目指す考え方が広まった。</div>
+<div class="detail-body">所得倍増により人件費が上昇し、低賃金によるコスト優位が使えなくなったことで、多くの企業は高性能・大型機械への投資に飛びついた。社内では高性能機械への安易な依存に警戒感があったが、課題は協力企業側にあり、トヨタ式の考え方を根気強く広めていったと述べられている。</div>
+<div class="ai-zone" id="ai-zone-70">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-70">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-70" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('70')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-70"></div>
+<div class="ai-history-list" id="history-70"></div>
+</div>
+</div>
+</div> <div class="card ch5" id="sec-71">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">低成長時代に生産性をあげるには</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「自働機」の定員制を打破した「小人化」の発想が、数量減少下でも生産性を上げる鍵となった。弱い部門こそ体質強化の好機であるという逆説的思考が革新を生む。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="71">🔊 この節を読む</button>
+<button class="card-tts" data-readall="71" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「自働機」の定員制を打破した「小人化」の発想が、数量減少下でも生産性を上げる鍵となった。弱い部門こそ体質強化の好機であるという逆説的思考が革新を生む。</div>
+<div class="detail-body">機械自身が異常を判断して停止する「自働化」により、単なる「省力化」ではなく「省人化」が実現された。オイルショックを機に、定員制そのものを打破する「少人化」という発想へとさらに進化していったと説明されている。</div>
+<div class="ai-zone" id="ai-zone-71">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-71">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-71" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('71')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-71"></div>
+<div class="ai-history-list" id="history-71"></div>
+</div>
+</div>
+</div> <div class="card ch5" id="sec-72">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">古人の柔軟な頭に学ぶ</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">日本固有の土着思想を大切にし、情報の表面的な渦でなく底流の本質に迫ること——大野耐一が最後に語るTPSの真髄は、人間の知恵と柔軟な頭脳への信頼である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="72">🔊 この節を読む</button>
+<button class="card-tts" data-readall="72" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">日本固有の土着思想を大切にし、情報の表面的な渦でなく底流の本質に迫ること——大野耐一が最後に語るTPSの真髄は、人間の知恵と柔軟な頭脳への信頼である。</div>
+<div class="detail-body">企業規模が拡大しても本社を移さなかったことに触れながら、情報化時代においては表面的な情報の渦に流されず、その底流にある本質を見極めることが大切だと結ばれている。</div>
+<div class="ai-zone" id="ai-zone-72">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-72">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-72" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('72')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-72"></div>
+<div class="ai-history-list" id="history-72"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="chapter ch_app" id="ch-app">
+<div class="chapter-header">
+<span class="chapter-num" style="background:#0B5563;">付録</span>
+<div>
+<div class="chapter-title">主要用語辞典</div>
+<div class="chapter-sub">TPSを理解・実践するための24用語（24節）</div>
+</div>
+</div>
+<div class="cards">
+<div class="card ch_app" id="sec-73">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">トヨタ生産方式</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">工程順に機械を並べ生産の流れをつくること、そしてかんばんによるジャスト・イン・タイム生産——この二本柱がTPSの核心である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="73">🔊 この節を読む</button>
+<button class="card-tts" data-readall="73" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">工程順に機械を並べ生産の流れをつくること、そしてかんばんによるジャスト・イン・タイム生産——この二本柱がTPSの核心である。</div>
+<div class="detail-body">生産現場に「流れ」をつくることが本質とされる。旋盤・フライス盤・ボール盤などをバラバラに配置するのではなく、工程の順番通りに並べ、1台ずつ処理していく体制へ移行することで生産性を高めた。これを実現する運用手段が「かんばん」方式である。</div>
+<div class="ai-zone" id="ai-zone-73">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-73">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-73" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('73')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-73"></div>
+<div class="ai-history-list" id="history-73"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-74">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">ジャスト・イン・タイム</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">必要なものを必要なときに必要な量だけ——豊田喜一郎が発想したこの原則が、生産現場のムダ・ムラ・ムリを根絶する。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="74">🔊 この節を読む</button>
+<button class="card-tts" data-readall="74" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">必要なものを必要なときに必要な量だけ——豊田喜一郎が発想したこの原則が、生産現場のムダ・ムラ・ムリを根絶する。</div>
+<div class="detail-body">必要な品物を、必要な時に、必要な量だけ手に入れることで、生産現場のムダ・ムラ・ムリを取り除き、効率を高めるという考え方。発案者は創業者一族の一人とされる。</div>
+<div class="ai-zone" id="ai-zone-74">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-74">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-74" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('74')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-74"></div>
+<div class="ai-history-list" id="history-74"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-75">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">自働化</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">豊田佐吉の自働織機に源を持つ思想。異常を検知したら機械もラインも即停止させることで、不良品をつくらない生産体制を実現する。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="75">🔊 この節を読む</button>
+<button class="card-tts" data-readall="75" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">豊田佐吉の自働織機に源を持つ思想。異常を検知したら機械もラインも即停止させることで、不良品をつくらない生産体制を実現する。</div>
+<div class="detail-body">自動織機の発明に由来する発想。糸が切れると機械が自動で止まる仕組みを、機械だけでなく作業ライン全体に拡張したもの。異常が起きたら、作業者自身がラインを止めることを徹底する。</div>
+<div class="ai-zone" id="ai-zone-75">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-75">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-75" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('75')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-75"></div>
+<div class="ai-history-list" id="history-75"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-76">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">目で見る管理</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">何が正常で何が異常かを一目で分かるようにすること。品質・量・工程状況を可視化することで即座の対応を可能にする。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="76">🔊 この節を読む</button>
+<button class="card-tts" data-readall="76" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">何が正常で何が異常かを一目で分かるようにすること。品質・量・工程状況を可視化することで即座の対応を可能にする。</div>
+<div class="detail-body">何が正常で何が異常かを、誰の目にも一目でわかる状態にすること。品質面では不良を見える化し、量の面では計画に対する進捗が一目で把握できるようにする。</div>
+<div class="ai-zone" id="ai-zone-76">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-76">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-76" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('76')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-76"></div>
+<div class="ai-history-list" id="history-76"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-77">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">アンドン</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">目で見る管理の代表例。緑=正常、黄=要支援、赤=ライン停止と色で状態を即時共有し、問題の早期発見と対応を実現する。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="77">🔊 この節を読む</button>
+<button class="card-tts" data-readall="77" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">目で見る管理の代表例。緑=正常、黄=要支援、赤=ライン停止と色で状態を即時共有し、問題の早期発見と対応を実現する。</div>
+<div class="detail-body">「目で見る管理」を象徴する表示板。正常運転中は緑、応援が必要なときは黄、ライン停止が必要なときは赤が点灯する仕組み。</div>
+<div class="ai-zone" id="ai-zone-77">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-77">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-77" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('77')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-77"></div>
+<div class="ai-history-list" id="history-77"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-78">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">かんばん</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">ジャスト・イン・タイムを実現する管理ツール。引き取りかんばんと工程内かんばんの二種類で生産・運搬の情報を現物管理する。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="78">🔊 この節を読む</button>
+<button class="card-tts" data-readall="78" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">ジャスト・イン・タイムを実現する管理ツール。引き取りかんばんと工程内かんばんの二種類で生産・運搬の情報を現物管理する。</div>
+<div class="detail-body">ジャスト・イン・タイムを実現するための管理ツール。「何を、どれだけ引き取るか」「何を、どうつくるか」を示す。後工程が前工程に引き取りに行く際の情報を伝える「引き取りかんばん」と、引き取られた分だけ生産を指示する「工程内かんばん」がある。</div>
+<div class="ai-zone" id="ai-zone-78">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-78">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-78" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('78')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-78"></div>
+<div class="ai-history-list" id="history-78"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-79">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">５Ｗ１Ｈを自らに問え！</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">「なぜ」を5回繰り返すことで真因にたどり着き、どうすべきか（HOW）の対策が自ずと見えてくる。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="79">🔊 この節を読む</button>
+<button class="card-tts" data-readall="79" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">「なぜ」を5回繰り返すことで真因にたどり着き、どうすべきか（HOW）の対策が自ずと見えてくる。</div>
+<div class="detail-body">「なぜ」を5回繰り返すことで、表面的な原因ではなく本当の要因にたどり着き、対策（HOW）も見えてくるという考え方。</div>
+<div class="ai-zone" id="ai-zone-79">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-79">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-79" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('79')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-79"></div>
+<div class="ai-history-list" id="history-79"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-80">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「原因」より「真因」</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">表面的な原因の奥に真因が潜んでいる。真因をつかまなければ有効な対策は打てない。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="80">🔊 この節を読む</button>
+<button class="card-tts" data-readall="80" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">表面的な原因の奥に真因が潜んでいる。真因をつかまなければ有効な対策は打てない。</div>
+<div class="detail-body">表に見えている「原因」の奥に、本当の要因である「真因」が隠れている。真因まで掘り下げて対策しなければ、有効な改善にはつながらない。</div>
+<div class="ai-zone" id="ai-zone-80">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-80">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-80" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('80')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-80"></div>
+<div class="ai-history-list" id="history-80"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-81">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「省力化」→「省人化」→「少人化」</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">0.9人分の省力化は意味がない。1人を減らす「省人化」、さらに生産数に応じて人数を変える「少人化」へと発展させる。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="81">🔊 この節を読む</button>
+<button class="card-tts" data-readall="81" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">0.9人分の省力化は意味がない。1人を減らす「省人化」、さらに生産数に応じて人数を変える「少人化」へと発展させる。</div>
+<div class="detail-body">単に作業の手間を減らすのが「省力化」。これが実際に人員1人分の削減に結びついて初めて「省人化」となる。さらに、必要数の増減に応じて、何人でも生産できる柔軟なライン体制を「少人化」と呼ぶ。</div>
+<div class="ai-zone" id="ai-zone-81">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-81">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-81" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('81')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-81"></div>
+<div class="ai-history-list" id="history-81"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-82">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「動き」を「働き」にする</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">単に体を動かしているだけでなく、工程を進め仕事を完成させることが「働く」こと。ムダな動きを働きに変えることが改善の核心。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="82">🔊 この節を読む</button>
+<button class="card-tts" data-readall="82" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">単に体を動かしているだけでなく、工程を進め仕事を完成させることが「働く」こと。ムダな動きを働きに変えることが改善の核心。</div>
+<div class="detail-body">単なる「動き」ではなく、工程が着実に進み成果を生む「働き」に転換すること。ムダが少なく効率の高い状態を指す。</div>
+<div class="ai-zone" id="ai-zone-82">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-82">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-82" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('82')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-82"></div>
+<div class="ai-history-list" id="history-82"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-83">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">ムダを認識し撲滅する</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">つくり過ぎ・手持ち・運搬・加工・在庫・動作・不良品の7種のムダを認識し、根絶することが原価低減への直接の道。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="83">🔊 この節を読む</button>
+<button class="card-tts" data-readall="83" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">つくり過ぎ・手持ち・運搬・加工・在庫・動作・不良品の7種のムダを認識し、根絶することが原価低減への直接の道。</div>
+<div class="detail-body">生産現場のムダは7種類に分類される。つくり過ぎ、手待ち、運搬、加工そのもの、在庫、動作、不良品。</div>
+<div class="ai-zone" id="ai-zone-83">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-83">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-83" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('83')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-83"></div>
+<div class="ai-history-list" id="history-83"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-84">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">バカヨケ</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">不良品の発生を仕組みで未然に防ぐ装置。治具・取付具に工夫を加え、ミスがあれば機械が動かない状態にする。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="84">🔊 この節を読む</button>
+<button class="card-tts" data-readall="84" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">不良品の発生を仕組みで未然に防ぐ装置。治具・取付具に工夫を加え、ミスがあれば機械が動かない状態にする。</div>
+<div class="detail-body">作業ミスや不良の発生を未然に防ぐ仕組み。品物が正しく取り付けられなければ加工が始まらない、ミスがあれば機械が自動で止まる、といった工夫を治具や設備に組み込む考え方。</div>
+<div class="ai-zone" id="ai-zone-84">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-84">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-84" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('84')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-84"></div>
+<div class="ai-history-list" id="history-84"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-85">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">標準作業の徹底</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">サイクルタイム・作業順序・標準手持ちの3要素を現場で自ら定め、守り、改善し続けることが標準作業の本質。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="85">🔊 この節を読む</button>
+<button class="card-tts" data-readall="85" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">サイクルタイム・作業順序・標準手持ちの3要素を現場で自ら定め、守り、改善し続けることが標準作業の本質。</div>
+<div class="detail-body">標準作業を構成する3要素。製品1個の製造にかかる時間を示す「サイクル・タイム」、作業を進める順番である「作業順序」、工程を維持するために必要最小限の仕掛品「標準手持ち」。</div>
+<div class="ai-zone" id="ai-zone-85">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-85">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-85" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('85')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-85"></div>
+<div class="ai-history-list" id="history-85"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-86">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">「流れ作業」と「流し作業」</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">コンベアで品物を流すだけでは「流し作業」。各工程で価値が付加されてこそ「流れ作業」であり、TPSが目指す姿。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="86">🔊 この節を読む</button>
+<button class="card-tts" data-readall="86" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">コンベアで品物を流すだけでは「流し作業」。各工程で価値が付加されてこそ「流れ作業」であり、TPSが目指す姿。</div>
+<div class="detail-body">品物が流れる間に各工程で価値が加えられていくのが「流れ作業」。単にコンベアで運んでいるだけなら、それは「流し作業」であり本質が異なる。</div>
+<div class="ai-zone" id="ai-zone-86">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-86">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-86" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('86')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-86"></div>
+<div class="ai-history-list" id="history-86"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-87">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">多工程持ち</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">1人の作業者が旋盤・フライス盤・ボール盤など複数工程を担当する多工程持ちが、少人化と生産性向上を可能にする。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="87">🔊 この節を読む</button>
+<button class="card-tts" data-readall="87" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">1人の作業者が旋盤・フライス盤・ボール盤など複数工程を担当する多工程持ちが、少人化と生産性向上を可能にする。</div>
+<div class="detail-body">1人の作業者が複数の同種の機械を扱うのが「多数台持ち」。旋盤・フライス盤・ボール盤など異なる種類の工程を1人が担当するのが「多工程持ち」。</div>
+<div class="ai-zone" id="ai-zone-87">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-87">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-87" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('87')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-87"></div>
+<div class="ai-history-list" id="history-87"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-88">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">バトンタッチ・ゾーンをつくれ！</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">リレーのバトンタッチゾーンのように、能力の差を助け合いで補い合うゾーンを設けることで、チーム全体の生産性を高める。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="88">🔊 この節を読む</button>
+<button class="card-tts" data-readall="88" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">リレーのバトンタッチゾーンのように、能力の差を助け合いで補い合うゾーンを設けることで、チーム全体の生産性を高める。</div>
+<div class="detail-body">陸上リレーのバトンタッチ・ゾーンのように、力量差のあるメンバー同士が互いにカバーし合える仕組みをつくるという発想。</div>
+<div class="ai-zone" id="ai-zone-88">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-88">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-88" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('88')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-88"></div>
+<div class="ai-history-list" id="history-88"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-89">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">離れ小島をつくらない</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">作業者を孤立させず、助け合える配置・配分を工夫することで「少人化」と品質向上を同時に実現する。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="89">🔊 この節を読む</button>
+<button class="card-tts" data-readall="89" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">作業者を孤立させず、助け合える配置・配分を工夫することで「少人化」と品質向上を同時に実現する。</div>
+<div class="detail-body">作業者が孤立して配置されていると助け合いができない。作業の組み合わせを工夫し、互いに補い合える配置にすることが「少人化」にもつながる。</div>
+<div class="ai-zone" id="ai-zone-89">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-89">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-89" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('89')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-89"></div>
+<div class="ai-history-list" id="history-89"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-90">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">生産の平準化</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">後工程の引き取りバラつきは前工程へ増幅して伝わる。時間と量を均一化することで全工程のムダを削減する。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="90">🔊 この節を読む</button>
+<button class="card-tts" data-readall="90" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">後工程の引き取りバラつきは前工程へ増幅して伝わる。時間と量を均一化することで全工程のムダを削減する。</div>
+<div class="detail-body">生産の流れにバラツキが大きいほどムダが増える。後工程の引き取り量にムラがあると、そのブレは前工程にさかのぼるほど大きく増幅されてしまう。</div>
+<div class="ai-zone" id="ai-zone-90">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-90">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-90" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('90')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-90"></div>
+<div class="ai-history-list" id="history-90"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-91">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">ロットを小さく、段取り替えをすみやかに</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">ロットを小さくするほど平準化が進む。段取り替えを素早くする能力こそ、多品種少量生産の基盤である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="91">🔊 この節を読む</button>
+<button class="card-tts" data-readall="91" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">ロットを小さくするほど平準化が進む。段取り替えを素早くする能力こそ、多品種少量生産の基盤である。</div>
+<div class="detail-body">生産を平準化するには、ロットをできる限り小さくする必要がある。最終工程がロットを小さくすれば、前工程（プレスなど）も頻繁な段取り替えに対応しなければならない。</div>
+<div class="ai-zone" id="ai-zone-91">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-91">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-91" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('91')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-91"></div>
+<div class="ai-history-list" id="history-91"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-92">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">ライン・ストップを恐れるな！</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">必要なときにいつでも止められるラインこそが強いライン。止めることで問題を表面化させ、改善を積み重ねる。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="92">🔊 この節を読む</button>
+<button class="card-tts" data-readall="92" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">必要なときにいつでも止められるラインこそが強いライン。止めることで問題を表面化させ、改善を積み重ねる。</div>
+<div class="detail-body">必要な時にいつでも止められるラインにしておくことで不良品の発生を防ぎ、少人数で改善を重ねながら、最終的には止める必要のない強い体質のラインをつくり上げる。</div>
+<div class="ai-zone" id="ai-zone-92">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-92">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-92" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('92')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-92"></div>
+<div class="ai-history-list" id="history-92"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-93">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">必要数＝生産量</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">TPSにおける生産量とは市場の必要数そのものである。それ以上つくることはすべてムダになる。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="93">🔊 この節を読む</button>
+<button class="card-tts" data-readall="93" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">TPSにおける生産量とは市場の必要数そのものである。それ以上つくることはすべてムダになる。</div>
+<div class="detail-body">トヨタ生産方式における生産量とは、市場が実際に求める必要数そのものである。</div>
+<div class="ai-zone" id="ai-zone-93">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-93">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-93" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('93')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-93"></div>
+<div class="ai-history-list" id="history-93"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-94">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">稼動率と可動率</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">稼動率（実績/能力）でなく可動率（いつでも動ける状態）100%を目指す。保全の徹底が可動率を支える。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="94">🔊 この節を読む</button>
+<button class="card-tts" data-readall="94" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">稼動率（実績/能力）でなく可動率（いつでも動ける状態）100%を目指す。保全の徹底が可動率を支える。</div>
+<div class="detail-body">「稼動率」は、機械のフル操業能力に対する現時点の生産実績。売れ行きが落ちれば下がる。「可動率」は、動かしたいときに確実に動く状態を指し、理想は100％。</div>
+<div class="ai-zone" id="ai-zone-94">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-94">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-94" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('94')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-94"></div>
+<div class="ai-history-list" id="history-94"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-95">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">作業改善から設備改善へ</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">設備改善はお金がかかりやり直しがきかない。まず作業改善を徹底し、それでも解決しない場合にのみ設備改善に進む。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="95">🔊 この節を読む</button>
+<button class="card-tts" data-readall="95" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">設備改善はお金がかかりやり直しがきかない。まず作業改善を徹底し、それでも解決しない場合にのみ設備改善に進む。</div>
+<div class="detail-body">ルールの見直しや置き場所の整理といった「作業改善」と、設備導入や自働化を伴う「設備改善」は別物。設備改善は費用がかさみ、やり直しがきかない点に注意が必要。</div>
+<div class="ai-zone" id="ai-zone-95">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-95">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-95" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('95')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-95"></div>
+<div class="ai-history-list" id="history-95"></div>
+</div>
+</div>
+</div> <div class="card ch_app" id="sec-96">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">もうけるＩＥ</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">原価低減に直結しないIEは意味がない。トヨタ式IEは「もうけるIE」——利益増につながる改善だけが価値を持つ。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="96">🔊 この節を読む</button>
+<button class="card-tts" data-readall="96" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">原価低減に直結しないIEは意味がない。トヨタ式IEは「もうけるIE」——利益増につながる改善だけが価値を持つ。</div>
+<div class="detail-body">原価低減に直結してこそ意味を持つIE（インダストリアル・エンジニアリング）。これが独自のIEの本質である。</div>
+<div class="ai-zone" id="ai-zone-96">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-96">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-96" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('96')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-96"></div>
+<div class="ai-history-list" id="history-96"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="chapter ch0_ato" id="ch0-ato">
+<div class="chapter-header">
+<span class="chapter-num" style="background:#4A4A4A;">あとがき</span>
+<div>
+<div class="chapter-title">あとがき</div>
+<div class="chapter-sub">量の関数意識からの脱却を訴える（1節）</div>
+</div>
+</div>
+<div class="cards">
+<div class="card ch0_ato" id="sec-97">
+<div class="card-bar"></div>
+<div class="card-head" data-action="toggle">
+<div class="card-title">あとがきを読む</div>
+<button class="card-back" data-action="back-top" title="目次に戻る">📖</button>
+<span class="toggle-btn">＋</span>
+</div>
+<div class="card-summary">TPSは量的拡大によらず、人間の努力と工夫によって低成長時代にもコストダウンを達成できることを示した。量の関数意識からの脱却こそ、これからの企業に求められる姿勢である。</div>
+<div style="padding:4px 16px 10px;display:flex;gap:8px;flex-wrap:wrap;">
+<button class="card-tts" data-readone="97">🔊 この節を読む</button>
+<button class="card-tts" data-readall="97" style="color:#1A6B3C;border-color:#b2d8be;">▶ ここから全部読む</button>
+</div>
+<div class="card-detail">
+<div class="detail-summary">TPSは量的拡大によらず、人間の努力と工夫によって低成長時代にもコストダウンを達成できることを示した。量の関数意識からの脱却こそ、これからの企業に求められる姿勢である。</div>
+<div class="detail-body">トヨタ生産方式が示そうとしたのは、量的な拡大によってではなく、厳しい低成長時代であっても、人間の努力と工夫によってコストダウンを実現できるという一つの実例だった、と結ばれている。当時の自動車産業は輸出主導で伸びていたものの、それにも限界が見えつつあり、「量に頼る発想」からの脱却が呼びかけられている。</div>
+<div class="ai-zone" id="ai-zone-97">
+<div class="ai-zone-title">🤖 AI書評アナライザー <span class="ai-growth-counter">洞察 <span class="count" id="cnt-97">0</span></span></div>
+<textarea class="ai-memo-area" id="memo-97" placeholder="この節を読んで思ったこと、感想、疑問、自分の経験との関連など何でも書いてください..."></textarea>
+<button class="ai-analyze-btn" onclick="analyzeCard('97')">✨ Claudeに分析させる</button>
+<div class="ai-result-block" id="result-97"></div>
+<div class="ai-history-list" id="history-97"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="footer">
+<div style="margin-bottom:10px;font-size:13px;color:#555;line-height:1.8;max-width:600px;margin-left:auto;margin-right:auto;">
+    CopilotやGeminiは、できもしないことを「できる」と言う。<br/>
+    Claudeは誠実である。<br/>
+<span style="font-size:11px;color:#aaa;">——AIに「誠実」という言葉が使われる時代に、私たちはいる。</span>
+</div>
+  AI構造化本棚 | ⚡ Powered by <a href="https://www.anthropic.com" target="_blank">Claude（Anthropic）</a> |
+  <a href="https://www.amazon.co.jp/s?k=%E3%83%88%E3%83%A8%E3%82%BF%E7%94%9F%E7%94%A3%E6%96%B9%E5%BC%8F+%E5%A4%A7%E9%87%8E%E8%80%90%E4%B8%80" target="_blank">Amazonで探す →</a>
+</div>
+<!-- グローバル書評ボタン -->
+<button class="global-review-btn" id="globalReviewBtn" title="書籍全体のAI洞察">🌐</button>
+<!-- グローバル書評パネル -->
+<div class="global-panel" id="globalPanel">
+<div class="global-panel-head">
+<div>
+<div style="font-size:11px;opacity:.7;letter-spacing:1px;">AI BOOK INTELLIGENCE</div>
+<div style="font-size:15px;font-weight:bold;">書籍自己増殖ダッシュボード</div>
+</div>
+<button class="global-close-btn" id="globalPanelClose">×</button>
+</div>
+<div class="global-panel-body">
+<div id="globalStats" style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
+<div style="flex:1;min-width:120px;background:#f0f4ff;border-radius:8px;padding:12px;text-align:center;">
+<div id="statNotes" style="font-size:24px;font-weight:bold;color:#1a1a2e;">0</div>
+<div style="font-size:11px;color:#666;">あなたのメモ数</div>
+</div>
+<div style="flex:1;min-width:120px;background:#fff0f0;border-radius:8px;padding:12px;text-align:center;">
+<div id="statInsights" style="font-size:24px;font-weight:bold;color:var(--blue);">0</div>
+<div style="font-size:11px;color:#666;">AI生成洞察</div>
+</div>
+<div style="flex:1;min-width:120px;background:#f0fff4;border-radius:8px;padding:12px;text-align:center;">
+<div id="statGrowth" style="font-size:24px;font-weight:bold;color:#1A6B3C;">0%</div>
+<div style="font-size:11px;color:#666;">書籍増殖率</div>
+</div>
+</div>
+<div style="margin-bottom:12px;">
+<textarea id="globalMemo" placeholder="書籍全体を通じた感想・疑問・気づきを書いてください。Claudeが全体像から洞察を生成します..." style="width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:13px;font-family:inherit;min-height:70px;resize:vertical;"></textarea>
+<button class="ai-analyze-btn" onclick="analyzeGlobal()" style="margin-top:8px;">🌐 書籍全体を分析する</button>
+</div>
+<div id="globalResult"></div>
+<div id="globalInsightsArea">
+<div style="font-size:12px;font-weight:bold;color:#666;margin-bottom:8px;letter-spacing:1px;">📊 蓄積された洞察マップ</div>
+<div class="insights-grid" id="insightsGrid"></div>
+</div>
+</div>
+</div>
+<div class="tts-bar" id="ttsBar">
+<button class="tts-btn tts-play" id="ttsPlayBtn">▶</button>
+<button class="tts-btn tts-stop-btn" id="ttsStopBtn">■</button>
+<div class="tts-title" id="ttsTitle">—</div>
+<div class="tts-progress"><div class="tts-progress-fill" id="ttsProgress"></div></div>
+<select class="tts-speed" id="ttsSpeed">
+<option value="0.8">遅い</option>
+<option selected="" value="1.0">普通</option>
+<option value="1.3">やや速い</option>
+<option value="1.6">速い</option>
+<option value="2.0">2倍速</option>
+</select>
+<button class="tts-btn tts-stop-btn" id="ttsPrevBtn" style="font-size:14px;">◀</button>
+<button class="tts-btn tts-stop-btn" id="ttsNextBtn" style="font-size:14px;">▶▶</button>
+</div>
+<script>
+var synth=window.speechSynthesis,queue=[],qIdx=0,isPaused=false;
+var ttsVoice=null;
+
+// Android Chrome対応: voicesをonvoiceschangedで確実に取得
+function loadVoices(){
+  var voices=synth.getVoices();
+  // ja-JPを優先、なければ最初の音声を使う
+  ttsVoice = voices.find(function(v){return v.lang==='ja-JP';})
+           || voices.find(function(v){return v.lang.startsWith('ja');})
+           || voices[0]
+           || null;
+}
+loadVoices();
+if(speechSynthesis.onvoiceschanged!==undefined){
+  speechSynthesis.onvoiceschanged=loadVoices;
+}
+function openIndex(){document.getElementById('indexPanel').classList.add('open');document.getElementById('indexOverlay').classList.add('show');document.getElementById('indexToggle').textContent='✕';}
+function closeIndex(){document.getElementById('indexPanel').classList.remove('open');document.getElementById('indexOverlay').classList.remove('show');document.getElementById('indexToggle').textContent='INDEX';}
+document.getElementById('indexToggle').addEventListener('click',function(e){e.preventDefault();document.getElementById('indexPanel').classList.contains('open')?closeIndex():openIndex();},{passive:false});
+document.getElementById('indexClose').addEventListener('click',function(e){e.preventDefault();closeIndex();},{passive:false});
+document.getElementById('indexOverlay').addEventListener('click',function(e){e.preventDefault();closeIndex();},{passive:false});
+document.getElementById('navIndexBtn').addEventListener('click',function(e){e.preventDefault();openIndex();},{passive:false});
+document.querySelectorAll('.index-tab').forEach(function(tab){
+  tab.addEventListener('click',function(e){
+    e.preventDefault();var t=this.getAttribute('data-tab');
+    document.querySelectorAll('.index-tab').forEach(function(x){x.classList.remove('active');});
+    document.querySelectorAll('.index-ch-panel').forEach(function(x){x.classList.remove('active');});
+    this.classList.add('active');
+    document.getElementById('idx-panel-'+t).classList.add('active');
+  },{passive:false});
+});
+// イベント委譲でINDEXジャンプ（display:none内でも確実）
+document.addEventListener('click', function(e) {
+  var a = e.target.closest('[data-close-index]');
+  if (a) {
+    e.preventDefault();
+    var href = a.getAttribute('href');
+    closeIndex();
+    setTimeout(function() {
+      var el = document.querySelector(href);
+      if (el) {
+        var top = el.getBoundingClientRect().top + window.pageYOffset - 60;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    }, 350);
+  }
+  var backBtn = e.target.closest('[data-action="back-top"]');
+  if (backBtn) {
+    e.preventDefault();
+    openIndex();
+    var card = backBtn.closest('.card');
+    if (card) {
+      // アクティブ節に対応するタブを自動選択
+      var cardClass = Array.from(card.classList).find(function(c){ return c.startsWith('ch'); });
+      var chMap = {'ch0':1,'ch1':2,'ch2':3,'ch3':4,'ch4':5,'ch5':6,'ch_app':7,'ch0_ato':8};
+      var tabNum = chMap[cardClass];
+      if (tabNum) {
+        document.querySelectorAll('.index-tab').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.index-ch-panel').forEach(function(p){ p.classList.remove('active'); });
+        var tab = document.querySelector('[data-tab="'+tabNum+'"]');
+        var panel = document.getElementById('idx-panel-'+tabNum);
+        if (tab) tab.classList.add('active');
+        if (panel) panel.classList.add('active');
+      }
+      // 現在の節リンクをハイライト
+      var secId = card.id;
+      setTimeout(function(){
+        var link = document.querySelector('.index-list a[href="#'+secId+'"]');
+        if (link) {
+          link.classList.add('active');
+          link.scrollIntoView({ block:'center' });
+        }
+      }, 100);
+    }
+  }
+}, false);
+window.addEventListener('scroll',function(){
+  var current='';
+  document.querySelectorAll('.card[id^="sec-"]').forEach(function(c){
+    if(c.getBoundingClientRect().top<window.innerHeight*0.45)current=c.id;
+  });
+  document.querySelectorAll('.index-list a').forEach(function(a){
+    a.classList.toggle('active',a.getAttribute('href')==='#'+current);
+  });
+});
+document.querySelectorAll('[data-action="toggle"]').forEach(function(head){
+  head.addEventListener('click',function(e){
+    e.preventDefault();
+    var card=this.closest('.card');if(!card)return;
+    var isOpen=card.classList.contains('open');
+    card.classList.toggle('open');
+    var btn=card.querySelector('.toggle-btn');if(btn)btn.textContent=isOpen?'＋':'－';
+  },{passive:false});
+});
+function getCardData(card){
+  var title=(card.querySelector('.card-title')||{}).textContent||'';
+  var summary=(card.querySelector('.card-summary')||{}).textContent||'';
+  var body=(card.querySelector('.detail-body')||{}).textContent||'';
+  return{title:title.trim(),text:title.trim()+'。'+summary.trim()+'。'+body.trim(),el:card};
+}
+function readOne(idx){var c=document.getElementById('sec-'+idx);if(!c)return;queue=[getCardData(c)];qIdx=0;startQueue();}
+function readAllFrom(idx){
+  queue=[];
+  document.querySelectorAll('.card[id^="sec-"]').forEach(function(c){
+    var i=parseInt(c.id.replace('sec-',''));if(i>=idx)queue.push(getCardData(c));
+  });
+  queue.sort(function(a,b){return parseInt(a.el.id.replace('sec-',''))-parseInt(b.el.id.replace('sec-',''));});
+  qIdx=0;startQueue();
+}
+function startQueue(){
+  if(synth.speaking) synth.cancel();
+  isPaused=false;
+  document.getElementById('ttsBar').classList.add('show');
+  // voicesが未ロードなら再取得してから再生
+  if(!ttsVoice) loadVoices();
+  setTimeout(function(){
+    if(!ttsVoice) loadVoices();
+    playItem();
+  }, 200);
+}
+function playItem(){
+  if(qIdx>=queue.length){ttsStop();return;}
+  var item=queue[qIdx];
+  document.querySelectorAll('.card.speaking').forEach(function(c){c.classList.remove('speaking');});
+  item.el.classList.add('speaking');
+  item.el.scrollIntoView({behavior:'smooth',block:'center'});
+  if(!item.el.classList.contains('open')){item.el.classList.add('open');var btn=item.el.querySelector('.toggle-btn');if(btn)btn.textContent='－';}
+  document.getElementById('ttsTitle').textContent='('+(qIdx+1)+'/'+queue.length+') '+item.title;
+  document.getElementById('ttsProgress').style.width=(qIdx/queue.length*100)+'%';
+  document.getElementById('ttsPlayBtn').innerHTML='&#9646;&#9646;';
+  var u=new SpeechSynthesisUtterance(item.text);
+  if(ttsVoice){u.voice=ttsVoice;u.lang=ttsVoice.lang;}else{u.lang='ja-JP';}
+  u.rate=parseFloat(document.getElementById('ttsSpeed').value);
+  u.volume=1;u.pitch=1;
+  u.onend=function(){if(!isPaused){qIdx++;playItem();}};
+  u.onerror=function(){qIdx++;playItem();};
+  synth.speak(u);
+}
+function ttsToggle(){if(synth.speaking&&!synth.paused){synth.pause();isPaused=true;document.getElementById('ttsPlayBtn').innerHTML='&#9654;';}else if(synth.paused){synth.resume();isPaused=false;document.getElementById('ttsPlayBtn').innerHTML='&#9646;&#9646;';}else if(queue.length>0){playItem();}}
+function ttsStop(){synth.cancel();isPaused=false;queue=[];document.querySelectorAll('.card.speaking').forEach(function(c){c.classList.remove('speaking');});document.getElementById('ttsBar').classList.remove('show');document.getElementById('ttsTitle').textContent='—';document.getElementById('ttsProgress').style.width='0%';document.getElementById('ttsPlayBtn').innerHTML='&#9654;';}
+function ttsNext(){synth.cancel();isPaused=false;qIdx=Math.min(qIdx+1,queue.length-1);playItem();}
+function ttsPrev(){synth.cancel();isPaused=false;qIdx=Math.max(qIdx-1,0);playItem();}
+document.getElementById('ttsPlayBtn').addEventListener('click',function(e){e.preventDefault();ttsToggle();},{passive:false});
+document.getElementById('ttsStopBtn').addEventListener('click',function(e){e.preventDefault();ttsStop();},{passive:false});
+document.getElementById('ttsNextBtn').addEventListener('click',function(e){e.preventDefault();ttsNext();},{passive:false});
+document.getElementById('ttsPrevBtn').addEventListener('click',function(e){e.preventDefault();ttsPrev();},{passive:false});
+document.getElementById('ttsSpeed').addEventListener('change',function(){if(synth.speaking){var i=qIdx;synth.cancel();isPaused=false;qIdx=i;setTimeout(playItem,80);}});
+document.querySelectorAll('[data-readone]').forEach(function(btn){btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();readOne(parseInt(this.getAttribute('data-readone')));},{passive:false});});
+document.querySelectorAll('[data-readall]').forEach(function(btn){btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();readAllFrom(parseInt(this.getAttribute('data-readall')));},{passive:false});});
+
+// ===== AI書評・自己増殖システム =====
+var AI_STORAGE_KEY = 'tps_ai_insights_v1';
+
+function loadStorage() {
+  try { return JSON.parse(localStorage.getItem(AI_STORAGE_KEY) || '{}'); } catch(e) { return {}; }
+}
+function saveStorage(data) {
+  try { localStorage.setItem(AI_STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+}
+
+function updateCounters() {
+  var data = loadStorage();
+  var totalNotes = 0, totalInsights = 0;
+  Object.keys(data).forEach(function(k) {
+    if (data[k].memos) totalNotes += data[k].memos.length;
+    if (data[k].insights) totalInsights += data[k].insights.length;
+  });
+  document.getElementById('statNotes').textContent = totalNotes;
+  document.getElementById('statInsights').textContent = totalInsights;
+  var pct = Math.min(100, Math.round((totalInsights / 98) * 100));
+  document.getElementById('statGrowth').textContent = pct + '%';
+
+  // 各カードのカウンター更新
+  Object.keys(data).forEach(function(sid) {
+    var cnt = document.getElementById('cnt-' + sid);
+    if (cnt) {
+      var n = (data[sid].insights || []).length;
+      cnt.textContent = n;
+      if (n > 0) cnt.style.background = '#1A6B3C';
+    }
+  });
+}
+
+function renderHistory(sid) {
+  var data = loadStorage();
+  var hist = document.getElementById('history-' + sid);
+  if (!hist) return;
+  var entries = (data[sid] && data[sid].insights) ? data[sid].insights : [];
+  if (entries.length === 0) { hist.innerHTML = ''; return; }
+  var html = '<div style="font-size:11px;color:#aaa;margin:10px 0 6px;letter-spacing:1px;">📚 過去の洞察 (' + entries.length + '件)</div>';
+  entries.slice(-3).reverse().forEach(function(e) {
+    html += '<div class="ai-history-item"><div class="ai-history-meta"><span>🗓 ' + e.date + '</span><span>メモ: ' + e.memo.slice(0,20) + '…</span></div><div class="ai-history-content">' + e.html + '</div></div>';
+  });
+  hist.innerHTML = html;
+}
+
+function getCardContext(sid) {
+  var card = document.getElementById('sec-' + sid);
+  if (!card) return '';
+  var title = (card.querySelector('.card-title') || {}).textContent || '';
+  var summary = (card.querySelector('.card-summary') || {}).textContent || '';
+  var body = (card.querySelector('.detail-body') || {}).textContent || '';
+  return '節タイトル: ' + title.trim() + '\n要約: ' + summary.trim() + '\n本文: ' + body.trim();
+}
+
+async function analyzeCard(sid) {
+  var memoEl = document.getElementById('memo-' + sid);
+  var resultEl = document.getElementById('result-' + sid);
+  var btn = document.querySelector('#ai-zone-' + sid + ' .ai-analyze-btn');
+  var memo = memoEl ? memoEl.value.trim() : '';
+
+  if (!memo) {
+    resultEl.classList.add('show');
+    resultEl.innerHTML = '<div style="padding:12px;color:#c0392b;font-size:13px;">💡 まずメモや感想を入力してください。</div>';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '分析中...';
+  resultEl.classList.add('show');
+  resultEl.innerHTML = '<div class="ai-loading"><div class="ai-spinner"></div> Claudeが分析しています...</div>';
+
+  var cardCtx = getCardContext(sid);
+  var data = loadStorage();
+  var pastInsights = (data[sid] && data[sid].insights) ? data[sid].insights.slice(-2).map(function(i){return i.memo;}).join(' / ') : '';
+
+  var prompt = `あなたは「トヨタ生産方式」の書籍アナライザーです。
+読者のメモを解析し、書籍の価値を高める洞察を生成してください。
+
+【節の内容】
+${cardCtx}
+
+【読者のメモ・感想】
+${memo}
+
+${pastInsights ? '【以前の読者メモ（参考）】\n' + pastInsights : ''}
+
+以下の形式でHTMLを返してください（余計な前置きなし、HTMLのみ）：
+<h4>💡 深掘り洞察</h4>
+<p>（メモから見えてくる本質的な気づき、2-3文）</p>
+<h4>🔗 現代への接続</h4>
+<p>（このトヨタの概念が現代ビジネス・AI・社会でどう生きているか）</p>
+<h4>❓ 問い直し</h4>
+<p>（読者の思考をさらに深める問いかけ、1つ）</p>
+<h4>🏷️ キーワード</h4>
+<span class="tag">タグ1</span><span class="tag">タグ2</span><span class="tag">タグ3</span>`;
+
+  // ===== デモモード（APIキーなしでイメージ確認用） =====
+  var DEMO_MODE = true; // APIキー取得後は false に変更
+
+  try {
+    var html = '';
+    if (DEMO_MODE) {
+      // 1.5秒待ってデモ応答を返す
+      await new Promise(function(r){ setTimeout(r, 1500); });
+      var card = document.getElementById('sec-' + sid);
+      var cardTitle = card ? (card.querySelector('.card-title')||{}).textContent||'' : '';
+      var demoInsights = [
+        { insight: 'あなたのメモは、この節の本質を鋭く捉えています。「' + memo.slice(0,15) + '…」という視点は、トヨタが50年かけて体得した現場感覚と共鳴しています。', modern: 'この概念は現代のアジャイル開発やリーン・スタートアップに直接受け継がれています。SpotifyやAmazonの開発手法にも同じ哲学が息づいています。', question: 'もしあなたの職場・生活にこの原則を1つだけ適用するとしたら、どこから始めますか？', tags: ['現場主義', 'ムダ排除', 'カイゼン'] },
+        { insight: 'このメモからは、理論と実践の橋渡しへの関心が見えます。大野耐一が言う「目で見る管理」は、あなたが感じた違和感の答えかもしれません。', modern: 'AIと人間の協働においても、異常を即座に検知して止める「自働化」の発想は極めて重要です。ChatGPTのコンテンツフィルターも同じ思想です。', question: '「止める勇気」と「流し続けるプレッシャー」、あなたの組織ではどちらが強いですか？', tags: ['自働化', 'JIT', '問題の可視化'] },
+        { insight: 'このメモは表面的な理解を超えています。トヨタが「逆常識」と呼ぶ発想の転換は、あなたの問いそのものです。', modern: 'スタートアップの「MVP（最小限の製品）」思想も、必要なものを必要なだけ作るJITの現代版です。無駄な機能開発をしない判断力が問われます。', question: '「後工程はお客様」という考え方を、あなたの仕事の流れに当てはめると何が変わりますか？', tags: ['かんばん', '後工程', 'プル型思考'] }
+      ];
+      var d = demoInsights[parseInt(sid) % 3];
+      html = '<h4>💡 深掘り洞察</h4><p>' + d.insight + '</p>' +
+             '<h4>🔗 現代への接続</h4><p>' + d.modern + '</p>' +
+             '<h4>❓ 問い直し</h4><p>' + d.question + '</p>' +
+             '<h4>🏷️ キーワード</h4>' + d.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join('') +
+             '<p style="margin-top:12px;padding:8px;background:#fff8e1;border-radius:6px;font-size:11px;color:#888;">⚠️ これはデモ表示です。APIキー設定後に本物のClaude分析が使えます。</p>';
+    } else {
+      var resp = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+      var json = await resp.json();
+      html = (json.content && json.content[0] && json.content[0].text) ? json.content[0].text : '';
+      html = html.replace(/```html?/gi,'').replace(/```/g,'').trim();
+    }
+
+    resultEl.innerHTML = '<div class="ai-result-header"><span>✨ AI洞察 — ' + new Date().toLocaleDateString('ja-JP') + '</span><span class="ai-saved-badge">保存済み</span></div><div class="ai-result-body">' + html + '</div>';
+
+    // ストレージに保存
+    if (!data[sid]) data[sid] = { memos: [], insights: [] };
+    data[sid].memos.push(memo);
+    data[sid].insights.push({ date: new Date().toLocaleDateString('ja-JP'), memo: memo, html: html });
+    saveStorage(data);
+    updateCounters();
+    renderHistory(sid);
+    memoEl.value = '';
+  } catch(e) {
+    resultEl.innerHTML = '<div style="padding:12px;color:#c0392b;font-size:13px;">⚠️ エラーが発生しました。APIキーを確認してください。</div>';
+  }
+  btn.disabled = false;
+  btn.innerHTML = '✨ Claudeに分析させる';
+}
+
+async function analyzeGlobal() {
+  var memo = document.getElementById('globalMemo').value.trim();
+  var resultEl = document.getElementById('globalResult');
+  var btn = document.querySelector('#globalPanel .ai-analyze-btn');
+  if (!memo) {
+    resultEl.innerHTML = '<div style="color:#c0392b;font-size:13px;padding:8px 0;">💡 全体の感想を入力してください。</div>';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = '分析中...';
+  resultEl.innerHTML = '<div class="ai-loading"><div class="ai-spinner"></div> 書籍全体をAIが分析しています...</div>';
+
+  var data = loadStorage();
+  var allMemos = [];
+  Object.keys(data).forEach(function(sid) {
+    if (data[sid].memos) data[sid].memos.forEach(function(m){ allMemos.push(m); });
+  });
+
+  var prompt = `「トヨタ生産方式（大野耐一著）」全体の書評アナライザーとして機能してください。
+
+【読者の全体感想】
+${memo}
+
+${allMemos.length > 0 ? '【読者の節ごとメモ集（抜粋）】\n' + allMemos.slice(-5).join('\n---\n') : ''}
+
+この読者の読書体験から、書籍の価値を最大化する洞察を生成してください。
+以下のHTMLのみ返してください：
+
+<h4>📖 あなたの読書パターン分析</h4>
+<p>（この読者のメモから見える思考の特徴・強みを2-3文で）</p>
+<h4>🚀 トヨタ哲学のあなたへの応用</h4>
+<p>（この読者の感想から推測される具体的な活用シナリオ）</p>
+<h4>📚 次に読むべき本</h4>
+<p>（この読者に最適な関連書籍3冊とその理由）</p>
+<h4>🌱 書籍から生まれた新たな問い</h4>
+<p>（この書籍と読者のメモが生み出す新しい問い・仮説）</p>`;
+
+  try {
+    var html = '';
+    if (DEMO_MODE) {
+      await new Promise(function(r){ setTimeout(r, 2000); });
+      html = '<h4>📖 あなたの読書パターン分析</h4>' +
+        '<p>あなたのメモには「現場」と「仕組み」への強い関心が見えます。理論を実践に落とし込もうとする姿勢が一貫しており、トヨタ式の本質的な継承者的視点をお持ちです。</p>' +
+        '<h4>🚀 トヨタ哲学のあなたへの応用</h4>' +
+        '<p>あなたの感想から推察するに、日常業務の「ムダ」を可視化するところから始めると効果的です。まず1週間、自分の仕事の流れを「かんばん」的に書き出してみてください。</p>' +
+        '<h4>📚 次に読むべき本</h4>' +
+        '<p>①「ザ・ゴール」エリヤフ・ゴールドラット——制約理論でTPSを補完。②「リーン・スタートアップ」エリック・リース——現代版TPS。③「失敗の本質」戸部良一——日本型組織の対比として必読。</p>' +
+        '<h4>🌱 書籍から生まれた新たな問い</h4>' +
+        '<p>「ムダを排除した先に何が残るのか？」——大野耐一は効率を追求したが、その先に「人間らしい仕事」を見ていた。AIが大量のムダを自動排除する時代、人間の役割は何になるのか？</p>' +
+        '<p style="margin-top:12px;padding:8px;background:#fff8e1;border-radius:6px;font-size:11px;color:#888;">⚠️ これはデモ表示です。APIキー設定後に本物のClaude分析が使えます。</p>';
+    } else {
+      var resp = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+      var json = await resp.json();
+      html = (json.content && json.content[0] && json.content[0].text) ? json.content[0].text : '';
+      html = html.replace(/```html?/gi,'').replace(/```/g,'').trim();
+    }
+    resultEl.innerHTML = '<div class="ai-result-block show"><div class="ai-result-header"><span>🌐 書籍全体AI分析 — ' + new Date().toLocaleDateString('ja-JP') + '</span></div><div class="ai-result-body">' + html + '</div></div>';
+    document.getElementById('globalMemo').value = '';
+    updateInsightsGrid();
+  } catch(e) {
+    resultEl.innerHTML = '<div style="color:#c0392b;padding:8px 0;font-size:13px;">⚠️ エラーが発生しました。</div>';
+  }
+  btn.disabled = false;
+  btn.innerHTML = '🌐 書籍全体を分析する';
+}
+
+function updateInsightsGrid() {
+  var data = loadStorage();
+  var grid = document.getElementById('insightsGrid');
+  if (!grid) return;
+  var items = [];
+  Object.keys(data).forEach(function(sid) {
+    var card = document.getElementById('sec-' + sid);
+    var title = card ? (card.querySelector('.card-title') || {}).textContent || ('節'+sid) : ('節'+sid);
+    var insights = data[sid].insights || [];
+    if (insights.length > 0) {
+      items.push({ sid: sid, title: title.trim(), count: insights.length, latest: insights[insights.length-1] });
+    }
+  });
+  if (items.length === 0) {
+    grid.innerHTML = '<div style="color:#aaa;font-size:13px;padding:8px;">まだ洞察がありません。各節でメモを書いてみてください。</div>';
+    return;
+  }
+  grid.innerHTML = items.map(function(it) {
+    return '<div class="insight-card" onclick="document.getElementById(\'globalPanel\').classList.remove(\'show\');setTimeout(function(){var el=document.getElementById(\'sec-\'+' + JSON.stringify(it.sid) + ');if(el){el.scrollIntoView({behavior:\'smooth\',block:\'center\'});el.classList.add(\'open\');}},300)">' +
+      '<div class="ic-title">📌 ' + it.title + ' <span style="float:right;color:#999;font-size:10px;">' + it.count + '件</span></div>' +
+      '<div class="ic-body">' + it.latest.memo.slice(0, 60) + '…</div>' +
+      '</div>';
+  }).join('');
+}
+
+// グローバルパネル開閉
+document.getElementById('globalReviewBtn').addEventListener('click', function() {
+  document.getElementById('globalPanel').classList.toggle('show');
+  updateInsightsGrid();
+  updateCounters();
+});
+document.getElementById('globalPanelClose').addEventListener('click', function() {
+  document.getElementById('globalPanel').classList.remove('show');
+});
+
+// 初期化
+updateCounters();
+// 保存済みデータを各カードに復元
+(function() {
+  var data = loadStorage();
+  Object.keys(data).forEach(function(sid) {
+    renderHistory(sid);
+    var cnt = document.getElementById('cnt-' + sid);
+    if (cnt) {
+      var n = (data[sid].insights || []).length;
+      cnt.textContent = n;
+      if (n > 0) cnt.style.background = '#1A6B3C';
+    }
+  });
+})();
+</script>
+</body></html>

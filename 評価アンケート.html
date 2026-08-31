@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「トヨタ生産方式」AI構造化本棚 評価アンケート</title>
+<style>
+  :root {
+    --ink: #1c2b24;
+    --paper: #f6f3ea;
+    --line: #c9c0a8;
+    --accent: #8a6d3b;
+    --accent-deep: #5c4a28;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    line-height: 1.85;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 24px;
+    margin-bottom: 32px;
+  }
+  .kicker {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--accent-deep);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 26px;
+    margin: 0 0 16px;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+  .lead {
+    font-size: 15px;
+    color: #3d4a41;
+    margin: 0;
+  }
+  .lead a { color: var(--accent-deep); }
+  .q-block {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 24px 24px 20px;
+    margin-bottom: 20px;
+  }
+  .q-num {
+    font-size: 12px;
+    color: var(--accent);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+  .q-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 14px;
+  }
+  .scale {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .scale label {
+    flex: 1;
+    min-width: 56px;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 10px 4px;
+    font-size: 13px;
+    cursor: pointer;
+    background: var(--paper);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .scale input { display: none; }
+  .scale input:checked + span {
+    display: block;
+  }
+  .scale label:has(input:checked) {
+    background: var(--accent);
+    border-color: var(--accent-deep);
+    color: #fff;
+  }
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #7a7264;
+    margin-top: 6px;
+  }
+  .choice-group label {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    background: var(--paper);
+  }
+  .choice-group label:has(input:checked) {
+    background: var(--accent);
+    border-color: var(--accent-deep);
+    color: #fff;
+  }
+  .choice-group input { margin-right: 8px; }
+  textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    min-height: 90px;
+    background: var(--paper);
+    resize: vertical;
+  }
+  input[type="text"] {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    background: var(--paper);
+  }
+  .actions {
+    margin-top: 32px;
+    text-align: center;
+  }
+  button {
+    background: var(--accent-deep);
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    padding: 14px 36px;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+  }
+  button:hover { background: #4a3b20; }
+  .result {
+    display: none;
+    margin-top: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 20px;
+    white-space: pre-wrap;
+    font-size: 13px;
+    font-family: "Courier New", monospace;
+    line-height: 1.7;
+  }
+  .result.show { display: block; }
+  .copy-note {
+    display: none;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--accent-deep);
+  }
+  .copy-note.show { display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">奈良高専野球部OB会</div>
+    <h1>「トヨタ生産方式」AI構造化本棚<br>評価アンケート</h1>
+    <p class="lead">
+      大野耐一『トヨタ生産方式』をAIで構造化し、スマホで読みやすい形にまとめました。
+      高専生への教育的活用を検討しております。ご多用のところ恐縮ですが、忌憚のないご意見をお聞かせください。<br><br>
+      本棚：<a href="https://ntc71ekoi-max.github.io/bookshelf/" target="_blank">https://ntc71ekoi-max.github.io/bookshelf/</a>
+    </p>
+  </header>
+
+  <form id="evalForm">
+    <div class="q-block">
+      <div class="q-num">Q1</div>
+      <p class="q-title">読みやすさ<br><span style="font-weight:400;font-size:13px;color:#5a5348;">本棚形式（カードのタップ展開・目次ジャンプ）は、原著や一般的な要約本と比べて読みやすいと感じますか</span></p>
+      <div class="scale" data-q="q1">
+        <label><input type="radio" name="q1" value="1"><span>1</span></label>
+        <label><input type="radio" name="q1" value="2"><span>2</span></label>
+        <label><input type="radio" name="q1" value="3"><span>3</span></label>
+        <label><input type="radio" name="q1" value="4"><span>4</span></label>
+        <label><input type="radio" name="q1" value="5"><span>5</span></label>
+      </div>
+      <div class="scale-labels"><span>そう思わない</span><span>非常にそう思う</span></div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">Q2</div>
+      <p class="q-title">内容の正確さ・充実度<br><span style="font-weight:400;font-size:13px;color:#5a5348;">添付の参考資料（第1章の詳細要約）と見比べて、本棚版は要点を十分に押さえられていると感じますか</span></p>
+      <div class="scale" data-q="q2">
+        <label><input type="radio" name="q2" value="1"><span>1</span></label>
+        <label><input type="radio" name="q2" value="2"><span>2</span></label>
+        <label><input type="radio" name="q2" value="3"><span>3</span></label>
+        <label><input type="radio" name="q2" value="4"><span>4</span></label>
+        <label><input type="radio" name="q2" value="5"><span>5</span></label>
+      </div>
+      <div class="scale-labels"><span>そう思わない</span><span>非常にそう思う</span></div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">Q3</div>
+      <p class="q-title">教育的価値<br><span style="font-weight:400;font-size:13px;color:#5a5348;">高専生（後輩）に「問題解決・改善」の視点を伝える教材として、活用する価値があると思いますか</span></p>
+      <div class="scale" data-q="q3">
+        <label><input type="radio" name="q3" value="1"><span>1</span></label>
+        <label><input type="radio" name="q3" value="2"><span>2</span></label>
+        <label><input type="radio" name="q3" value="3"><span>3</span></label>
+        <label><input type="radio" name="q3" value="4"><span>4</span></label>
+        <label><input type="radio" name="q3" value="5"><span>5</span></label>
+      </div>
+      <div class="scale-labels"><span>そう思わない</span><span>非常にそう思う</span></div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">Q4</div>
+      <p class="q-title">著作権面での印象<br><span style="font-weight:400;font-size:13px;color:#5a5348;">原文の丸写しではなく、要点を自分の言葉で再構成している点について</span></p>
+      <div class="choice-group" data-q="q4">
+        <label><input type="radio" name="q4" value="問題ないと思う">問題ないと思う</label>
+        <label><input type="radio" name="q4" value="やや気になる点がある">やや気になる点がある</label>
+        <label><input type="radio" name="q4" value="問題があると思う">問題があると思う</label>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">Q5</div>
+      <p class="q-title">読み上げ機能について<br><span style="font-weight:400;font-size:13px;color:#5a5348;">音声読み上げ機能は、実用性があると感じますか</span></p>
+      <div class="scale" data-q="q5">
+        <label><input type="radio" name="q5" value="1"><span>1</span></label>
+        <label><input type="radio" name="q5" value="2"><span>2</span></label>
+        <label><input type="radio" name="q5" value="3"><span>3</span></label>
+        <label><input type="radio" name="q5" value="4"><span>4</span></label>
+        <label><input type="radio" name="q5" value="5"><span>5</span></label>
+      </div>
+      <div class="scale-labels"><span>そう思わない</span><span>非常にそう思う</span></div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">Q6</div>
+      <p class="q-title">改善してほしい点</p>
+      <textarea name="q6" placeholder="自由にご記入ください"></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">Q7</div>
+      <p class="q-title">他の書籍・教材への展開について<br><span style="font-weight:400;font-size:13px;color:#5a5348;">同様の形式（トヨタ関連など40編）を今後も作成していくことについて、ご意見があれば</span></p>
+      <textarea name="q7" placeholder="自由にご記入ください"></textarea>
+    </div>
+
+    <div class="q-block">
+      <div class="q-num">Q8</div>
+      <p class="q-title">お名前<span style="font-weight:400;font-size:13px;color:#5a5348;">（任意）</span></p>
+      <input type="text" name="q8" placeholder="例：志村 幸紀">
+    </div>
+
+    <div class="actions">
+      <button type="submit">回答をまとめる</button>
+    </div>
+  </form>
+
+  <div class="result" id="result"></div>
+  <div class="copy-note" id="copyNote">↑ この内容をコピーして、メールやメッセージでお送りください</div>
+</div>
+
+<script>
+document.getElementById('evalForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const data = new FormData(e.target);
+  const labels = {
+    q1: 'Q1. 読みやすさ',
+    q2: 'Q2. 内容の正確さ・充実度',
+    q3: 'Q3. 教育的価値',
+    q4: 'Q4. 著作権面での印象',
+    q5: 'Q5. 読み上げ機能について',
+    q6: 'Q6. 改善してほしい点',
+    q7: 'Q7. 他の書籍・教材への展開について',
+    q8: 'お名前'
+  };
+  let out = '【「トヨタ生産方式」AI構造化本棚 評価アンケート 回答】\n\n';
+  for (const key of ['q1','q2','q3','q4','q5','q6','q7','q8']) {
+    const v = data.get(key) || '（未回答）';
+    out += labels[key] + '： ' + v + '\n';
+  }
+  const resultEl = document.getElementById('result');
+  resultEl.textContent = out;
+  resultEl.classList.add('show');
+  document.getElementById('copyNote').classList.add('show');
+
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(out).catch(()=>{});
+  }
+  resultEl.scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

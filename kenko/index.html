@@ -1,0 +1,928 @@
+```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OB健康・長寿ノート — 奈良高専野球部OB向け健康・長寿情報共有サイト</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              900: '#143326',
+              800: '#1b4332',
+              700: '#2d6a4f',
+              600: '#40916c',
+              100: '#e8f3ee',
+              50:  '#f2f8f5'
+            },
+            cream: {
+              50:  '#fdfbf7',
+              100: '#f4f1ea',
+              200: '#e8e2d5'
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Hiragino Kaku Gothic ProN"', '"Yu Gothic"', 'Meiryo', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --base-font-size: 17px;
+    }
+
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #fdfbf7;
+      color: #1f2937;
+      line-height: 1.85;
+      letter-spacing: 0.02em;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f4f1ea;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2d6a4f;
+      border-radius: 9999px;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+      }
+      .article-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #999999 !important;
+        margin-bottom: 1.5rem !important;
+        background: #ffffff !important;
+      }
+      .article-details {
+        display: block !important;
+      }
+      header {
+        background: #1b4332 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-forest-700 selection:text-white">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" role="status" aria-live="polite" class="no-print fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-forest-800 text-white px-6 py-4 rounded-2xl shadow-2xl border-2 border-forest-600 flex items-center gap-3 max-w-md">
+      <svg class="w-6 h-6 text-emerald-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toast-message" class="font-bold text-base"></span>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="bg-forest-800 text-cream-50 shadow-lg border-b-4 border-forest-600">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-forest-900/80 text-emerald-200 px-3.5 py-1 rounded-full text-sm font-bold mb-2.5 border border-forest-600">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M6.5 6.5c2.5 2.5 2.5 8.5 0 11"></path>
+              <path d="M17.5 6.5c-2.5 2.5-2.5 8.5 0 11"></path>
+            </svg>
+            <span>奈良高専野球部 OB会 健康・長寿アーカイブ</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-snug">
+            OB健康・長寿ノート
+          </h1>
+          <p class="text-cream-100/90 text-sm sm:text-base mt-1.5 font-medium">
+            テレビ科学番組・医療ニュース・専門資料のAI要約を、先輩・仲間の健康寿命延伸のために共有するノート
+          </p>
+        </div>
+
+        <!-- Utility Buttons -->
+        <div class="no-print flex flex-wrap items-center gap-3 pt-1 lg:pt-0">
+          <button id="font-toggle-btn" type="button" onclick="toggleFontSize()" class="bg-cream-50 hover:bg-cream-100 text-forest-900 font-bold px-4 py-3 rounded-xl shadow-md transition flex items-center gap-2 border-2 border-cream-200 focus:outline-none focus:ring-4 focus:ring-emerald-300">
+            <svg class="w-5 h-5 text-forest-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M4 6h16M4 12h10m-10 6h16"></path>
+            </svg>
+            <span id="font-toggle-label">文字の大きさ：標準</span>
+          </button>
+
+          <button type="button" onclick="window.print()" class="bg-forest-700 hover:bg-forest-600 text-white font-bold px-4 py-3 rounded-xl shadow-md transition flex items-center gap-2 border-2 border-forest-600 focus:outline-none focus:ring-4 focus:ring-emerald-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+            </svg>
+            <span>印刷する</span>
+          </button>
+
+          <button type="button" onclick="openEditorModal()" class="bg-amber-500 hover:bg-amber-400 text-forest-900 font-black px-4 py-3 rounded-xl shadow-md transition flex items-center gap-2 border-2 border-amber-300 focus:outline-none focus:ring-4 focus:ring-amber-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+            </svg>
+            <span>＋ 要約を追加・HTML出力</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- Welcome & Quick Guide -->
+    <section class="bg-cream-100 border-2 border-cream-200 rounded-2xl p-5 sm:p-6 mb-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-forest-800 flex items-center gap-2">
+            <span class="inline-block w-3 h-3 rounded-full bg-forest-700"></span>
+            グラウンドで培った体力を、生涯の健康資産へ
+          </h2>
+          <p class="text-gray-700 mt-1 text-base">
+            NHK科学番組や医療ニュース、理学療法士の指導ポイントを分かりやすく整理しました。下のテーマボタンや検索欄から気になる記事をお選びください。
+          </p>
+        </div>
+        <div class="no-print shrink-0 flex gap-2">
+          <button type="button" onclick="toggleAllArticles(true)" class="text-sm font-bold text-forest-800 bg-white hover:bg-forest-50 border-2 border-forest-700/30 px-3.5 py-2 rounded-xl transition">
+            すべて開く
+          </button>
+          <button type="button" onclick="toggleAllArticles(false)" class="text-sm font-bold text-gray-700 bg-white hover:bg-gray-100 border-2 border-gray-300 px-3.5 py-2 rounded-xl transition">
+            コンパクト表示
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filter Tabs & Keyword Search -->
+    <section class="no-print bg-white border-2 border-cream-200 rounded-2xl p-4 sm:p-6 mb-8 shadow-sm space-y-5">
+      <div>
+        <label class="block text-sm font-bold text-forest-800 mb-2.5">テーマで絞り込む：</label>
+        <div id="category-tabs" class="flex flex-wrap gap-2.5" role="tablist" aria-label="健康テーマカテゴリー"></div>
+      </div>
+
+      <div class="pt-2 border-t border-cream-200">
+        <label for="search-input" class="block text-sm font-bold text-forest-800 mb-2">キーワードで探す（例：ウォーキング、塩田先生、睡眠、3割負担、オートファジー）：</label>
+        <div class="relative flex items-center">
+          <svg class="w-5 h-5 text-forest-700 absolute left-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="気になる言葉を入力してください..."
+            oninput="handleSearch(this.value)"
+            class="w-full pl-12 pr-24 py-3.5 bg-cream-50 border-2 border-forest-700/30 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:border-forest-700 focus:bg-white transition font-medium"
+          >
+          <button
+            id="clear-search-btn"
+            type="button"
+            onclick="clearSearch()"
+            class="hidden absolute right-3 bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm font-bold px-3 py-1.5 rounded-lg transition"
+          >
+            クリア
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-sm font-bold text-forest-800 pt-1">
+        <span id="result-count">全 6 件の記事を表示中</span>
+        <span class="text-gray-500 font-normal hidden sm:inline">※各カードの「詳細を読む / 閉じる」で開閉できます</span>
+      </div>
+    </section>
+
+    <!-- Articles Container -->
+    <section id="articles-container" class="space-y-7" aria-live="polite"></section>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden bg-white border-2 border-cream-200 rounded-2xl p-10 text-center my-6">
+      <p class="text-xl font-bold text-forest-800 mb-2">該当する記事が見つかりませんでした</p>
+      <p class="text-gray-600 mb-5">検索キーワードを変えるか、「すべて」のカテゴリーをお試しください。</p>
+      <button type="button" onclick="resetFilters()" class="bg-forest-700 hover:bg-forest-800 text-white font-bold px-6 py-3 rounded-xl transition">
+        すべての記事を表示する
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-forest-900 text-cream-100 mt-14 border-t-4 border-forest-700">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p class="font-bold text-lg text-white">OB健康・長寿ノート — 奈良高専野球部OB会</p>
+          <p class="text-sm text-cream-100/80 mt-1">
+            ※本サイトの情報はテレビ番組・専門資料の要約に基づく健康学習メモです。持病のある方や治療中の方は、必ずかかりつけ医にご相談のうえ実践してください。
+          </p>
+        </div>
+        <div class="no-print shrink-0">
+          <button type="button" onclick="scrollToTop()" class="bg-forest-700 hover:bg-forest-600 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition">
+            ▲ ページの先頭に戻る
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal: Add New Summary & Export Standalone HTML -->
+  <div id="editor-modal" class="no-print fixed inset-0 z-50 hidden overflow-y-auto bg-black/60 backdrop-blur-sm p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="max-w-3xl mx-auto bg-cream-50 rounded-2xl shadow-2xl border-2 border-forest-700 overflow-hidden my-4">
+      <div class="bg-forest-800 text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <h2 id="modal-title" class="text-xl font-black">新しい番組要約の追加 ＆ HTML出力</h2>
+          <p class="text-sm text-emerald-200 mt-0.5">GeminiやNotebookLMの要約を追加し、更新済みの単一HTMLファイルをそのまま出力できます</p>
+        </div>
+        <button type="button" onclick="closeEditorModal()" class="text-white hover:bg-forest-700 p-2 rounded-xl transition" aria-label="閉じる">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <form id="add-article-form" onsubmit="handleAddArticle(event)" class="bg-white p-5 rounded-2xl border-2 border-cream-200 space-y-4">
+          <h3 class="text-lg font-bold text-forest-800 border-b border-cream-200 pb-2">1. 新しい要約記事を追加する</h3>
+
+          <div>
+            <label for="new-title" class="block text-sm font-bold text-gray-800 mb-1">記事タイトル <span class="text-red-600">*</span></label>
+            <input id="new-title" type="text" required placeholder="例：健康寿命を延ばす最新習慣まとめ" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-forest-700 focus:outline-none">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="new-category" class="block text-sm font-bold text-gray-800 mb-1">カテゴリー <span class="text-red-600">*</span></label>
+              <select id="new-category" class="w-full px-3.5 py-3 rounded-xl border-2 border-gray-300 focus:border-forest-700 focus:outline-none bg-white">
+                <option value="運動・ウォーキング">運動・ウォーキング</option>
+                <option value="認知症・脳の健康">認知症・脳の健康</option>
+                <option value="食事・長寿科学">食事・長寿科学</option>
+                <option value="医療制度・予防">医療制度・予防</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="new-source" class="block text-sm font-bold text-gray-800 mb-1">出典・番組名 <span class="text-red-600">*</span></label>
+              <input id="new-source" type="text" required placeholder="例：NotebookLM要約 / NHK番組" class="w-full px-3.5 py-3 rounded-xl border-2 border-gray-300 focus:border-forest-700 focus:outline-none">
+            </div>
+
+            <div>
+              <label for="new-date" class="block text-sm font-bold text-gray-800 mb-1">記録日</label>
+              <input id="new-date" type="text" placeholder="例：2026年12月" class="w-full px-3.5 py-3 rounded-xl border-2 border-gray-300 focus:border-forest-700 focus:outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label for="new-summary" class="block text-sm font-bold text-gray-800 mb-1">要約本文（改行で段落分けされます） <span class="text-red-600">*</span></label>
+            <textarea id="new-summary" rows="4" required placeholder="番組や資料の要点を分かりやすく貼り付けてください..." class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-forest-700 focus:outline-none"></textarea>
+          </div>
+
+          <div>
+            <label for="new-points" class="block text-sm font-bold text-gray-800 mb-1">箇条書きポイント（1行に1項目ずつ入力・任意）</label>
+            <textarea id="new-points" rows="3" placeholder="ポイント1：朝起きてコップ1杯の水を飲む&#10;ポイント2：食後に15分のウォーキングを行う" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-forest-700 focus:outline-none"></textarea>
+          </div>
+
+          <div>
+            <label for="new-action" class="block text-sm font-bold text-gray-800 mb-1">今日からの実践ポイント（任意）</label>
+            <input id="new-action" type="text" placeholder="例：まずは夕食後の15分ウォーキングから始めてみましょう。" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-forest-700 focus:outline-none">
+          </div>
+
+          <div class="pt-2 flex justify-end">
+            <button type="submit" class="bg-forest-700 hover:bg-forest-800 text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+              </svg>
+              <span>一覧に記事を追加する</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="bg-forest-50 p-5 rounded-2xl border-2 border-forest-700/30 space-y-3">
+          <h3 class="text-lg font-bold text-forest-800">2. 更新済みHTMLファイルの出力（GitHub Pages公開用）</h3>
+          <p class="text-sm text-gray-700">
+            追加した記事を含むすべてのデータを埋め込んだ、完全な単一HTMLファイル（<code class="bg-white px-1.5 py-0.5 rounded border">index.html</code>）を生成します。
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button type="button" onclick="downloadStandaloneHTML()" class="bg-forest-800 hover:bg-forest-900 text-white font-bold px-5 py-3 rounded-xl shadow transition flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+              <span>更新用HTMLをダウンロード (index.html)</span>
+            </button>
+            <button type="button" onclick="copyStandaloneHTML()" class="bg-white hover:bg-cream-100 text-forest-900 font-bold px-5 py-3 rounded-xl border-2 border-forest-700 transition flex items-center gap-2">
+              <svg class="w-5 h-5 text-forest-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+              </svg>
+              <span>HTMLコードをコピー</span>
+            </button>
+          </div>
+          <textarea id="export-buffer" class="sr-only" aria-hidden="true"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script (No literal closing script/html tags inside JS strings) -->
+  <script>
+    const CATEGORIES = [
+      "すべて",
+      "運動・ウォーキング",
+      "認知症・脳の健康",
+      "食事・長寿科学",
+      "医療制度・予防"
+    ];
+
+    const INITIAL_ARTICLES = [
+      {
+        id: "art-1",
+        category: "運動・ウォーキング",
+        title: "理学療法士監修：効果的なウォーキングと「グルット4（GLUT4）」の働き",
+        source: "理学療法士資料 / 運動指導メモ",
+        date: "実践9か条",
+        lead: "ただ漫然と歩くのではなく、筋肉の糖取り込みタンパク質「グルット4（GLUT4）」を活性化させる正しいフォームとタイミングを意識することで、血糖値改善・生活習慣病予防の効果が大きく高まります。",
+        paragraphs: [
+          "有酸素運動によって下半身を中心とした大きな筋肉の血流が良くなると、筋肉細胞の中に眠っている糖輸送体「グルット4（GLUT4）」が細胞の表面へと移動します。これにより、インスリンの働きに頼りすぎることなく血液中のブドウ糖が筋肉へスムーズに取り込まれ、食後高血糖の抑制や糖尿病予防に直結します。"
+        ],
+        listTitle: "理学療法士が推奨する「効果的なウォーキング実践9か条」",
+        bullets: [
+          "1. 背筋を伸ばす（猫背・前かがみにならないよう意識する）",
+          "2. 意識して足を上げる（すり足防止・つまずき予防）",
+          "3. 両腕をしっかり振る（肩甲骨を動かし全身の血流を高める）",
+          "4. 遠くを見る（10〜15メートル先を見るイメージで視線を保つ）",
+          "5. 下を見すぎない（視線が下がると猫背になり呼吸が浅くなる）",
+          "6. 「少ししんどい」と感じる強さ（ニコニコペース〜早歩き）で歩く",
+          "7. 食後30分〜60分後に歩く（食後の血糖値上昇を最も効果的に抑える）",
+          "8. 平常時の脈拍（60台）から、歩行中は70〜80台を目標にする",
+          "9. 週3〜5日以上、習慣化のためには「雨の日以外は毎日」継続する"
+        ],
+        actionPoint: "まずは夕食後30〜60分経ってから、背筋を伸ばして遠くを見ながら15〜20分の早歩きを取り入れてみましょう。"
+      },
+      {
+        id: "art-2",
+        category: "運動・ウォーキング",
+        title: "好循環が導く「ピンピンコロリ」〜動く・脳が醒める・やる気が湧く〜",
+        source: "OB健康エッセイ / 実体験の記録",
+        date: "実践哲学",
+        lead: "「やる気が出たら動く」のではなく、「まず体を動かすから脳が醒め、やる気が湧いてくる」——有酸素運動と筋力維持が生み出す自律神経と意欲の好循環こそが、生涯現役で自立した生活を送る鍵です。",
+        paragraphs: [
+          "加齢とともに「億劫だから家でじっとしていよう」と活動量が減ると、下肢の筋力だけでなく脳への刺激も減少し、自律神経の乱れや気力低下を招く悪循環に陥ります。",
+          "逆に、一歩外へ出て有酸素運動を行うと全身の血流が促進され、脳内の神経伝達物質が活性化し、自然と前向きな意欲が湧き上がってきます。この「動く → 脳が醒める → やる気が湧く」という好循環を毎日回すことが、介護に頼らず最期まで自分らしく生きる『ピンピンコロリ』への確かな道筋となります。"
+        ],
+        listTitle: "好循環を生み出す毎日の3ステップ",
+        bullets: [
+          "ステップ1（動く）：気分が乗らない日でも、まず靴を履いて5分だけ外を歩いてみる",
+          "ステップ2（脳が醒める）：リズム運動と外の景色・空気の刺激で自律神経が整い、頭がスッキリ目覚める",
+          "ステップ3（やる気が湧く）：達成感と血流改善により意欲が高まり、次の活動や仲間との交流につながる"
+        ],
+        actionPoint: "「やる気が出てから歩く」のではなく、「やる気を出すためにまず5分歩く」を合言葉にしましょう。"
+      },
+      {
+        id: "art-3",
+        category: "食事・長寿科学",
+        title: "101歳まで元気に過ごされた恩師（塩田治雄先生）に学ぶ「健康長寿の秘訣」",
+        source: "奈良高専 恩師の教え・長寿の記録",
+        date: "長寿の模範",
+        lead: "101歳まで矍鑠（かくしゃく）と元気に過ごされた恩師・塩田治雄先生の生き方から、私たちが日々の暮らしの中で実践できる「規則正しい生活リズム」「知的好奇心と社会とのつながり」「腹八分目」の教えを学びます。",
+        paragraphs: [
+          "101歳という天寿を全うされるまで、常に背筋が伸び、周囲への温かな気配りと知的な探求心を失わなかった塩田治雄先生。その健やかな長寿は特別な薬や奇抜な健康法ではなく、当たり前の生活習慣を誠実に積み重ねた賜物でした。",
+          "朝決まった時間に起きて太陽の光を浴びる規則正しい生活リズム、生涯学び続け人と語り合う社会とのつながり、そして内臓に過度な負担をかけない「腹八分目」の食習慣は、現代の長寿科学の観点からも極めて理にかなっています。"
+        ],
+        listTitle: "塩田治雄先生の生き方に学ぶ健康長寿3つの柱",
+        bullets: [
+          "1. 規則正しい生活リズム：早寝早起きと毎日のルーティンを大切にし、体内時計と自律神経を安定させる",
+          "2. 知的好奇心と社会とのつながり：年齢を重ねても新しいことに関心を持ち、教え子や仲間との交流・対話を絶やさない",
+          "3. 腹八分目と節度ある暮らし：食べ過ぎ・飲み過ぎを控え、穏やかで感謝を忘れない心で日々を過ごす"
+        ],
+        actionPoint: "毎朝決まった時間に起きて朝日を浴び、食事は「もう少し食べられる」と思う腹八分目で箸を置く習慣を大切にしましょう。"
+      },
+      {
+        id: "art-4",
+        category: "食事・長寿科学",
+        title: "NHK科学番組『ヒューマニエンス』『フロンティア』要約：老化の12のホールマークと長寿遺伝子の活性化",
+        source: "Gemini要約 / NHK『ヒューマニエンス』『フロンティア』",
+        date: "最新長寿科学",
+        lead: "最新の老化研究では、老化は単なる不可避の衰えではなく、細胞レベルの「12の指標（ホールマーク）」の積み重ねであり、生活習慣によって進行を緩やかにできることが明らかになっています。",
+        paragraphs: [
+          "NHKの科学番組『ヒューマニエンス』や『フロンティア』で紹介された最新知見によると、私たちの体内では加齢に伴い、分裂を止めて周囲に炎症物質を撒き散らす「老化細胞（ゾンビ細胞）」が蓄積します。これが慢性炎症を引き起こし、動脈硬化や筋力低下、認知機能低下の引き金となります。",
+          "しかし、人間には本来、細胞のゴミを掃除する「オートファジー」や、DNAの修復を助ける「サーチュイン遺伝子（長寿遺伝子）」が備わっており、適度な空腹時間や抗炎症食によってスイッチを入れることが可能です。"
+        ],
+        listTitle: "長寿遺伝子と細胞修復を活性化させる4つの柱",
+        bullets: [
+          "適度な空腹によるオートファジー活性化：夕食から朝食まで12〜16時間ほど空ける時間を作り、古いタンパク質や老化細胞の掃除を促す",
+          "抗炎症食の摂取：青魚のオメガ3脂肪酸、緑黄色野菜や緑茶のポリフェノール、発酵食品を積極的に摂り、体内の慢性炎症を鎮める",
+          "老化細胞の制御と有酸素運動：定期的な運動により免疫細胞（NK細胞など）の働きを高め、蓄積した老化細胞の除去を助ける",
+          "筋肉量を保つタンパク質摂取：高齢者では過度な断食による栄養不足を避け、食事の際には魚・大豆製品・卵などの良質なタンパク質をしっかり摂る"
+        ],
+        actionPoint: "夜食を控えて「夕食から翌朝食まで12時間以上の空腹時間」を作り、食卓には青魚や納豆・緑黄色野菜を一品加えましょう。"
+      },
+      {
+        id: "art-5",
+        category: "認知症・脳の健康",
+        title: "認知症・アルツハイマー病予防の最前線〜睡眠による脳の洗浄「グリンパティック系」と有酸素運動〜",
+        source: "Gemini要約 / NHK健康・科学番組",
+        date: "脳の健康特集",
+        lead: "アルツハイマー病の原因物質は発症の20年以上前から脳内に溜まり始めますが、深い睡眠中に働く脳の洗浄システム「グリンパティック系」と日々の有酸素運動・対話によって発症リスクを大きく下げることができます。",
+        paragraphs: [
+          "アルツハイマー型認知症の主な要因は、脳内に「アミロイドβ（ベータ）」というタンパク質のゴミが蓄積し、続いて神経細胞を壊す「タウたんぱく質」が広がることです。近年では原因物質を取り除く新しい治療薬の研究も進んでいますが、何より重要なのは日々の生活習慣による予防です。",
+          "特に注目されているのが、深い睡眠中に脳脊髄液が脳の隙間を流れてアミロイドβなどの老廃物を洗い流す「グリンパティック系」の働きです。質の高い睡眠を確保し、さらに有酸素運動で記憶を司る海馬の神経成長因子（BDNF）を増やすことが、脳の若さを守る鍵となります。"
+        ],
+        listTitle: "脳のゴミを溜めないための毎日の認知症予防習慣",
+        bullets: [
+          "質の高い睡眠で「グリンパティック系」を働かせる：6〜7時間半の睡眠を確保し、深いノンレム睡眠中に脳の老廃物を洗い流す",
+          "有酸素運動（ウォーキング）を継続する：脳の血流とBDNF（脳由来神経栄養因子）を増やし、記憶を司る海馬の萎縮を防ぐ",
+          "仲間との対話と知的刺激を楽しむ：野球部OB会での語らいや趣味の活動など、人との会話が前頭前野を強く刺激する",
+          "生活習慣病と聴力のケア：高血圧・糖尿病の管理と、耳が遠くなった際の早めの補聴器活用が認知症リスクを大幅に下げる"
+        ],
+        actionPoint: "寝る1時間前はスマホや強い画面の光を控え、日中はウォーキングと仲間との会話を楽しみましょう。"
+      },
+      {
+        id: "art-6",
+        category: "医療制度・予防",
+        title: "BSフジ『プライムニュース』要約：高齢者医療費の3割負担拡大と「攻めの予防」",
+        source: "NotebookLM要約 / BSフジ『プライムニュース』",
+        date: "社会保障・医療制度",
+        lead: "現役世代の社会保険料軽減と超高齢社会を見据え、年齢一律ではなく所得や医療リスクに応じた窓口負担（3割負担の対象拡大や金融所得の反映）の議論が進んでいます。制度変化に備える最大の防衛策は、日々の予防習慣による「攻めの予防」です。",
+        paragraphs: [
+          "BSフジ『プライムニュース』の特集では、医療費の膨張と現役世代の負担増を背景に、70歳以上の窓口負担（現在原則2割・現役並み所得者3割）について、年齢ではなく負担能力や医療リスクに応じた見直しの議論（3割負担対象の拡大や、金融所得の反映など）が詳しく取り上げられました。",
+          "医療制度が変化していく時代において、私たちシニア世代が健康と家計の両方を守る最も確実な方法は、病気になってから高額な治療を受けるのではなく、早期発見・早期治療と毎日の運動・食事管理によって健康寿命を延ばす『攻めの予防』を実践することです。"
+        ],
+        listTitle: "制度改革の時代を賢く生き抜く「攻めの予防」3つの行動",
+        bullets: [
+          "1. 定期健診・がん検診の徹底：年1回の健診で小さな異変を早期発見・早期治療し、入院や重症化を未然に防ぐ",
+          "2. 毎日のウォーキングと筋力維持：足腰を鍛え血糖・血圧を安定させることで、通院や薬に頼りすぎない体を作る",
+          "3. 健康寿命の延伸が社会貢献につながる：一人ひとりが元気で自立した生活を送ることが、医療費全体の抑制と次世代への支援になる"
+        ],
+        actionPoint: "年1回の特定健診・がん検診を必ず受診し、「悪くなってから治す」から「悪くならない体を作る（攻めの予防）」へ意識を切り替えましょう。"
+      }
+    ];
+
+    let articles = [];
+    let currentCategory = "すべて";
+    let searchQuery = "";
+    let isLargeFont = false;
+    let expandedState = {};
+
+    document.addEventListener("DOMContentLoaded", function () {
+      articles = JSON.parse(JSON.stringify(INITIAL_ARTICLES));
+      articles.forEach(function (art) {
+        expandedState[art.id] = true;
+      });
+      renderCategoryTabs();
+      renderArticles();
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleFontSize() {
+      isLargeFont = !isLargeFont;
+      const root = document.documentElement;
+      const label = document.getElementById("font-toggle-label");
+
+      if (isLargeFont) {
+        root.style.setProperty("--base-font-size", "21px");
+        label.textContent = "文字の大きさ：大きく（拡大中）";
+        showToast("文字サイズを「大きく（21px）」に変更しました");
+      } else {
+        root.style.setProperty("--base-font-size", "17px");
+        label.textContent = "文字の大きさ：標準";
+        showToast("文字サイズを「標準（17px）」に戻しました");
+      }
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById("category-tabs");
+      container.innerHTML = "";
+
+      CATEGORIES.forEach(function (cat) {
+        const isSelected = currentCategory === cat;
+        const count = cat === "すべて"
+          ? articles.length
+          : articles.filter(function (a) { return a.category === cat; }).length;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+        btn.onclick = function () { selectCategory(cat); };
+
+        btn.className = isSelected
+          ? "bg-forest-800 text-white font-bold px-4 py-2.5 rounded-xl shadow-sm border-2 border-forest-800 transition flex items-center gap-2"
+          : "bg-cream-50 hover:bg-forest-50 text-forest-900 font-bold px-4 py-2.5 rounded-xl border-2 border-cream-200 hover:border-forest-600 transition flex items-center gap-2";
+
+        btn.innerHTML =
+          "<span>" + escapeHTML(cat) + "</span>" +
+          '<span class="text-xs px-2 py-0.5 rounded-full ' +
+          (isSelected ? "bg-forest-600 text-white" : "bg-cream-200 text-gray-800") +
+          '">' + count + "</span>";
+
+        container.appendChild(btn);
+      });
+    }
+
+    function selectCategory(category) {
+      currentCategory = category;
+      renderCategoryTabs();
+      renderArticles();
+    }
+
+    function handleSearch(value) {
+      searchQuery = value.trim().toLowerCase();
+      const clearBtn = document.getElementById("clear-search-btn");
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+      renderArticles();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("search-input");
+      input.value = "";
+      handleSearch("");
+      input.focus();
+    }
+
+    function resetFilters() {
+      currentCategory = "すべて";
+      clearSearch();
+      renderCategoryTabs();
+      renderArticles();
+    }
+
+    function getCategoryBadgeStyle(category) {
+      switch (category) {
+        case "運動・ウォーキング":
+          return "bg-emerald-100 text-emerald-900 border-emerald-300";
+        case "認知症・脳の健康":
+          return "bg-sky-100 text-sky-900 border-sky-300";
+        case "食事・長寿科学":
+          return "bg-amber-100 text-amber-900 border-amber-300";
+        case "医療制度・予防":
+          return "bg-rose-100 text-rose-900 border-rose-300";
+        default:
+          return "bg-forest-100 text-forest-900 border-forest-300";
+      }
+    }
+
+    function renderArticles() {
+      const container = document.getElementById("articles-container");
+      const emptyState = document.getElementById("empty-state");
+      const resultCount = document.getElementById("result-count");
+
+      const filtered = articles.filter(function (art) {
+        const matchCategory = currentCategory === "すべて" || art.category === currentCategory;
+        if (!matchCategory) return false;
+
+        if (!searchQuery) return true;
+
+        const searchableText = [
+          art.title,
+          art.category,
+          art.source,
+          art.lead
+        ]
+          .concat(art.paragraphs || [])
+          .concat(art.bullets || [])
+          .concat([art.actionPoint || ""])
+          .join(" ")
+          .toLowerCase();
+
+        return searchableText.includes(searchQuery);
+      });
+
+      resultCount.textContent = currentCategory === "すべて" && !searchQuery
+        ? "全 " + filtered.length + " 件の記事を表示中"
+        : "絞り込み結果：" + filtered.length + " 件（全 " + articles.length + " 件中）";
+
+      container.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove("hidden");
+        return;
+      } else {
+        emptyState.classList.add("hidden");
+      }
+
+      filtered.forEach(function (art, idx) {
+        const isOpen = expandedState[art.id] !== false;
+        const badgeStyle = getCategoryBadgeStyle(art.category);
+
+        const card = document.createElement("article");
+        card.className = "article-card bg-white border-2 border-cream-200 rounded-2xl p-5 sm:p-8 shadow-sm hover:shadow-md transition";
+        card.id = art.id;
+
+        const paragraphsHTML = (art.paragraphs || [])
+          .map(function (p) {
+            return '<p class="text-gray-800 leading-relaxed mb-4">' + escapeHTML(p) + "</p>";
+          })
+          .join("");
+
+        let bulletsHTML = "";
+        if (art.bullets && art.bullets.length > 0) {
+          const listTitleHTML = art.listTitle
+            ? '<h4 class="font-bold text-forest-800 mb-3 text-base sm:text-lg flex items-center gap-2">' +
+              '<span class="w-2 h-5 bg-forest-700 rounded-full inline-block"></span>' +
+              escapeHTML(art.listTitle) +
+              "</h4>"
+            : "";
+
+          const itemsHTML = art.bullets
+            .map(function (b) {
+              return (
+                '<li class="flex items-start gap-2.5">' +
+                '<span class="text-forest-700 font-black mt-0.5 shrink-0">●</span>' +
+                "<span>" + escapeHTML(b) + "</span>" +
+                "</li>"
+              );
+            })
+            .join("");
+
+          bulletsHTML =
+            '<div class="bg-cream-50 border border-cream-200 rounded-xl p-4 sm:p-5 my-5">' +
+            listTitleHTML +
+            '<ul class="space-y-2.5 text-gray-800">' +
+            itemsHTML +
+            "</ul>" +
+            "</div>";
+        }
+
+        let actionHTML = "";
+        if (art.actionPoint) {
+          actionHTML =
+            '<div class="bg-forest-50 border-l-4 border-forest-700 rounded-r-xl p-4 sm:p-5 mt-5">' +
+            '<div class="flex items-center gap-2 font-black text-forest-800 mb-1">' +
+            '<svg class="w-5 h-5 text-forest-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
+            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>' +
+            "</svg>" +
+            "<span>今日からの実践ポイント</span>" +
+            "</div>" +
+            '<p class="text-forest-900 font-medium">' + escapeHTML(art.actionPoint) + "</p>" +
+            "</div>";
+        }
+
+        const dateBadgeHTML = art.date
+          ? '<span class="text-sm font-bold text-gray-500">' + escapeHTML(art.date) + "</span>"
+          : "";
+
+        card.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+          '<span class="inline-block px-3.5 py-1 rounded-full text-sm font-bold border ' + badgeStyle + '">' +
+          escapeHTML(art.category) +
+          "</span>" +
+          '<span class="inline-block bg-cream-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium border border-cream-200">' +
+          escapeHTML(art.source) +
+          "</span>" +
+          "</div>" +
+          dateBadgeHTML +
+          "</div>" +
+          '<h3 class="text-xl sm:text-2xl font-black text-forest-900 leading-snug mb-3">' +
+          escapeHTML(art.title) +
+          "</h3>" +
+          '<p class="text-gray-800 font-bold bg-cream-50/80 p-4 rounded-xl border border-cream-200/80 mb-4">' +
+          escapeHTML(art.lead) +
+          "</p>" +
+          '<div id="details-' + art.id + '" class="article-details ' + (isOpen ? "block" : "hidden") + ' pt-1">' +
+          paragraphsHTML +
+          bulletsHTML +
+          actionHTML +
+          "</div>" +
+          '<div class="no-print mt-5 pt-4 border-t border-cream-200 flex items-center justify-between">' +
+          '<span class="text-sm text-gray-500 font-medium">記事 No.' + (idx + 1) + "</span>" +
+          '<button type="button" onclick="toggleArticle(\'' + art.id + '\')" aria-expanded="' + isOpen + '" class="bg-forest-50 hover:bg-forest-100 text-forest-800 font-bold px-4 py-2 rounded-xl border border-forest-700/30 transition flex items-center gap-1.5">' +
+          "<span>" + (isOpen ? "詳細を閉じる ▲" : "詳細をすべて読む ▼") + "</span>" +
+          "</button>" +
+          "</div>";
+
+        container.appendChild(card);
+      });
+    }
+
+    function toggleArticle(id) {
+      expandedState[id] = expandedState[id] === false ? true : false;
+      renderArticles();
+    }
+
+    function toggleAllArticles(openAll) {
+      articles.forEach(function (art) {
+        expandedState[art.id] = openAll;
+      });
+      renderArticles();
+      showToast(openAll ? "すべての記事を詳細表示にしました" : "すべての記事をコンパクト表示にしました");
+    }
+
+    function openEditorModal() {
+      const modal = document.getElementById("editor-modal");
+      modal.classList.remove("hidden");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeEditorModal() {
+      const modal = document.getElementById("editor-modal");
+      modal.classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        const modal = document.getElementById("editor-modal");
+        if (!modal.classList.contains("hidden")) {
+          closeEditorModal();
+        }
+      }
+    });
+
+    document.getElementById("editor-modal").addEventListener("click", function (e) {
+      if (e.target.id === "editor-modal") {
+        closeEditorModal();
+      }
+    });
+
+    function handleAddArticle(event) {
+      event.preventDefault();
+
+      const title = document.getElementById("new-title").value.trim();
+      const category = document.getElementById("new-category").value;
+      const source = document.getElementById("new-source").value.trim();
+      const date = document.getElementById("new-date").value.trim() || "追加メモ";
+      const summaryRaw = document.getElementById("new-summary").value.trim();
+      const pointsRaw = document.getElementById("new-points").value.trim();
+      const actionPoint = document.getElementById("new-action").value.trim();
+
+      if (!title || !source || !summaryRaw) return;
+
+      const summaryLines = summaryRaw
+        .split(/\r?\n/)
+        .map(function (line) { return line.trim(); })
+        .filter(Boolean);
+
+      const lead = summaryLines[0];
+      const paragraphs = summaryLines.slice(1);
+
+      const bullets = pointsRaw
+        ? pointsRaw.split(/\r?\n/).map(function (line) { return line.trim(); }).filter(Boolean)
+        : [];
+
+      const newArticle = {
+        id: "art-" + Date.now(),
+        category: category,
+        title: title,
+        source: source,
+        date: date,
+        lead: lead,
+        paragraphs: paragraphs,
+        listTitle: bullets.length > 0 ? "重要ポイントまとめ" : "",
+        bullets: bullets,
+        actionPoint: actionPoint
+      };
+
+      articles.unshift(newArticle);
+      expandedState[newArticle.id] = true;
+
+      document.getElementById("add-article-form").reset();
+      currentCategory = "すべて";
+      renderCategoryTabs();
+      renderArticles();
+
+      showToast("新しい要約記事を一覧に追加しました！");
+    }
+
+    // Safely build a clean standalone HTML file without literal closing script/html tags
+    function buildUpdatedStandaloneHTML() {
+      const docClone = document.documentElement.cloneNode(true);
+
+      const modalClone = docClone.querySelector("#editor-modal");
+      if (modalClone) modalClone.classList.add("hidden");
+
+      const toastClone = docClone.querySelector("#toast");
+      if (toastClone) toastClone.classList.add("hidden");
+
+      const bodyClone = docClone.querySelector("body");
+      if (bodyClone) bodyClone.classList.remove("overflow-hidden");
+
+      const articlesContainerClone = docClone.querySelector("#articles-container");
+      if (articlesContainerClone) articlesContainerClone.innerHTML = "";
+
+      const tabsContainerClone = docClone.querySelector("#category-tabs");
+      if (tabsContainerClone) tabsContainerClone.innerHTML = "";
+
+      const bufferClone = docClone.querySelector("#export-buffer");
+      if (bufferClone) bufferClone.value = "";
+
+      // Escape '<' inside serialized JSON so no closing script tag can ever break HTML parsing
+      const safeArticlesJson = JSON.stringify(articles, null, 2).replace(/</g, "\\u003c");
+
+      const scripts = docClone.querySelectorAll("script");
+      const appScript = scripts[scripts.length - 1];
+      if (appScript) {
+        appScript.textContent = appScript.textContent.replace(
+          /const INITIAL_ARTICLES = \[[\s\S]*?\n    \];/,
+          "const INITIAL_ARTICLES = " + safeArticlesJson + ";"
+        );
+      }
+
+      return "<!DOCTYPE html>\n" + docClone.outerHTML;
+    }
+
+    function downloadStandaloneHTML() {
+      try {
+        const htmlContent = buildUpdatedStandaloneHTML();
+        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast("更新済みの index.html をダウンロードしました！");
+      } catch (err) {
+        console.error(err);
+        showToast("ダウンロード中にエラーが発生しました。コピー機能をお試しください。");
+      }
+    }
+
+    function copyStandaloneHTML() {
+      try {
+        const htmlContent = buildUpdatedStandaloneHTML();
+        const buffer = document.getElementById("export-buffer");
+        buffer.value = htmlContent;
+        buffer.classList.remove("sr-only");
+        buffer.select();
+        buffer.setSelectionRange(0, buffer.value.length);
+
+        const success = document.execCommand("copy");
+        buffer.classList.add("sr-only");
+
+        if (success) {
+          showToast("更新済みのHTMLコードをコピーしました！");
+        } else {
+          showToast("コピーに失敗しました。ダウンロードボタンをご利用ください。");
+        }
+      } catch (err) {
+        console.error(err);
+        showToast("コピーに失敗しました。ダウンロードボタンをご利用ください。");
+      }
+    }
+
+    function escapeHTML(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const msgEl = document.getElementById("toast-message");
+      msgEl.textContent = message;
+
+      toast.classList.remove("hidden");
+      requestAnimationFrame(function () {
+        toast.classList.remove("translate-y-4", "opacity-0");
+      });
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(function () {
+        toast.classList.add("translate-y-4", "opacity-0");
+        setTimeout(function () {
+          toast.classList.add("hidden");
+        }, 300);
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
+```

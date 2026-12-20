@@ -1,928 +1,929 @@
-```html
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OB健康・長寿ノート — 奈良高専野球部OB向け健康・長寿情報共有サイト</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            forest: {
-              900: '#143326',
-              800: '#1b4332',
-              700: '#2d6a4f',
-              600: '#40916c',
-              100: '#e8f3ee',
-              50:  '#f2f8f5'
-            },
-            cream: {
-              50:  '#fdfbf7',
-              100: '#f4f1ea',
-              200: '#e8e2d5'
-            }
-          },
-          fontFamily: {
-            sans: ['"Noto Sans JP"', '"Hiragino Kaku Gothic ProN"', '"Yu Gothic"', 'Meiryo', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+  <title>OB健康・長寿ノート — 塩田治雄先生に学ぶ「ピンピンコロリ」</title>
   <style>
     :root {
       --base-font-size: 17px;
+      --forest-900: #143326;
+      --forest-800: #1b4332;
+      --forest-700: #2d6a4f;
+      --forest-600: #40916c;
+      --forest-100: #e8f3ee;
+      --forest-50: #f2f8f5;
+      --cream-50: #fdfbf7;
+      --cream-100: #f4f1ea;
+      --cream-200: #e8e2d5;
+      --gold-bg: #fffbeb;
+      --gold-border: #d97706;
+      --text-main: #1f2937;
+      --text-sub: #4b5563;
     }
 
-    html {
-      font-size: var(--base-font-size);
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
+    html { font-size: var(--base-font-size); scroll-behavior: smooth; }
     body {
-      background-color: #fdfbf7;
-      color: #1f2937;
+      font-family: "Meiryo", "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+      background-color: var(--cream-50);
+      color: var(--text-main);
       line-height: 1.85;
-      letter-spacing: 0.02em;
+      margin: 0;
+      padding: 0;
     }
 
-    ::-webkit-scrollbar {
-      width: 10px;
+    header {
+      background-color: var(--forest-800);
+      color: #ffffff;
+      padding: 28px 16px;
+      border-bottom: 4px solid var(--forest-600);
     }
-    ::-webkit-scrollbar-track {
-      background: #f4f1ea;
+    .container { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #2d6a4f;
-      border-radius: 9999px;
+    .header-badge {
+      display: inline-block;
+      background: rgba(20, 51, 38, 0.85);
+      color: #a7f3d0;
+      font-size: 0.82rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--forest-600);
+      margin-bottom: 8px;
     }
+    header h1 { margin: 0 0 6px 0; font-size: 1.75rem; }
+    header p { margin: 0; font-size: 0.94rem; color: #e8f3ee; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-header {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: bold;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--cream-200);
+      background-color: var(--cream-50);
+      color: var(--forest-900);
+    }
+    .btn-print {
+      background-color: var(--forest-700);
+      color: #ffffff;
+      border-color: var(--forest-600);
+    }
+
+    main { padding: 28px 0 48px 0; }
+
+    .intro-box {
+      background-color: var(--cream-100);
+      border: 2px solid var(--cream-200);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .intro-box h2 { margin: 0 0 4px 0; font-size: 1.1rem; color: var(--forest-800); }
+    .intro-box p { margin: 0; font-size: 0.92rem; color: var(--text-sub); }
+    .compact-btns { display: flex; gap: 8px; }
+    .btn-sm {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--forest-700);
+      background: #ffffff;
+      color: var(--forest-800);
+    }
+
+    .filter-panel {
+      background-color: #ffffff;
+      border: 2px solid var(--cream-200);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+    .filter-label {
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: var(--forest-800);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: bold;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--cream-200);
+      background-color: var(--cream-50);
+      color: var(--forest-900);
+    }
+    .tab-btn.active {
+      background-color: var(--forest-800);
+      border-color: var(--forest-800);
+      color: #ffffff;
+    }
+    .tab-count {
+      display: inline-block;
+      margin-left: 5px;
+      font-size: 0.78rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background-color: var(--cream-200);
+      color: var(--text-main);
+    }
+    .tab-btn.active .tab-count {
+      background-color: var(--forest-600);
+      color: #ffffff;
+    }
+
+    .search-row { display: flex; gap: 8px; align-items: center; }
+    .search-input {
+      flex: 1;
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 10px 14px;
+      border: 2px solid var(--cream-200);
+      border-radius: 10px;
+      background-color: var(--cream-50);
+    }
+    .result-count {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: var(--forest-800);
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 2px solid var(--cream-200);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 26px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    .card.featured {
+      border: 3px solid var(--gold-border);
+      background-color: var(--gold-bg);
+    }
+    .card.hidden { display: none; }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .badge-origin   { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    .badge-exercise { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+    .badge-brain    { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+    .badge-food     { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+    .badge-medical  { background: #ffe4e6; color: #9f1239; border-color: #fda4af; }
+    .source-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      background: var(--cream-100);
+      border: 1px solid var(--cream-200);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .date-tag { font-size: 0.82rem; font-weight: bold; color: #6b7280; }
+
+    .card h3 { margin: 0 0 12px 0; font-size: 1.35rem; color: var(--forest-900); line-height: 1.45; }
+    .lead {
+      background-color: var(--cream-50);
+      border: 1px solid var(--cream-200);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: bold;
+      margin: 0 0 14px 0;
+    }
+    .card.featured .lead {
+      background-color: #ffffff;
+      border-color: #fcd34d;
+    }
+    .details.collapsed { display: none; }
+    .section-block {
+      background-color: var(--cream-50);
+      border: 1px solid var(--cream-200);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    .card.featured .section-block {
+      background-color: #ffffff;
+      border-color: #fde68a;
+    }
+    .section-block h4 {
+      margin: 0 0 10px 0;
+      font-size: 1.05rem;
+      color: var(--forest-800);
+      border-bottom: 2px solid var(--cream-200);
+      padding-bottom: 4px;
+    }
+    .section-block p { margin: 0 0 10px 0; }
+    .section-block p:last-child { margin-bottom: 0; }
+    .section-block ul { margin: 0; padding-left: 22px; }
+    .section-block li { margin-bottom: 8px; }
+    .section-block li ul { margin-top: 6px; }
+
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: #fff; }
+    th, td { border: 1px solid var(--cream-200); padding: 10px 12px; text-align: left; }
+    th { background-color: var(--forest-800); color: #fff; font-weight: bold; }
+    tr:nth-child(even) td { background-color: var(--cream-50); }
+
+    .illustration {
+      background: #ffffff;
+      border: 2px solid var(--cream-200);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 16px 0;
+      text-align: center;
+    }
+    .illustration img { max-width: 100%; height: auto; border-radius: 8px; display: block; margin: 0 auto; }
+    .illustration figcaption { font-size: 0.85rem; font-weight: bold; color: var(--text-sub); margin-top: 8px; }
+
+    .cycle-banner {
+      background: var(--forest-800);
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-weight: bold;
+      text-align: center;
+      margin: 12px 0;
+      font-size: 0.98rem;
+    }
+
+    .action-box {
+      background-color: var(--forest-50);
+      border-left: 5px solid var(--forest-700);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      margin-top: 16px;
+      color: var(--forest-900);
+      font-weight: bold;
+    }
+    .card-footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--cream-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+    .btn-toggle {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--forest-700);
+      background-color: var(--forest-50);
+      color: var(--forest-800);
+    }
+
+    footer {
+      background-color: var(--forest-900);
+      color: var(--cream-100);
+      padding: 24px 16px;
+      border-top: 4px solid var(--forest-700);
+      font-size: 0.88rem;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 
     @media print {
-      .no-print {
-        display: none !important;
-      }
-      body {
-        background-color: #ffffff !important;
-        color: #000000 !important;
-        font-size: 14px !important;
-        line-height: 1.6 !important;
-      }
-      .article-card {
-        break-inside: avoid;
-        box-shadow: none !important;
-        border: 1px solid #999999 !important;
-        margin-bottom: 1.5rem !important;
-        background: #ffffff !important;
-      }
-      .article-details {
-        display: block !important;
-      }
-      header {
-        background: #1b4332 !important;
-        color: #ffffff !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
+      .no-print { display: none !important; }
+      body { background: #ffffff; font-size: 13px; }
+      .card { break-inside: avoid; box-shadow: none; border-color: #999; }
+      .details.collapsed { display: block !important; }
+      header { background: #1b4332 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-forest-700 selection:text-white">
+<body>
 
-  <!-- Toast Notification Banner -->
-  <div id="toast" role="status" aria-live="polite" class="no-print fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
-    <div class="bg-forest-800 text-white px-6 py-4 rounded-2xl shadow-2xl border-2 border-forest-600 flex items-center gap-3 max-w-md">
-      <svg class="w-6 h-6 text-emerald-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-      </svg>
-      <span id="toast-message" class="font-bold text-base"></span>
+<header>
+  <div class="container header-inner">
+    <div>
+      <div class="header-badge">奈良高専野球部 OB会 健康・長寿アーカイブ</div>
+      <h1>OB健康・長寿ノート 〜目指せ！ピンピンコロリ〜</h1>
+      <p>101歳まで元気に過ごされた恩師・塩田治雄先生に学び、テレビ科学番組・専門資料を丸ごと記録する実践ノート</p>
+    </div>
+    <div class="header-actions no-print">
+      <button type="button" class="btn-header" id="fontBtn" onclick="toggleFontSize()">文字の大きさ：標準</button>
+      <button type="button" class="btn-header btn-print" onclick="window.print()">印刷する</button>
     </div>
   </div>
+</header>
 
-  <!-- Top Header -->
-  <header class="bg-forest-800 text-cream-50 shadow-lg border-b-4 border-forest-600">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
-        <div>
-          <div class="inline-flex items-center gap-2 bg-forest-900/80 text-emerald-200 px-3.5 py-1 rounded-full text-sm font-bold mb-2.5 border border-forest-600">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M6.5 6.5c2.5 2.5 2.5 8.5 0 11"></path>
-              <path d="M17.5 6.5c-2.5 2.5-2.5 8.5 0 11"></path>
-            </svg>
-            <span>奈良高専野球部 OB会 健康・長寿アーカイブ</span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-snug">
-            OB健康・長寿ノート
-          </h1>
-          <p class="text-cream-100/90 text-sm sm:text-base mt-1.5 font-medium">
-            テレビ科学番組・医療ニュース・専門資料のAI要約を、先輩・仲間の健康寿命延伸のために共有するノート
-          </p>
-        </div>
+<main class="container">
 
-        <!-- Utility Buttons -->
-        <div class="no-print flex flex-wrap items-center gap-3 pt-1 lg:pt-0">
-          <button id="font-toggle-btn" type="button" onclick="toggleFontSize()" class="bg-cream-50 hover:bg-cream-100 text-forest-900 font-bold px-4 py-3 rounded-xl shadow-md transition flex items-center gap-2 border-2 border-cream-200 focus:outline-none focus:ring-4 focus:ring-emerald-300">
-            <svg class="w-5 h-5 text-forest-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M4 6h16M4 12h10m-10 6h16"></path>
-            </svg>
-            <span id="font-toggle-label">文字の大きさ：標準</span>
-          </button>
+  <section class="intro-box">
+    <div>
+      <h2>「健康寿命の極致（ピンピンコロリ）」を、私たち自身も実践するために</h2>
+      <p>恩師・塩田治雄先生の追補（第1記事）を原点に、運動・認知症予防・長寿科学・医療制度の資料を要約せず詳細版で全8件収録しています。</p>
+    </div>
+    <div class="compact-btns no-print">
+      <button type="button" class="btn-sm" onclick="setAllDetails(true)">すべて開く</button>
+      <button type="button" class="btn-sm" onclick="setAllDetails(false)">コンパクト表示</button>
+    </div>
+  </section>
 
-          <button type="button" onclick="window.print()" class="bg-forest-700 hover:bg-forest-600 text-white font-bold px-4 py-3 rounded-xl shadow-md transition flex items-center gap-2 border-2 border-forest-600 focus:outline-none focus:ring-4 focus:ring-emerald-300">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
-            </svg>
-            <span>印刷する</span>
-          </button>
+  <section class="filter-panel no-print">
+    <span class="filter-label">テーマで絞り込む：</span>
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-cat="all" onclick="filterCategory('all')">すべて<span class="tab-count">8</span></button>
+      <button type="button" class="tab-btn" data-cat="原点・塩田先生" onclick="filterCategory('原点・塩田先生')">原点・塩田先生<span class="tab-count">1</span></button>
+      <button type="button" class="tab-btn" data-cat="運動・ウォーキング" onclick="filterCategory('運動・ウォーキング')">運動・ウォーキング<span class="tab-count">2</span></button>
+      <button type="button" class="tab-btn" data-cat="認知症・脳の健康" onclick="filterCategory('認知症・脳の健康')">認知症・脳の健康<span class="tab-count">2</span></button>
+      <button type="button" class="tab-btn" data-cat="食事・長寿科学" onclick="filterCategory('食事・長寿科学')">食事・長寿科学<span class="tab-count">2</span></button>
+      <button type="button" class="tab-btn" data-cat="医療制度・予防" onclick="filterCategory('医療制度・予防')">医療制度・予防<span class="tab-count">1</span></button>
+    </div>
+    <span class="filter-label">キーワードで探す（例：塩田、eGFR、早歩き、タウ、ミクログリア、NMN、視床下部、3割負担）：</span>
+    <div class="search-row">
+      <input type="text" id="searchInput" class="search-input" placeholder="気になる言葉を入力してください..." oninput="applyFilters()">
+      <button type="button" class="btn-sm" onclick="clearSearch()">クリア</button>
+    </div>
+    <div class="result-count" id="resultCount">表示中：8 件（全 8 件）</div>
+  </section>
 
-          <button type="button" onclick="openEditorModal()" class="bg-amber-500 hover:bg-amber-400 text-forest-900 font-black px-4 py-3 rounded-xl shadow-md transition flex items-center gap-2 border-2 border-amber-300 focus:outline-none focus:ring-4 focus:ring-amber-200">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
-            </svg>
-            <span>＋ 要約を追加・HTML出力</span>
-          </button>
-        </div>
+  <!-- 記事1：原点・塩田治雄先生（トップ特集） -->
+  <article class="card featured" data-category="原点・塩田先生">
+    <div class="card-meta">
+      <div><span class="badge badge-origin">原点・すべての始まり</span> <span class="source-tag">『塩田治雄伝（第一版）』追補（令和8年12月 小泉高伸）</span></div>
+      <span class="date-tag">2026年12月</span>
+    </div>
+    <h3>「健康寿命の極致（ピンピンコロリ）」の体現 — 恩師・塩田治雄先生（101歳）</h3>
+    <p class="lead">101年という長い生涯の99.9%以上を自立して生き切られ、亡くなるわずか2ヶ月前まで明晰な記憶力で語ってくださった塩田治雄先生。この「OB健康・長寿ノート」は、先生のお姿に学び「私たちもピンピンコロリを実践したい」という思いから始まりました。</p>
+    <div class="details">
+      <div class="section-block">
+        <h4>1. 最後の面会と静かな旅立ち</h4>
+        <p>令和8年（2026年）5月末、『塩田治雄伝』の編纂に向けた最後のヒアリングのため、三重県名張市のご自宅をお訪ねした。101歳を迎えられた先生はお変わりなくお元気な姿で、かつての野球部指導や研究の日々、そして90歳で完歩された四国八十八か所巡礼の思い出などを明晰な記憶力で語ってくださった。</p>
+        <p>それから約1ヶ月半後、先生は静かに旅立たれました。</p>
       </div>
     </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
-
-    <!-- Welcome & Quick Guide -->
-    <section class="bg-cream-100 border-2 border-cream-200 rounded-2xl p-5 sm:p-6 mb-8 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-forest-800 flex items-center gap-2">
-            <span class="inline-block w-3 h-3 rounded-full bg-forest-700"></span>
-            グラウンドで培った体力を、生涯の健康資産へ
-          </h2>
-          <p class="text-gray-700 mt-1 text-base">
-            NHK科学番組や医療ニュース、理学療法士の指導ポイントを分かりやすく整理しました。下のテーマボタンや検索欄から気になる記事をお選びください。
-          </p>
-        </div>
-        <div class="no-print shrink-0 flex gap-2">
-          <button type="button" onclick="toggleAllArticles(true)" class="text-sm font-bold text-forest-800 bg-white hover:bg-forest-50 border-2 border-forest-700/30 px-3.5 py-2 rounded-xl transition">
-            すべて開く
-          </button>
-          <button type="button" onclick="toggleAllArticles(false)" class="text-sm font-bold text-gray-700 bg-white hover:bg-gray-100 border-2 border-gray-300 px-3.5 py-2 rounded-xl transition">
-            コンパクト表示
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Category Filter Tabs & Keyword Search -->
-    <section class="no-print bg-white border-2 border-cream-200 rounded-2xl p-4 sm:p-6 mb-8 shadow-sm space-y-5">
-      <div>
-        <label class="block text-sm font-bold text-forest-800 mb-2.5">テーマで絞り込む：</label>
-        <div id="category-tabs" class="flex flex-wrap gap-2.5" role="tablist" aria-label="健康テーマカテゴリー"></div>
-      </div>
-
-      <div class="pt-2 border-t border-cream-200">
-        <label for="search-input" class="block text-sm font-bold text-forest-800 mb-2">キーワードで探す（例：ウォーキング、塩田先生、睡眠、3割負担、オートファジー）：</label>
-        <div class="relative flex items-center">
-          <svg class="w-5 h-5 text-forest-700 absolute left-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-          </svg>
-          <input
-            id="search-input"
-            type="text"
-            placeholder="気になる言葉を入力してください..."
-            oninput="handleSearch(this.value)"
-            class="w-full pl-12 pr-24 py-3.5 bg-cream-50 border-2 border-forest-700/30 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:border-forest-700 focus:bg-white transition font-medium"
-          >
-          <button
-            id="clear-search-btn"
-            type="button"
-            onclick="clearSearch()"
-            class="hidden absolute right-3 bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm font-bold px-3 py-1.5 rounded-lg transition"
-          >
-            クリア
-          </button>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-between text-sm font-bold text-forest-800 pt-1">
-        <span id="result-count">全 6 件の記事を表示中</span>
-        <span class="text-gray-500 font-normal hidden sm:inline">※各カードの「詳細を読む / 閉じる」で開閉できます</span>
-      </div>
-    </section>
-
-    <!-- Articles Container -->
-    <section id="articles-container" class="space-y-7" aria-live="polite"></section>
-
-    <!-- Empty State -->
-    <div id="empty-state" class="hidden bg-white border-2 border-cream-200 rounded-2xl p-10 text-center my-6">
-      <p class="text-xl font-bold text-forest-800 mb-2">該当する記事が見つかりませんでした</p>
-      <p class="text-gray-600 mb-5">検索キーワードを変えるか、「すべて」のカテゴリーをお試しください。</p>
-      <button type="button" onclick="resetFilters()" class="bg-forest-700 hover:bg-forest-800 text-white font-bold px-6 py-3 rounded-xl transition">
-        すべての記事を表示する
-      </button>
+    <div class="card-footer no-print"><span>第1記事</span><button type="button" class="btn-toggle" onclick="toggleCard(this)">詳細を閉じる ▲</button></div>
+  </article>
+  
+  <!-- 記事2：好循環が導くピンピンコロリ -->
+  <article class="card" data-category="運動・ウォーキング">
+    <div class="card-meta">
+      <div><span class="badge badge-exercise">運動・ウォーキング</span> <span class="source-tag">健康長寿・実践ガイド（運動と脳の活性化）</span></div>
+      <span class="date-tag">実践ガイド</span>
     </div>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-forest-900 text-cream-100 mt-14 border-t-4 border-forest-700">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <p class="font-bold text-lg text-white">OB健康・長寿ノート — 奈良高専野球部OB会</p>
-          <p class="text-sm text-cream-100/80 mt-1">
-            ※本サイトの情報はテレビ番組・専門資料の要約に基づく健康学習メモです。持病のある方や治療中の方は、必ずかかりつけ医にご相談のうえ実践してください。
-          </p>
+    <h3>好循環が導く「ピンピンコロリ」。動く、脳が醒める、やる気が湧く。</h3>
+    <p class="lead">定年退職後に目標や役割を失い、燃え尽きや無気力（アパシー）に陥る大きな原因は、外部からの刺激が減って脳内の「ドーパミン（意欲の源）」が不足することにあります。やる気が出るのを待つのではなく、まず体を動かすことで脳が再起動し、心と体を若返らせる好循環が回り始めます。</p>
+    <div class="details">
+      <div class="cycle-banner">①【動く】15分の早歩き → ②【脳が醒める】神経物質の分泌 → ③【やる気が湧く】意欲・前向きさ → ④【生活が整う】活動・交流の拡大（①へ戻る）</div>
+      <div class="section-block">
+        <h4>1. 運動が「脳のやる気」と「体の若さ」を引き出す科学的メカニズム</h4>
+        <ul>
+          <li><strong>ドーパミン・セロトニンの分泌（意欲と心の安定）：</strong>リズミカルな早歩きは脳内の報酬系を刺激して意欲・達成感を生むドーパミンを増やし、同時にセロトニンが自律神経を整えて不安や落ち込みを鎮めます。</li>
+          <li><strong>BDNF（脳の栄養因子）と筋・脳連関（認知機能・脳炎症の抑制）：</strong>筋肉を動かすと「マイオカイン」が分泌され、脳内でBDNFが増えて記憶（海馬）や意欲（前頭前野）の神経網を強化し、脳の慢性炎症を抑えます。</li>
+          <li><strong>ミトコンドリアの刷新と血糖「糖化」の防止：</strong>細胞内のエネルギー工場（ミトコンドリア）が若返るとともに、筋肉が血液中の糖を消費することで血管や臓器がコゲつく「糖化（老化）」を防ぎます。</li>
+          <li><strong>血管内皮の修復と「老化細胞」の除去：</strong>血流増加により一酸化窒素（NO）が分泌されて血管がしなやかになり、免疫細胞（NK細胞）が活性化して体内の老化細胞（ゾンビ細胞）を排除します。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>2. 健康寿命を最も延ばす「1日の歩数と早歩き時間」の黄金律</h4>
+        <p>国内外の大規模疫学研究（中之条研究・ランセット誌メタ解析など）により、健康長寿の最適解は「1日1万歩」ではなく「1日7,000〜8,000歩（うち早歩き15〜20分）」であることが明らかになっています。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>1日の総歩数</th><th>うち早歩き（中強度）</th><th>主に予防できる病気・リスク低減効果</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5,000歩</td><td>7.5分</td><td>要支援・要介護、認知症、心疾患、脳卒中の予防</td></tr>
+              <tr><td>7,000歩</td><td>15分</td><td>全死亡リスク47%減、認知症38%減、がん死亡37%減、転倒28%減</td></tr>
+              <tr><td>7,500歩</td><td>17.5分</td><td>サルコペニア（筋肉減少症）、体力低下の予防</td></tr>
+              <tr><td>8,000歩</td><td>20分</td><td>高血圧・糖尿病・脂質異常症の予防（健康長寿の最適解）</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="no-print shrink-0">
-          <button type="button" onclick="scrollToTop()" class="bg-forest-700 hover:bg-forest-600 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition">
-            ▲ ページの先頭に戻る
-          </button>
+      </div>
+      <div class="section-block">
+        <h4>3. 「早歩き」の速度目安（時速・分速・1km所要時間）</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>対象・区分</th><th>時速の目安</th><th>分速の目安</th><th>1kmあたりの時間</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>一般的な基準（厚生労働省など）</td><td>時速4.8〜5.5 km</td><td>分速 80〜92 m</td><td>約11分〜12分半</td></tr>
+              <tr><td>体力に自信がある方・60歳未満</td><td>時速 5.5〜6.5 km</td><td>分速 92〜108 m</td><td>約9分〜11分</td></tr>
+              <tr><td>70代以降・シニア世代の目安</td><td>時速 4.5〜5.0 km</td><td>分速 75〜83 m</td><td>約12分〜13分半</td></tr>
+            </tbody>
+          </table>
         </div>
+      </div>
+      <div class="section-block">
+        <h4>4. 好循環を定着させる実践のポイントと注意点</h4>
+        <ul>
+          <li><strong>強度の見分け方（トークテスト）：</strong>「鼻歌は歌えないが、隣の人と会話はできる」程度の息の弾みが目安です。普段より靴半足〜1足分歩幅を広げ、1分間に110〜120歩（1秒に約2歩）のリズムで腕を後ろに引いて歩きます。</li>
+          <li><strong>小分け・まとめ歩きでも有効：</strong>早歩き15〜20分は「朝10分＋夕方10分」のように1日の合計で達成すれば同等の効果があります。週1〜2回のまとめ歩きや、旅行・自然散策・スポーツなど「頭と心を同時に使う活動」も抜群です。</li>
+          <li><strong>「歩きすぎ」と時間帯に注意：</strong>高齢期で1日12,000歩を超えると関節の摩耗や疲労を招くため、60歳以上は6,000〜8,000歩が最適ゾーンです。起床直後の脱水状態は避け、水分補給後や夕方の歩行が最も安全です。</li>
+        </ul>
       </div>
     </div>
-  </footer>
+    <div class="card-footer no-print"><span>第2記事</span><button type="button" class="btn-toggle" onclick="toggleCard(this)">詳細を閉じる ▲</button></div>
+  </article>
 
-  <!-- Modal: Add New Summary & Export Standalone HTML -->
-  <div id="editor-modal" class="no-print fixed inset-0 z-50 hidden overflow-y-auto bg-black/60 backdrop-blur-sm p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="max-w-3xl mx-auto bg-cream-50 rounded-2xl shadow-2xl border-2 border-forest-700 overflow-hidden my-4">
-      <div class="bg-forest-800 text-white px-6 py-5 flex items-center justify-between">
-        <div>
-          <h2 id="modal-title" class="text-xl font-black">新しい番組要約の追加 ＆ HTML出力</h2>
-          <p class="text-sm text-emerald-200 mt-0.5">GeminiやNotebookLMの要約を追加し、更新済みの単一HTMLファイルをそのまま出力できます</p>
-        </div>
-        <button type="button" onclick="closeEditorModal()" class="text-white hover:bg-forest-700 p-2 rounded-xl transition" aria-label="閉じる">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
+  <!-- 記事3：なないろ日和！健康体操（イラスト全4枚・完全版） -->
+  <article class="card" data-category="運動・ウォーキング">
+    <div class="card-meta">
+      <div><span class="badge badge-exercise">運動・ウォーキング</span> <span class="source-tag">テレビ東京系『なないろ日和！』特集まとめ（監修：迫 正春先生）</span></div>
+      <span class="date-tag">2026年12月</span>
+    </div>
+    <h3>目指せ！健康寿命95歳 おうちでできる健康体操＆ウォーキング（完全版）</h3>
+    <p class="lead">大きな筋肉（足・お尻・背中・胸）を無理なく鍛えて、3ヶ月続けることを目標にしましょう。毎日少しずつ自分のペースで取り組める4つのイラストメニュー（準備運動・筋トレ・ウォーキング・椅子体操）をすべて収録しました。</p>
+    <div class="details">
+      <figure class="illustration">
+        <img src="nanairo_taiso.jpg" alt="なないろ日和！自宅でできるお手軽筋トレ＆健康体操 完全まとめイラスト">
+        <figcaption>▲ 準備運動・お手軽筋トレ・内もも体操・正しいウォーキングのまとめイラスト</figcaption>
+      </figure>
+      <div class="section-block">
+        <h4>1. 毎日のびのび準備運動（ストレッチ：毎日3分）</h4>
+        <ul>
+          <li><strong>① 深呼吸と背伸び：</strong>鼻から吸って、ぐーっと上に伸びる！</li>
+          <li><strong>② 肩まわし運動：</strong>肩甲骨を大きく回してほぐそう！</li>
+          <li><strong>③ 体の横のばし：</strong>わき腹を気持ちよく伸ばして。</li>
+          <li><strong>④ かるい屈伸・足踏み：</strong>ひざ・足を動かして下半身すっきり！</li>
+        </ul>
       </div>
-
-      <div class="p-6 space-y-6">
-        <form id="add-article-form" onsubmit="handleAddArticle(event)" class="bg-white p-5 rounded-2xl border-2 border-cream-200 space-y-4">
-          <h3 class="text-lg font-bold text-forest-800 border-b border-cream-200 pb-2">1. 新しい要約記事を追加する</h3>
-
-          <div>
-            <label for="new-title" class="block text-sm font-bold text-gray-800 mb-1">記事タイトル <span class="text-red-600">*</span></label>
-            <input id="new-title" type="text" required placeholder="例：健康寿命を延ばす最新習慣まとめ" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-forest-700 focus:outline-none">
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label for="new-category" class="block text-sm font-bold text-gray-800 mb-1">カテゴリー <span class="text-red-600">*</span></label>
-              <select id="new-category" class="w-full px-3.5 py-3 rounded-xl border-2 border-gray-300 focus:border-forest-700 focus:outline-none bg-white">
-                <option value="運動・ウォーキング">運動・ウォーキング</option>
-                <option value="認知症・脳の健康">認知症・脳の健康</option>
-                <option value="食事・長寿科学">食事・長寿科学</option>
-                <option value="医療制度・予防">医療制度・予防</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="new-source" class="block text-sm font-bold text-gray-800 mb-1">出典・番組名 <span class="text-red-600">*</span></label>
-              <input id="new-source" type="text" required placeholder="例：NotebookLM要約 / NHK番組" class="w-full px-3.5 py-3 rounded-xl border-2 border-gray-300 focus:border-forest-700 focus:outline-none">
-            </div>
-
-            <div>
-              <label for="new-date" class="block text-sm font-bold text-gray-800 mb-1">記録日</label>
-              <input id="new-date" type="text" placeholder="例：2026年12月" class="w-full px-3.5 py-3 rounded-xl border-2 border-gray-300 focus:border-forest-700 focus:outline-none">
-            </div>
-          </div>
-
-          <div>
-            <label for="new-summary" class="block text-sm font-bold text-gray-800 mb-1">要約本文（改行で段落分けされます） <span class="text-red-600">*</span></label>
-            <textarea id="new-summary" rows="4" required placeholder="番組や資料の要点を分かりやすく貼り付けてください..." class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-forest-700 focus:outline-none"></textarea>
-          </div>
-
-          <div>
-            <label for="new-points" class="block text-sm font-bold text-gray-800 mb-1">箇条書きポイント（1行に1項目ずつ入力・任意）</label>
-            <textarea id="new-points" rows="3" placeholder="ポイント1：朝起きてコップ1杯の水を飲む&#10;ポイント2：食後に15分のウォーキングを行う" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-forest-700 focus:outline-none"></textarea>
-          </div>
-
-          <div>
-            <label for="new-action" class="block text-sm font-bold text-gray-800 mb-1">今日からの実践ポイント（任意）</label>
-            <input id="new-action" type="text" placeholder="例：まずは夕食後の15分ウォーキングから始めてみましょう。" class="w-full px-4 py-3 rounded-xl border-2 border-gray-300 focus:border-forest-700 focus:outline-none">
-          </div>
-
-          <div class="pt-2 flex justify-end">
-            <button type="submit" class="bg-forest-700 hover:bg-forest-800 text-white font-bold px-6 py-3 rounded-xl shadow transition flex items-center gap-2">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
-              </svg>
-              <span>一覧に記事を追加する</span>
-            </button>
-          </div>
-        </form>
-
-        <div class="bg-forest-50 p-5 rounded-2xl border-2 border-forest-700/30 space-y-3">
-          <h3 class="text-lg font-bold text-forest-800">2. 更新済みHTMLファイルの出力（GitHub Pages公開用）</h3>
-          <p class="text-sm text-gray-700">
-            追加した記事を含むすべてのデータを埋め込んだ、完全な単一HTMLファイル（<code class="bg-white px-1.5 py-0.5 rounded border">index.html</code>）を生成します。
-          </p>
-          <div class="flex flex-wrap gap-3 pt-1">
-            <button type="button" onclick="downloadStandaloneHTML()" class="bg-forest-800 hover:bg-forest-900 text-white font-bold px-5 py-3 rounded-xl shadow transition flex items-center gap-2">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-              </svg>
-              <span>更新用HTMLをダウンロード (index.html)</span>
-            </button>
-            <button type="button" onclick="copyStandaloneHTML()" class="bg-white hover:bg-cream-100 text-forest-900 font-bold px-5 py-3 rounded-xl border-2 border-forest-700 transition flex items-center gap-2">
-              <svg class="w-5 h-5 text-forest-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
-              </svg>
-              <span>HTMLコードをコピー</span>
-            </button>
-          </div>
-          <textarea id="export-buffer" class="sr-only" aria-hidden="true"></textarea>
+      <div class="section-block">
+        <h4>2. お手軽筋トレ＆バランス訓練（下半身・体幹・転倒防止）</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>運動メニュー</th><th>ポイント・目安</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>① 椅子スクワット</td><td>お辞儀しながらゆっくり座り（ドスンと座らないことで圧迫骨折を予防）、立ち上がって膝と股関節をしっかり伸ばします。最初は1回からでもOK（最終目標：50回×1日3セット）。</td></tr>
+              <tr><td>② 壁立て伏せ</td><td>壁を使って無理なく胸・腕・体幹を鍛えます。壁から離れて立つほど負荷が上がるので、自分に合った強さで数回（5回程度）から無理なく始めましょう。</td></tr>
+              <tr><td>③ かかと上げ下げ</td><td>椅子の背に手を添えてかかとを上げ下げし、ふくらはぎを刺激して足元から血流アップ！</td></tr>
+              <tr><td>④ 片足立ちバランス</td><td>合わせた手をグッと押し合い、お腹に力を入れて左右10秒ずつキープ。転倒防止のバランス訓練になります。</td></tr>
+            </tbody>
+          </table>
         </div>
+      </div>
+      <div class="section-block">
+        <h4>3. 正しいウォーキングのコツ（目標：1日5,000〜8,000歩）</h4>
+        <ul>
+          <li><strong>① 基本の姿勢：</strong>頭のてっぺんを上に引っ張られるイメージで背すじを伸ばし、目線は10〜15m先を見て胸を開く。</li>
+          <li><strong>② 着地は「かかと」から：</strong>かかとから着地してつま先でしっかり蹴り出す（膝が痛い場合は無理せず足の裏全体で着地）。</li>
+          <li><strong>③ 歩幅を広げて腕を振る：</strong>いつもより少し大股で、肘を軽く後ろに引いて歩く。</li>
+          <li><strong>④ 目標歩数と水分補給：</strong>5,000歩で認知症予防、8,000歩で体力・健康維持。水分補給も忘れずにマイペースに歩きましょう。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>4. 座ったまま椅子でできる！内もも・お腹の引き締め体操</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>運動メニュー</th><th>ポイント・目安</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>① 内ももギュッと挟み</td><td>クッションやボールを内ももに挟んで5秒キープ！内転筋を鍛え、「膝を守る」「姿勢を保つ」「トイレを我慢する」の3つの役割があります。</td></tr>
+              <tr><td>② 膝上げ・お腹引き締め</td><td>背すじを伸ばして、お腹の力で膝をゆっくり持ち上げる。</td></tr>
+              <tr><td>③ 座ったまま上体ひねり</td><td>息を吐きながらゆっくりひねり、お腹と腰をリフレッシュ。</td></tr>
+              <tr><td>④ 両足のばしキープ</td><td>膝をまっすぐ伸ばして5秒キープ（太もも強化）。テレビを見ながらでもできます。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="action-box">筋肉量チェックの目安（握力）：全身の筋肉量は握力とほぼ一致します。60歳以上で筋肉量低下を警戒すべき目安は、男性 28kg未満／女性 18kg未満です。無理のない範囲で運動を習慣化しましょう。</div>
+    </div>
+    <div class="card-footer no-print"><span>第3記事</span><button type="button" class="btn-toggle" onclick="toggleCard(this)">詳細を閉じる ▲</button></div>
+  </article>
+
+  <!-- 記事4：タモリ・山中伸弥の！？認知症 克服の鍵（完全版） -->
+  <article class="card" data-category="認知症・脳の健康">
+    <div class="card-meta">
+      <div><span class="badge badge-brain">認知症・脳の健康</span> <span class="source-tag">NHK BS『タモリ・山中伸弥の！？（びっくりはてな）』</span></div>
+      <span class="date-tag">1時間20分番組 完全要約</span>
+    </div>
+    <h3>NHK BS『タモリ・山中伸弥の！？』：認知症 克服の鍵</h3>
+    <p class="lead">NHK BSの番組『タモリ・山中伸弥の！？』の放送回「認知症克服の鍵」の内容を、画面のテロップ・フリップのデータと合わせてはしょらずに完全収録しました。</p>
+    <div class="details">
+      <div class="section-block">
+        <h4>1. 意外な引き金：「感染症」と認知症の関係</h4>
+        <ul>
+          <li><strong>新型コロナウイルスとアルツハイマー病：</strong>
+            <ul>
+              <li>イギリスの100万人規模のビッグデータ解析（46歳以上対象）により、新型コロナウイルスに感染すると、アルツハイマー病の進行を示す指標（アミロイドやタウの量）が「2年から4年分進んでいた」ことが判明。</li>
+              <li>重い感染症（肺炎やインフルエンザなど）を経験した65歳以上の人では、認知症の発症リスクが2倍になっていた。</li>
+            </ul>
+          </li>
+          <li><strong>ワクチンによる予防効果の可能性：</strong>
+            <ul>
+              <li>肺炎球菌ワクチン（日本・65歳以上1万人を3年半追跡）：接種した人は未接種の人と比べて、認知症の発症が23%少なかった。</li>
+              <li>帯状疱疹ワクチン（スタンフォード大学など）：たった1回の接種で、7年後までの発症リスクが20%低下するという研究結果。</li>
+            </ul>
+          </li>
+          <li><strong>なぜ感染症がリスクを上げるのか（脳神経内科医・下田高義氏）：</strong>
+            <ul>
+              <li>ウイルスや細菌に対する免疫反応（炎症）が体内で起こると、脳に直接感染していなくても間接的に脳内で炎症が起き、アミロイドが増えやすくなる。</li>
+              <li>一方で最新研究により、悪者と思われていたアミロイドは「ウイルス（ヘルペスウイルスなど）と戦い、脳を守る」働きを持っていることが判明。ウイルスを破壊した後の残骸が脳に溜まりすぎると、逆にアルツハイマー病の原因になるという皮肉なメカニズムが分かってきた。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>2. 家族性アルツハイマー病と「タウ」の発見</h4>
+        <ul>
+          <li><strong>DIAN研究（優性遺伝性アルツハイマー病ネットワーク）：</strong>
+            <ul>
+              <li>アミロイドを多く作る遺伝子を受け継ぎ、親とほぼ同じ年齢で確実に発症する「家族性アルツハイマー病」（全体の約1%）の家系の協力により、発症前からの脳の変化が初めて可視化された。</li>
+              <li>テロップのタイムラインによると、アミロイドは発症の20年以上前から蓄積が始まる（70歳発症なら50歳頃から）。一方、もう一つの原因物質「タウ」は発症の2〜3年前から急速に広がり（わずかに確認されてから1年後には脳全体へ）、脳が「萎縮」していく。</li>
+              <li>つまりアルツハイマー病は、発症までの20年＋亡くなるまでの10年、合わせて30年に及ぶ病である。</li>
+            </ul>
+          </li>
+          <li><strong>タウを食い止める「スーパー遺伝子」（コロンビア）：</strong>
+            <ul>
+              <li>アンティオキア大学の30年以上の調査で、家族が平均44歳で発症する中、72歳になっても発症しない女性（アリリアさん）を発見。</li>
+              <li>彼女の脳にはアミロイドが大量に溜まっていたが、タウがほとんど溜まっていなかった。これは「クライストチャーチ変異」と呼ばれる非常に稀な遺伝子変異により、脳内の免疫細胞がタウを取り込んで分解する働きが高まっていたため。</li>
+              <li>結論：アミロイドは「引き金」であり、実際に認知症を引き起こすのは「タウ」である可能性が高く、現在はタウを標的にした新薬開発が最大の焦点となっている。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>3. 「APOE（アポイー）遺伝子」と人類進化のパラドックス</h4>
+        <ul>
+          <li><strong>日本人のタイプ別割合とリスク（テロップ・円グラフ）：</strong>
+            <ul>
+              <li>APOE遺伝子は父母から1つずつ受け継ぐ全部で6タイプ（e2・e3・e4の組み合わせ）。</li>
+              <li>テロップグラフによると、日本人で最も多いのは「e3/e3」で75.4%（e2/e4は0.7%など）。</li>
+              <li>「e3/e3」を基準にすると、アルツハイマー病のなりやすさは「e4」を1つ持つと約4倍、2つ持つと約13倍になる。日本人では20%がe4を1つ、1%が両方e4を持っている。</li>
+            </ul>
+          </li>
+          <li><strong>免疫細胞の暴走（シナプスの破壊）：</strong>e4を持つ人の脳では、免疫細胞（ミクログリア）が過剰な炎症を起こし、神経細胞の突起であるシナプスを食べて消滅させてしまう衝撃映像（世界初撮影）が紹介された。</li>
+          <li><strong>人類の繁栄に貢献してきた「e4」の意外なメリット：</strong>
+            <ul>
+              <li>南米ボリビアの狩猟採集民・チマネの人々の調査では、e4を持つ女性は産後の回復が早く、生涯の子供の数がe4を1つ持つと0.5人、2つ持つと2人多いことが判明。</li>
+              <li>オックスフォード大学の研究でも、e4を持つ女性は45歳より若い時期の認知機能（記憶力・計画力など）がずば抜けて高いことが分かった。e4は本来コレステロールを脳に運び生存に有利に働く遺伝子だが、人類が急激に長生きするようになったことで高齢期のリスクが表面化したと考えられる。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>4. 世界が太鼓判！認知症リスクを45%減らす「14の危険因子」</h4>
+        <p>医学雑誌『ランセット』が2024年に発表した、対処することで認知症リスクの45%を減らせる14の危険因子が、スタジオの年代別ボード（テロップ）で紹介された。</p>
+        <ul>
+          <li><strong>〜18歳（幼少期〜青年期）：</strong>教育機会の不足：5%（「教育で脳のネットワークが発達」。大人になっても学び続けることが大切）</li>
+          <li><strong>18歳〜65歳（青年〜中年期）：</strong>
+            <ul>
+              <li>難聴：7%（「コミュニケーションがとりづらく脳への刺激が減る」「加齢性の難聴は適切に補聴器を使うと認知症リスクを17%減らせる」）</li>
+              <li>高コレステロール：7%、うつ病：3%、頭部外傷：3%、運動不足：2%、糖尿病：2%、喫煙：2%、高血圧：2%、肥満：1%、過度の飲酒：1%</li>
+            </ul>
+          </li>
+          <li><strong>65歳〜（高齢期）：</strong>社会的孤立：5%、大気汚染：3%、視力障害：2%</li>
+        </ul>
+        <p>※日本の「久山町研究」でも、2012年をピークに認知症の割合が少しずつ減少し始めているのは、喫煙率低下・運動習慣・糖尿病や高血圧の治療進歩など生活習慣の改善が理由と考えられている。</p>
+      </div>
+      <div class="section-block">
+        <h4>5. 「社会的孤立」を防ぐ犬のパワーと奇跡のケース</h4>
+        <ul>
+          <li><strong>犬と暮らすとリスク40%減（国立環境研究所主任研究員・谷口優氏）：</strong>
+            <ul>
+              <li>4年間の追跡調査で、犬と暮らす高齢者はそうでない人と比べ、要介護認知症の発症リスクが40%低くなっていることが判明。</li>
+              <li>夫婦間の会話が増えるほか、「犬の散歩」が運動になるだけでなく、近所の人との挨拶など人とのつながり（コミュニケーション）を生み、孤独感を軽減する。</li>
+            </ul>
+          </li>
+          <li><strong>孤独感とチマネの人々：</strong>
+            <ul>
+              <li>久山町研究では、同居者がいても主観的に「孤独感」を感じている人は、感じていない人に比べて認知症リスクが約1.6倍〜2倍高い。</li>
+              <li>一方、ボリビアのチマネの高齢者で認知症になる割合はわずか1.2%。大家族の中で食料を分け与えるなど「家族の役に立っている」という役割と生きがいを持ち続けている。</li>
+            </ul>
+          </li>
+          <li><strong>運命を覆したダグさん（76歳）とエピジェネティクス：</strong>
+            <ul>
+              <li>家族性アルツハイマー病の遺伝子を持ち、母親や兄弟が50歳頃で発症した中、70歳を過ぎても未発症。脳内ではタウの蓄積が防がれていた。</li>
+              <li>最新の仮説では、若い頃に海軍で43度を超える船のエンジンルームで長年働いたことで、熱ストレスから細胞を守る「ヒートショックプロテイン」が多く作られるように遺伝子のスイッチが切り替わった（エピジェネティクス）ことが要因と考えられている。</li>
+              <li>遺伝子の設計図自体は変えられなくても、環境や生活習慣によって遺伝子の働き方（スイッチ）を良い方向に変えられる希望が示された。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>6. スタジオで詠まれた「シルバー川柳」</h4>
+        <ul>
+          <li>吉村崇さん：「へそくりは一度しまうと出てこない」</li>
+          <li>山中伸弥先生：「恐妻を天使に変えた認知症」</li>
+          <li>タモリさん：「万歩計半分以上 探し物」</li>
+        </ul>
       </div>
     </div>
+    <div class="card-footer no-print"><span>第4記事</span><button type="button" class="btn-toggle" onclick="toggleCard(this)">詳細を閉じる ▲</button></div>
+  </article>
+
+  <!-- 記事5：NHKスペシャル アルツハイマー病 -->
+  <article class="card" data-category="認知症・脳の健康">
+    <div class="card-meta">
+      <div><span class="badge badge-brain">認知症・脳の健康</span> <span class="source-tag">番組要約メモ / NHKスペシャル</span></div>
+      <span class="date-tag">最新治療と予防研究</span>
+    </div>
+    <h3>NHKスペシャル：アルツハイマー病の最新治療と予防研究</h3>
+    <p class="lead">認知症の6割以上を占めるアルツハイマー病について、従来の老廃物除去薬に加え、脳内免疫細胞「ミクログリア」の制御、遺伝子治療・ゲノム編集、睡眠による脳内洗浄メカニズムなど、克服に向けた最新研究と個別化予防の最前線をまとめた記録です。</p>
+    <div class="details">
+      <div class="section-block">
+        <h4>1. 病気のメカニズムと従来の治療薬</h4>
+        <ul>
+          <li><strong>原因物質の蓄積：</strong>脳内に「アミロイド」や「タウ」という異常タンパク質（老廃物）が10〜20年かけて蓄積し、情報伝達を担う神経細胞が傷つき死滅することで発症します。</li>
+          <li><strong>新薬の登場と課題：</strong>脳内のアミロイドを取り除き、症状の進行を平均3年ほど遅らせる新薬（ドナネマブなど）が初期患者の治療に使われ始めています。ただし、すでに傷ついた神経を元に戻すものではなく、脳浮腫などの副作用リスクや効果の個人差が課題となっています。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>2. 鍵を握る脳内免疫細胞「ミクログリア」</h4>
+        <ul>
+          <li><strong>味方から敵への変化：</strong>大規模な遺伝子解析により、脳の免疫細胞「ミクログリア」の二面性が判明しました。本来は老廃物を食べて脳を守りますが、炎症が起きると暴走し、神経細胞を傷つける物質を出したり、神経同士をつなぐ「シナプス」まで食べてしまったりして病気を悪化させます。</li>
+          <li><strong>新薬開発の標的：</strong>ミクログリアの働きを正常化し、老廃物の除去能力を高めるタンパク質「TREM2」を標的とした新たな治療薬の臨床試験が進められています。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>3. 遺伝子治療とゲノム編集</h4>
+        <ul>
+          <li><strong>遺伝子治療：</strong>神経細胞を保護・活性化させる栄養物質（BDNF）を作る遺伝子を無害なウイルスに乗せて脳内に届ける臨床試験が始まっています。</li>
+          <li><strong>ゲノム編集：</strong>発症リスクを大幅に高める遺伝子タイプ「APOE4」を、リスクの低い「APOE2」へ直接書き換える技術の研究も進行中です。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>4. 「睡眠」の役割と個別化予防</h4>
+        <ul>
+          <li><strong>脳の洗浄機能：</strong>睡眠中に脳細胞の隙間が広がり、脳脊髄液の流れが活発になって日中の老廃物を洗い流す「グリンパティック・システム」が働きます。</li>
+          <li><strong>個別化予防：</strong>生活習慣等の14のリスク要因に対処すれば発症を45%予防できるとされます。地中海食、運動、良質な睡眠、新しい知的活動の実践により、高リスク遺伝子を持つ人でも脳の炎症や老廃物の蓄積が約30%減少した成果が示されています。</li>
+        </ul>
+      </div>
+      <div class="action-box">【研究を支える基盤】ブレインバンクの貢献：亡くなった方から提供された脳組織を保存し世界中の研究者に提供する「ブレインバンク」の活動が、原因物質タウの特定やミクログリアの12種類の状態解明など、アルツハイマー病克服に向けたあらゆる最先端研究の土台を支えています。</div>
+    </div>
+    <div class="card-footer no-print"><span>第5記事</span><button type="button" class="btn-toggle" onclick="toggleCard(this)">詳細を閉じる ▲</button></div>
+  </article>
+
+  <!-- 記事6：FRONTIERS 不老長寿（完全版） -->
+  <article class="card" data-category="食事・長寿科学">
+    <div class="card-meta">
+      <div><span class="badge badge-food">食事・長寿科学</span> <span class="source-tag">NHK BS『FRONTIERS（フロンティア）』</span></div>
+      <span class="date-tag">完全要約</span>
+    </div>
+    <h3>NHK BS『FRONTIERS』：不老長寿 老いは克服できるのか？</h3>
+    <p class="lead">NHK BSの番組『FRONTIERS（フロンティア）』の放送回「不老長寿 老いは克服できるのか？」の内容を、画面のテロップ・データと合わせてはしょらずに完全収録しました。</p>
+    <div class="details">
+      <div class="section-block">
+        <h4>1. 抗老化（アンチエイジング）の最前線とメカニズム</h4>
+        <ul>
+          <li><strong>遺伝子改変による若返りの試み：</strong>アメリカのエリザベス・パリッシュ（54歳）は、寿命に関わる遺伝子を改変して細胞の増殖能力を高める施術を受け、テロメアは20代、DNAメチル化は30代に若返ったと主張。筋トレをせずに筋肉が増えたというが、細胞が際限なく増殖すればがん化するリスクもある。</li>
+          <li><strong>血漿（けっしょう）交換による若返り：</strong>
+            <ul>
+              <li>アメリカのローレン・セリク（49歳）は、毎日20〜30種類のサプリメントを飲み、1800km離れた街まで通って「TPE（治療的血漿交換）」を受けている（1回あたり5,000〜20,000ドル）。血液から老化した血漿を取り除き、若いドナーの血漿と入れ替える「血液のオイル交換」のような施術。</li>
+              <li>起源（パラビオーシス）：若いネズミと年老いたネズミの血管をつなぐ実験で、老いたネズミの寿命が6〜7%延びたことがきっかけ。若い血漿には若返り物質（GDF11など）が豊富で、老いた血漿には老化加速物質が多いことが分かっている。</li>
+              <li>現在、55〜95歳を対象に月1回、1年間にわたり若者の血漿を投与する臨床試験が進行中。</li>
+            </ul>
+          </li>
+          <li><strong>免疫細胞（T細胞）を若返らせる新薬「DOS」：</strong>イギリス・ロンドン大学の研究所が開発中の世界初の薬。免疫の司令塔であるT細胞の染色体末端にあるテロメアを約30倍に伸長させる。マウス実験ではT細胞が「20年分若返った」とされ、寿命も約1年半延びた。</li>
+          <li><strong>老化の12のホールマーク（慶應義塾大学・伊藤裕氏）：</strong>老化の原因は12個に分類される（ゲノム不安定性、テロメアの短縮、エピジェネティクスの変化、タンパク質の恒常性喪失、幹細胞の枯渇、細胞間伝達の変化、慢性炎症、腸内細菌叢の変化など）。これらを標的にした治療・介入法の研究が急速に進んでいる。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>2. 「老化スピード」の可視化（ダニーデンスタディ）</h4>
+        <ul>
+          <li><strong>半世紀にわたる追跡調査：</strong>ニュージーランド・ダニーデンで1972〜73年生まれの約1,000人を52年以上追跡（参加継続率94%以上）。45歳時点の平均顔を比較すると、見た目の老化に大きな個人差があることが判明した。</li>
+          <li><strong>老化速度の指標（Dunedin Pace）：</strong>
+            <ul>
+              <li>遺伝子のオン・オフを切り替えるスイッチ（DNAメチル化マーク）を調べることで、ある時点での「老化速度」を算出できる。</li>
+              <li>平均的な人は「1年に1歳」年を取るが、最も遅い人は1年に0.5歳、最も早い人は1年に2歳と、最大で4倍の差がある。</li>
+              <li>老化速度を遅くする鍵は生活習慣（十分な睡眠、過度な飲酒をしない、定期的な運動習慣など）であり、自らの行動でスピードを遅くできる可能性が示されている。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>3. 加速する抗老化ビジネスと「加齢性疾患」の克服</h4>
+        <ul>
+          <li><strong>巨大化する市場：</strong>人間の体を10年若返らせる国際賞金コンテスト（XPRIZE Healthspan：賞金約160億円）が開催されるなど、欧米で投資が過熱。2034年には現在の2倍となる約24兆円の巨大市場に成長すると予測されている。</li>
+          <li><strong>幹細胞によるパーキンソン病治療（臨床試験）：</strong>脳の神経細胞が死滅するパーキンソン病の患者（トーマス・マッソン氏）に対し、脳の幹部に幹細胞を直接注入して新たな神経細胞を生み出す手術（StemPD臨床試験）を実施。手術後、失われていた神経細胞の赤い光が復活し、2年後には毎週ゴルフを楽しめるほど回復した。</li>
+          <li><strong>運動能力の高い若者の血漿でアルツハイマー病治療（ノルウェー）：</strong>フルマラソンを3時間半で完走できるほどの高い心肺機能を持つ若者の血漿を使用。動物実験では、通常の血漿より新生される神経細胞の数が30%多く増加した。臨床試験に参加したアルツハイマー病の女性（70歳）は、半年前の記憶力検査（10個の単語）で3つしか思い出せなかったが、4回の輸血後には7つ（健康な高齢者に近いレベル）まで改善した。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>4. 手軽に老化を治療・予防する「薬とサプリメント」</h4>
+        <ul>
+          <li><strong>ラパマイシン：</strong>もともとは臓器移植後の拒絶反応を抑える免疫抑制剤だが、老廃物を処理する「オートファジー」を活性化させる働きがある。マウス実験では、生後20ヶ月（人間で60歳相当）から3ヶ月間投与したところ、残りの寿命が最大60%延びた。現在、人間と老化の仕組みが似ている犬（580頭）を対象にした臨床試験が進行中。</li>
+          <li><strong>メトホルミン：</strong>1錠10円程度の安価な糖尿病治療薬。約1,700人の糖尿病患者を追跡した研究で、他の薬では死亡率低下が6%だったのに対し、メトホルミン服用者は36%低下した。「71歳以降の生存率」では、メトホルミンを飲む糖尿病患者が、健康な人よりも生存率が高くなるケースがあることが示されている。現在、全米3,000人の高齢者を対象に6年間の大規模臨床試験が計画されており、FDA（アメリカ食品医薬品局）が「老化をターゲットにした世界初の試験」として認可した。</li>
+          <li><strong>NMN（ワシントン大学・今井眞一郎教授）：</strong>老化を「治療」するのではなく「予防」するための物質として研究。体内で細胞の修復・維持に重要な酵素「サーチュイン」を活性化する。比較映像では、老いたマウスでも「NMNを投与したマウス」は活発に動き回り、毛並みもつやつやで若々しいことが示されている。すでにサプリメントとして市販されており、日本ではNMNの働きをさらに高める成分を見つける新たな臨床試験が始まっている。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>5. 老いを克服した未来の社会</h4>
+        <ul>
+          <li>街頭インタビューでは、「元気で長生きしたい」「今の顔を保存したい」と薬を飲みたい派がいる一方、「自然の寿命を迎えるのが摂理」「老後の資金が足りなくなる」と飲まない派や慎重派の意見も聞かれた。</li>
+          <li>研究者たちは、100歳以上生きることが当たり前になれば「60歳が新しい40歳になる」など社会構造の根本的な見直しが必要になる一方で、元気な高齢者が社会に貢献し、病気に苦しむ期間を最小限に抑えて天寿を全うできる活気ある社会が実現するかもしれないと展望している。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-footer no-print"><span>第6記事</span><button type="button" class="btn-toggle" onclick="toggleCard(this)">詳細を閉じる ▲</button></div>
+  </article>
+
+  <!-- 記事7：脳と臓器の対話（臓器連関） -->
+  <article class="card" data-category="食事・長寿科学">
+    <div class="card-meta">
+      <div><span class="badge badge-food">食事・長寿科学</span> <span class="source-tag">音源資料要約（臓器連関）</span></div>
+      <span class="date-tag">2026年12月</span>
+    </div>
+    <h3>「脳と臓器の対話（臓器連関）」が解き明かす健康寿命の秘密</h3>
+    <p class="lead">提供された音源資料の内容に基づき、「脳と臓器の対話（臓器連関）」が解き明かす健康寿命の秘密について、サーチュイン遺伝子・睡眠・ちょい太め・NMN・時間制限食（TRF）・運動までまとめました。</p>
+    <div class="details">
+      <div class="section-block">
+        <h4>1. サーチュイン遺伝子と脳（視床下部）の役割</h4>
+        <ul>
+          <li>老化を抑える鍵となる<strong>「サーチュイン遺伝子」</strong>は、カロリー制限や絶食・食事制限によって活発に働くようになります。</li>
+          <li>研究において、サーチュインを働かせて抗老化・寿命延伸の効果を発揮させる最も重要な部位は<strong>脳の「視床下部」</strong>であることが明かされました。</li>
+          <li>視床下部は生体の基本機能や24時間周期の<strong>「サーカディアンリズム（体内時計）」</strong>を制御しており、サーチュインが活性化することで個体のサバイバル能力や体内リズムが維持されます。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>2. 脳・脂肪・筋肉の「トライアングル（臓器連関）」</h4>
+        <ul>
+          <li><strong>脳と脂肪の対話：</strong>視床下部にある特定神経細胞（PPP1R17など）が交感神経を介して脂肪組織へ指令を送り、刺激を受けた脂肪は酵素<strong>「eNAMPT」</strong>を血液中に分泌して視床下部を再び活発化させるフィードバックループを形成しています。</li>
+          <li><strong>脳と筋肉の対話：</strong>飢餓などの緊急時には、脳を動かす唯一のエネルギー源であるグルコースを維持するため、脂肪だけでなく筋肉も自らを分解してアミノ酸を供給し脳を守るバックアップシステム（FoxO1などが関与）が機能します。</li>
+          <li>脳をメインエンジンとして脂肪と筋肉が相互に支え合い、複数の伝達ルートで会話を交わすことで全体の生命機能や健康寿命が維持されています。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>3. 睡眠の質とサーカディアンリズムの影響</h4>
+        <ul>
+          <li>加齢によって深い睡眠（ノンレム睡眠）の時間が短くなり、夜間の覚醒が増えて睡眠が小刻みに分断される現象が起こります。</li>
+          <li>東北大学の佐藤亜希子氏らの研究により、脳のサーチュインシグナルの低下や睡眠の質の悪化（サーカディアンリズムの乱れ）が、直接的に老化を促し寿命を縮める原因となることが世界で初めて証明されました。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>4. 「ちょい太め」の長生き効果と抗老化物質「NMN」</h4>
+        <ul>
+          <li>BMIが22〜25強の<strong>「やや小太り（ぽっちゃり）」</strong>傾向にある人の方が死亡リスクが低いという統計データが世界的に確認されています。</li>
+          <li>これは、加齢に伴い低下する脳神経の働きを補うため、身体が脂肪を維持・増加させて視床下部へ酵素（eNAMPT）を送り込もうとする生体防衛反応である可能性が示唆されています。</li>
+          <li>eNAMPTが作ることに関与する<strong>「NMN」</strong>は体内で抗老化に重要な「NAD」へ変換される物質であり、枝豆、アボカド、トマト、動物の血を用いた伝統料理などにも含まれています。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>5. 健康寿命を延ばす実践的ライフスタイル</h4>
+        <ul>
+          <li><strong>時間制限食（TRF）：</strong>「何を食べるか」だけでなく「いつ食べるか」が重要であり、1日の決まった時間枠（8〜10時間程度）で主要な食事を摂り、夜間の血糖値を下げて就寝することでサーカディアンリズムが整います。</li>
+          <li><strong>適度な運動と筋トレ：</strong>20〜30分程度の有酸素運動でも脂肪からのeNAMPT分泌が高まるほか、がん手術前の患者が筋トレを行うことで抗がん剤治療の完遂率向上やマイオカイン等の抗腫瘍物質の分泌促進、精神的ポジティブさの維持につながります。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-footer no-print"><span>第7記事</span><button type="button" class="btn-toggle" onclick="toggleCard(this)">詳細を閉じる ▲</button></div>
+  </article>
+
+  <!-- 記事8：BSプライムニュース 高齢者医療費の3割負担拡大 -->
+  <article class="card" data-category="医療制度・予防">
+    <div class="card-meta">
+      <div><span class="badge badge-medical">医療制度・予防</span> <span class="source-tag">BSプライムニュース</span></div>
+      <span class="date-tag">社会保障改革</span>
+    </div>
+    <h3>BSプライムニュース：「高齢者医療費の3割負担拡大と社会保障改革」</h3>
+    <p class="lead">70歳以上の「3割負担」対象拡大と所得基準の対立、金融所得の反映と保有資産把握の課題、現役世代の負担軽減試算、抜本的改革に向けた各出演者の提言をまとめました。</p>
+    <div class="details">
+      <div class="section-block">
+        <h4>1. 70歳以上の「3割負担」対象拡大と所得基準の対立</h4>
+        <ul>
+          <li><strong>議論の背景とスケジュール：</strong>自民党と日本維新の会が70歳以上の医療費窓口負担（3割負担）の対象拡大で一致し、年内の正式合意および次期国会での関連法案審議、2029年の実装を見据えた検討が進められています。ただし、参議院が少数与党であることや参院選を控えていることから、与野党協議の行方には不透明な要素も残ると指摘されています。</li>
+          <li><strong>線引きを巡る隔たり：</strong>現行では単身で年収383万円以上が3割負担ですが、引き下げの基準について<strong>維新は「年収200万円台後半」</strong>、<strong>自民党は「年収300万円台前半」</strong>を主張しており意見が割れています。</li>
+          <li><strong>自民党側の視点：</strong>統計上、年収300万円程度で支出が収入を上回る生活実態や、現役世代の所得の最頻値（300万〜320万円程度）とのバランスを考慮しています。</li>
+          <li><strong>公平性の視点：</strong>経済学者の島沢氏は、現役世代は生活保護一歩手前であっても3割負担であることを挙げ、より低い「200万円台後半」とする方が世代間の公平性にかなうとの見解を示しました。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>2. 金融所得の反映と「保有資産（ストック）」把握の課題</h4>
+        <ul>
+          <li><strong>株式配当などの反映：</strong>改正健康保険法により、2029年8月から75歳以上を対象に、確定申告をしていない株式の配当や売却益（特定口座分、NISAは対象外）も窓口負担の判定に加えられる方針です。</li>
+          <li><strong>預貯金・不動産の未把握：</strong>預貯金や不動産などの保有資産（ストック）は判定に含まれておらず、マイナンバーカードと金融口座の紐付けなどが議論される一方で、セキュリティへの不安や国民的コンセンサスの形成が大きなハードルとなっています。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>3. 現役世代の負担軽減効果（試算）と財源構造の歪み</h4>
+        <ul>
+          <li><strong>負担軽減の試算：</strong>島沢氏の機械的な試算（2024年度実績ベース）によると、仮に70歳以上を<strong>全員</strong>3割負担にした場合でも、高齢者の窓口負担が年約3兆7000億円増えるのに対し、現役世代の保険料軽減に回るのは年約1兆6000億円（1人あたり<strong>月980円</strong>、年1万2000円弱の軽減）にとどまります。増収分の全額を充てても<strong>月2248円</strong>であり、今回の見直し案ではさらに小幅になるため、医療財政を抜本的に改善する規模には至らないと指摘されました。</li>
+          <li><strong>公費投入の必要性：</strong>現行の3割負担者の給付費には公費（税金）が入っておらず、高齢者の保険料と現役世代からの支援金のみで賄われています。そのため、このまま3割負担の対象を広げるとかえって現役世代の負担が増える懸念があり、公費投入の必要性が議論されました。</li>
+        </ul>
+      </div>
+      <div class="section-block">
+        <h4>4. 抜本的改革に向けた提案と各出演者の提言</h4>
+        <ul>
+          <li><strong>島沢氏の2つの試案：</strong>年齢で負担を一律に決めるのではなく、<strong>「医療リスク」に応じて負担率を変える案</strong>（月1万円以下の軽症は50%、50万円超の重症は1%とし上限を設定）や、年齢に関わらず<strong>「年収・資産」で決める案</strong>が提示されました。なお、軽症時の負担増に対しては受診控えによる重症化や地域の個人病院への影響を懸念する声も挙がりました。</li>
+          <li><strong>番組のまとめ（提言）：</strong>
+            <ul>
+              <li><strong>島沢氏（年齢からリスクへ）：</strong>年齢で人を区切るのではなく、大きな医療リスクを社会全体で支える仕組みへ転換すべき。</li>
+              <li><strong>山田氏（政争の具にせず国民の立場から）：</strong>10年〜30年先を見据えた制度とするため、選挙の争点にせず与野党の共通テーブルで議論し、国民へ丁寧に説明すべき。</li>
+              <li><strong>自民党側の出演者（攻めの予防と経済成長）：</strong>経済全体のパイを拡大して賃金・所得を引き上げると同時に、早期発見・早期治療によって重篤化や高額医療を防ぐ取り組みが必要。</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-footer no-print"><span>第8記事</span><button type="button" class="btn-toggle" onclick="toggleCard(this)">詳細を閉じる ▲</button></div>
+  </article>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <strong>OB健康・長寿ノート — 奈良高専野球部OB会</strong><br>
+      ※本サイトの情報はテレビ番組・専門資料の要約に基づく健康学習メモです。
+    </div>
+    <button type="button" class="btn-sm no-print" onclick="window.scrollTo({top:0, behavior:'smooth'})">▲ ページの先頭に戻る</button>
   </div>
+</footer>
 
-  <!-- Application Script (No literal closing script/html tags inside JS strings) -->
-  <script>
-    const CATEGORIES = [
-      "すべて",
-      "運動・ウォーキング",
-      "認知症・脳の健康",
-      "食事・長寿科学",
-      "医療制度・予防"
-    ];
+<script>
+  let activeCategory = 'all';
+  let isLarge = false;
 
-    const INITIAL_ARTICLES = [
-      {
-        id: "art-1",
-        category: "運動・ウォーキング",
-        title: "理学療法士監修：効果的なウォーキングと「グルット4（GLUT4）」の働き",
-        source: "理学療法士資料 / 運動指導メモ",
-        date: "実践9か条",
-        lead: "ただ漫然と歩くのではなく、筋肉の糖取り込みタンパク質「グルット4（GLUT4）」を活性化させる正しいフォームとタイミングを意識することで、血糖値改善・生活習慣病予防の効果が大きく高まります。",
-        paragraphs: [
-          "有酸素運動によって下半身を中心とした大きな筋肉の血流が良くなると、筋肉細胞の中に眠っている糖輸送体「グルット4（GLUT4）」が細胞の表面へと移動します。これにより、インスリンの働きに頼りすぎることなく血液中のブドウ糖が筋肉へスムーズに取り込まれ、食後高血糖の抑制や糖尿病予防に直結します。"
-        ],
-        listTitle: "理学療法士が推奨する「効果的なウォーキング実践9か条」",
-        bullets: [
-          "1. 背筋を伸ばす（猫背・前かがみにならないよう意識する）",
-          "2. 意識して足を上げる（すり足防止・つまずき予防）",
-          "3. 両腕をしっかり振る（肩甲骨を動かし全身の血流を高める）",
-          "4. 遠くを見る（10〜15メートル先を見るイメージで視線を保つ）",
-          "5. 下を見すぎない（視線が下がると猫背になり呼吸が浅くなる）",
-          "6. 「少ししんどい」と感じる強さ（ニコニコペース〜早歩き）で歩く",
-          "7. 食後30分〜60分後に歩く（食後の血糖値上昇を最も効果的に抑える）",
-          "8. 平常時の脈拍（60台）から、歩行中は70〜80台を目標にする",
-          "9. 週3〜5日以上、習慣化のためには「雨の日以外は毎日」継続する"
-        ],
-        actionPoint: "まずは夕食後30〜60分経ってから、背筋を伸ばして遠くを見ながら15〜20分の早歩きを取り入れてみましょう。"
-      },
-      {
-        id: "art-2",
-        category: "運動・ウォーキング",
-        title: "好循環が導く「ピンピンコロリ」〜動く・脳が醒める・やる気が湧く〜",
-        source: "OB健康エッセイ / 実体験の記録",
-        date: "実践哲学",
-        lead: "「やる気が出たら動く」のではなく、「まず体を動かすから脳が醒め、やる気が湧いてくる」——有酸素運動と筋力維持が生み出す自律神経と意欲の好循環こそが、生涯現役で自立した生活を送る鍵です。",
-        paragraphs: [
-          "加齢とともに「億劫だから家でじっとしていよう」と活動量が減ると、下肢の筋力だけでなく脳への刺激も減少し、自律神経の乱れや気力低下を招く悪循環に陥ります。",
-          "逆に、一歩外へ出て有酸素運動を行うと全身の血流が促進され、脳内の神経伝達物質が活性化し、自然と前向きな意欲が湧き上がってきます。この「動く → 脳が醒める → やる気が湧く」という好循環を毎日回すことが、介護に頼らず最期まで自分らしく生きる『ピンピンコロリ』への確かな道筋となります。"
-        ],
-        listTitle: "好循環を生み出す毎日の3ステップ",
-        bullets: [
-          "ステップ1（動く）：気分が乗らない日でも、まず靴を履いて5分だけ外を歩いてみる",
-          "ステップ2（脳が醒める）：リズム運動と外の景色・空気の刺激で自律神経が整い、頭がスッキリ目覚める",
-          "ステップ3（やる気が湧く）：達成感と血流改善により意欲が高まり、次の活動や仲間との交流につながる"
-        ],
-        actionPoint: "「やる気が出てから歩く」のではなく、「やる気を出すためにまず5分歩く」を合言葉にしましょう。"
-      },
-      {
-        id: "art-3",
-        category: "食事・長寿科学",
-        title: "101歳まで元気に過ごされた恩師（塩田治雄先生）に学ぶ「健康長寿の秘訣」",
-        source: "奈良高専 恩師の教え・長寿の記録",
-        date: "長寿の模範",
-        lead: "101歳まで矍鑠（かくしゃく）と元気に過ごされた恩師・塩田治雄先生の生き方から、私たちが日々の暮らしの中で実践できる「規則正しい生活リズム」「知的好奇心と社会とのつながり」「腹八分目」の教えを学びます。",
-        paragraphs: [
-          "101歳という天寿を全うされるまで、常に背筋が伸び、周囲への温かな気配りと知的な探求心を失わなかった塩田治雄先生。その健やかな長寿は特別な薬や奇抜な健康法ではなく、当たり前の生活習慣を誠実に積み重ねた賜物でした。",
-          "朝決まった時間に起きて太陽の光を浴びる規則正しい生活リズム、生涯学び続け人と語り合う社会とのつながり、そして内臓に過度な負担をかけない「腹八分目」の食習慣は、現代の長寿科学の観点からも極めて理にかなっています。"
-        ],
-        listTitle: "塩田治雄先生の生き方に学ぶ健康長寿3つの柱",
-        bullets: [
-          "1. 規則正しい生活リズム：早寝早起きと毎日のルーティンを大切にし、体内時計と自律神経を安定させる",
-          "2. 知的好奇心と社会とのつながり：年齢を重ねても新しいことに関心を持ち、教え子や仲間との交流・対話を絶やさない",
-          "3. 腹八分目と節度ある暮らし：食べ過ぎ・飲み過ぎを控え、穏やかで感謝を忘れない心で日々を過ごす"
-        ],
-        actionPoint: "毎朝決まった時間に起きて朝日を浴び、食事は「もう少し食べられる」と思う腹八分目で箸を置く習慣を大切にしましょう。"
-      },
-      {
-        id: "art-4",
-        category: "食事・長寿科学",
-        title: "NHK科学番組『ヒューマニエンス』『フロンティア』要約：老化の12のホールマークと長寿遺伝子の活性化",
-        source: "Gemini要約 / NHK『ヒューマニエンス』『フロンティア』",
-        date: "最新長寿科学",
-        lead: "最新の老化研究では、老化は単なる不可避の衰えではなく、細胞レベルの「12の指標（ホールマーク）」の積み重ねであり、生活習慣によって進行を緩やかにできることが明らかになっています。",
-        paragraphs: [
-          "NHKの科学番組『ヒューマニエンス』や『フロンティア』で紹介された最新知見によると、私たちの体内では加齢に伴い、分裂を止めて周囲に炎症物質を撒き散らす「老化細胞（ゾンビ細胞）」が蓄積します。これが慢性炎症を引き起こし、動脈硬化や筋力低下、認知機能低下の引き金となります。",
-          "しかし、人間には本来、細胞のゴミを掃除する「オートファジー」や、DNAの修復を助ける「サーチュイン遺伝子（長寿遺伝子）」が備わっており、適度な空腹時間や抗炎症食によってスイッチを入れることが可能です。"
-        ],
-        listTitle: "長寿遺伝子と細胞修復を活性化させる4つの柱",
-        bullets: [
-          "適度な空腹によるオートファジー活性化：夕食から朝食まで12〜16時間ほど空ける時間を作り、古いタンパク質や老化細胞の掃除を促す",
-          "抗炎症食の摂取：青魚のオメガ3脂肪酸、緑黄色野菜や緑茶のポリフェノール、発酵食品を積極的に摂り、体内の慢性炎症を鎮める",
-          "老化細胞の制御と有酸素運動：定期的な運動により免疫細胞（NK細胞など）の働きを高め、蓄積した老化細胞の除去を助ける",
-          "筋肉量を保つタンパク質摂取：高齢者では過度な断食による栄養不足を避け、食事の際には魚・大豆製品・卵などの良質なタンパク質をしっかり摂る"
-        ],
-        actionPoint: "夜食を控えて「夕食から翌朝食まで12時間以上の空腹時間」を作り、食卓には青魚や納豆・緑黄色野菜を一品加えましょう。"
-      },
-      {
-        id: "art-5",
-        category: "認知症・脳の健康",
-        title: "認知症・アルツハイマー病予防の最前線〜睡眠による脳の洗浄「グリンパティック系」と有酸素運動〜",
-        source: "Gemini要約 / NHK健康・科学番組",
-        date: "脳の健康特集",
-        lead: "アルツハイマー病の原因物質は発症の20年以上前から脳内に溜まり始めますが、深い睡眠中に働く脳の洗浄システム「グリンパティック系」と日々の有酸素運動・対話によって発症リスクを大きく下げることができます。",
-        paragraphs: [
-          "アルツハイマー型認知症の主な要因は、脳内に「アミロイドβ（ベータ）」というタンパク質のゴミが蓄積し、続いて神経細胞を壊す「タウたんぱく質」が広がることです。近年では原因物質を取り除く新しい治療薬の研究も進んでいますが、何より重要なのは日々の生活習慣による予防です。",
-          "特に注目されているのが、深い睡眠中に脳脊髄液が脳の隙間を流れてアミロイドβなどの老廃物を洗い流す「グリンパティック系」の働きです。質の高い睡眠を確保し、さらに有酸素運動で記憶を司る海馬の神経成長因子（BDNF）を増やすことが、脳の若さを守る鍵となります。"
-        ],
-        listTitle: "脳のゴミを溜めないための毎日の認知症予防習慣",
-        bullets: [
-          "質の高い睡眠で「グリンパティック系」を働かせる：6〜7時間半の睡眠を確保し、深いノンレム睡眠中に脳の老廃物を洗い流す",
-          "有酸素運動（ウォーキング）を継続する：脳の血流とBDNF（脳由来神経栄養因子）を増やし、記憶を司る海馬の萎縮を防ぐ",
-          "仲間との対話と知的刺激を楽しむ：野球部OB会での語らいや趣味の活動など、人との会話が前頭前野を強く刺激する",
-          "生活習慣病と聴力のケア：高血圧・糖尿病の管理と、耳が遠くなった際の早めの補聴器活用が認知症リスクを大幅に下げる"
-        ],
-        actionPoint: "寝る1時間前はスマホや強い画面の光を控え、日中はウォーキングと仲間との会話を楽しみましょう。"
-      },
-      {
-        id: "art-6",
-        category: "医療制度・予防",
-        title: "BSフジ『プライムニュース』要約：高齢者医療費の3割負担拡大と「攻めの予防」",
-        source: "NotebookLM要約 / BSフジ『プライムニュース』",
-        date: "社会保障・医療制度",
-        lead: "現役世代の社会保険料軽減と超高齢社会を見据え、年齢一律ではなく所得や医療リスクに応じた窓口負担（3割負担の対象拡大や金融所得の反映）の議論が進んでいます。制度変化に備える最大の防衛策は、日々の予防習慣による「攻めの予防」です。",
-        paragraphs: [
-          "BSフジ『プライムニュース』の特集では、医療費の膨張と現役世代の負担増を背景に、70歳以上の窓口負担（現在原則2割・現役並み所得者3割）について、年齢ではなく負担能力や医療リスクに応じた見直しの議論（3割負担対象の拡大や、金融所得の反映など）が詳しく取り上げられました。",
-          "医療制度が変化していく時代において、私たちシニア世代が健康と家計の両方を守る最も確実な方法は、病気になってから高額な治療を受けるのではなく、早期発見・早期治療と毎日の運動・食事管理によって健康寿命を延ばす『攻めの予防』を実践することです。"
-        ],
-        listTitle: "制度改革の時代を賢く生き抜く「攻めの予防」3つの行動",
-        bullets: [
-          "1. 定期健診・がん検診の徹底：年1回の健診で小さな異変を早期発見・早期治療し、入院や重症化を未然に防ぐ",
-          "2. 毎日のウォーキングと筋力維持：足腰を鍛え血糖・血圧を安定させることで、通院や薬に頼りすぎない体を作る",
-          "3. 健康寿命の延伸が社会貢献につながる：一人ひとりが元気で自立した生活を送ることが、医療費全体の抑制と次世代への支援になる"
-        ],
-        actionPoint: "年1回の特定健診・がん検診を必ず受診し、「悪くなってから治す」から「悪くならない体を作る（攻めの予防）」へ意識を切り替えましょう。"
-      }
-    ];
+  function filterCategory(cat) {
+    activeCategory = cat;
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-cat') === cat);
+    });
+    applyFilters();
+  }
 
-    let articles = [];
-    let currentCategory = "すべて";
-    let searchQuery = "";
-    let isLargeFont = false;
-    let expandedState = {};
+  function applyFilters() {
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    const cards = document.querySelectorAll('.card');
+    let visibleCount = 0;
 
-    document.addEventListener("DOMContentLoaded", function () {
-      articles = JSON.parse(JSON.stringify(INITIAL_ARTICLES));
-      articles.forEach(function (art) {
-        expandedState[art.id] = true;
-      });
-      renderCategoryTabs();
-      renderArticles();
+    cards.forEach(card => {
+      const cat = card.getAttribute('data-category');
+      const matchCat = (activeCategory === 'all') || (cat === activeCategory);
+      const matchText = !query || card.innerText.toLowerCase().includes(query);
+      const show = matchCat && matchText;
+      card.classList.toggle('hidden', !show);
+      if (show) visibleCount++;
     });
 
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    document.getElementById('resultCount').textContent = `表示中：${visibleCount} 件（全 ${cards.length} 件）`;
+  }
 
-    function toggleFontSize() {
-      isLargeFont = !isLargeFont;
-      const root = document.documentElement;
-      const label = document.getElementById("font-toggle-label");
+  function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    applyFilters();
+  }
 
-      if (isLargeFont) {
-        root.style.setProperty("--base-font-size", "21px");
-        label.textContent = "文字の大きさ：大きく（拡大中）";
-        showToast("文字サイズを「大きく（21px）」に変更しました");
+  function toggleCard(btn) {
+    const card = btn.closest('.card');
+    const details = card.querySelector('.details');
+    const collapsed = details.classList.toggle('collapsed');
+    btn.textContent = collapsed ? '詳細をすべて読む ▼' : '詳細を閉じる ▲';
+  }
+
+  function setAllDetails(openAll) {
+    document.querySelectorAll('.card').forEach(card => {
+      const details = card.querySelector('.details');
+      const btn = card.querySelector('.btn-toggle');
+      if (openAll) {
+        details.classList.remove('collapsed');
+        btn.textContent = '詳細を閉じる ▲';
       } else {
-        root.style.setProperty("--base-font-size", "17px");
-        label.textContent = "文字の大きさ：標準";
-        showToast("文字サイズを「標準（17px）」に戻しました");
-      }
-    }
-
-    function renderCategoryTabs() {
-      const container = document.getElementById("category-tabs");
-      container.innerHTML = "";
-
-      CATEGORIES.forEach(function (cat) {
-        const isSelected = currentCategory === cat;
-        const count = cat === "すべて"
-          ? articles.length
-          : articles.filter(function (a) { return a.category === cat; }).length;
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-selected", isSelected ? "true" : "false");
-        btn.onclick = function () { selectCategory(cat); };
-
-        btn.className = isSelected
-          ? "bg-forest-800 text-white font-bold px-4 py-2.5 rounded-xl shadow-sm border-2 border-forest-800 transition flex items-center gap-2"
-          : "bg-cream-50 hover:bg-forest-50 text-forest-900 font-bold px-4 py-2.5 rounded-xl border-2 border-cream-200 hover:border-forest-600 transition flex items-center gap-2";
-
-        btn.innerHTML =
-          "<span>" + escapeHTML(cat) + "</span>" +
-          '<span class="text-xs px-2 py-0.5 rounded-full ' +
-          (isSelected ? "bg-forest-600 text-white" : "bg-cream-200 text-gray-800") +
-          '">' + count + "</span>";
-
-        container.appendChild(btn);
-      });
-    }
-
-    function selectCategory(category) {
-      currentCategory = category;
-      renderCategoryTabs();
-      renderArticles();
-    }
-
-    function handleSearch(value) {
-      searchQuery = value.trim().toLowerCase();
-      const clearBtn = document.getElementById("clear-search-btn");
-      if (searchQuery.length > 0) {
-        clearBtn.classList.remove("hidden");
-      } else {
-        clearBtn.classList.add("hidden");
-      }
-      renderArticles();
-    }
-
-    function clearSearch() {
-      const input = document.getElementById("search-input");
-      input.value = "";
-      handleSearch("");
-      input.focus();
-    }
-
-    function resetFilters() {
-      currentCategory = "すべて";
-      clearSearch();
-      renderCategoryTabs();
-      renderArticles();
-    }
-
-    function getCategoryBadgeStyle(category) {
-      switch (category) {
-        case "運動・ウォーキング":
-          return "bg-emerald-100 text-emerald-900 border-emerald-300";
-        case "認知症・脳の健康":
-          return "bg-sky-100 text-sky-900 border-sky-300";
-        case "食事・長寿科学":
-          return "bg-amber-100 text-amber-900 border-amber-300";
-        case "医療制度・予防":
-          return "bg-rose-100 text-rose-900 border-rose-300";
-        default:
-          return "bg-forest-100 text-forest-900 border-forest-300";
-      }
-    }
-
-    function renderArticles() {
-      const container = document.getElementById("articles-container");
-      const emptyState = document.getElementById("empty-state");
-      const resultCount = document.getElementById("result-count");
-
-      const filtered = articles.filter(function (art) {
-        const matchCategory = currentCategory === "すべて" || art.category === currentCategory;
-        if (!matchCategory) return false;
-
-        if (!searchQuery) return true;
-
-        const searchableText = [
-          art.title,
-          art.category,
-          art.source,
-          art.lead
-        ]
-          .concat(art.paragraphs || [])
-          .concat(art.bullets || [])
-          .concat([art.actionPoint || ""])
-          .join(" ")
-          .toLowerCase();
-
-        return searchableText.includes(searchQuery);
-      });
-
-      resultCount.textContent = currentCategory === "すべて" && !searchQuery
-        ? "全 " + filtered.length + " 件の記事を表示中"
-        : "絞り込み結果：" + filtered.length + " 件（全 " + articles.length + " 件中）";
-
-      container.innerHTML = "";
-
-      if (filtered.length === 0) {
-        emptyState.classList.remove("hidden");
-        return;
-      } else {
-        emptyState.classList.add("hidden");
-      }
-
-      filtered.forEach(function (art, idx) {
-        const isOpen = expandedState[art.id] !== false;
-        const badgeStyle = getCategoryBadgeStyle(art.category);
-
-        const card = document.createElement("article");
-        card.className = "article-card bg-white border-2 border-cream-200 rounded-2xl p-5 sm:p-8 shadow-sm hover:shadow-md transition";
-        card.id = art.id;
-
-        const paragraphsHTML = (art.paragraphs || [])
-          .map(function (p) {
-            return '<p class="text-gray-800 leading-relaxed mb-4">' + escapeHTML(p) + "</p>";
-          })
-          .join("");
-
-        let bulletsHTML = "";
-        if (art.bullets && art.bullets.length > 0) {
-          const listTitleHTML = art.listTitle
-            ? '<h4 class="font-bold text-forest-800 mb-3 text-base sm:text-lg flex items-center gap-2">' +
-              '<span class="w-2 h-5 bg-forest-700 rounded-full inline-block"></span>' +
-              escapeHTML(art.listTitle) +
-              "</h4>"
-            : "";
-
-          const itemsHTML = art.bullets
-            .map(function (b) {
-              return (
-                '<li class="flex items-start gap-2.5">' +
-                '<span class="text-forest-700 font-black mt-0.5 shrink-0">●</span>' +
-                "<span>" + escapeHTML(b) + "</span>" +
-                "</li>"
-              );
-            })
-            .join("");
-
-          bulletsHTML =
-            '<div class="bg-cream-50 border border-cream-200 rounded-xl p-4 sm:p-5 my-5">' +
-            listTitleHTML +
-            '<ul class="space-y-2.5 text-gray-800">' +
-            itemsHTML +
-            "</ul>" +
-            "</div>";
-        }
-
-        let actionHTML = "";
-        if (art.actionPoint) {
-          actionHTML =
-            '<div class="bg-forest-50 border-l-4 border-forest-700 rounded-r-xl p-4 sm:p-5 mt-5">' +
-            '<div class="flex items-center gap-2 font-black text-forest-800 mb-1">' +
-            '<svg class="w-5 h-5 text-forest-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">' +
-            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>' +
-            "</svg>" +
-            "<span>今日からの実践ポイント</span>" +
-            "</div>" +
-            '<p class="text-forest-900 font-medium">' + escapeHTML(art.actionPoint) + "</p>" +
-            "</div>";
-        }
-
-        const dateBadgeHTML = art.date
-          ? '<span class="text-sm font-bold text-gray-500">' + escapeHTML(art.date) + "</span>"
-          : "";
-
-        card.innerHTML =
-          '<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
-          '<div class="flex flex-wrap items-center gap-2">' +
-          '<span class="inline-block px-3.5 py-1 rounded-full text-sm font-bold border ' + badgeStyle + '">' +
-          escapeHTML(art.category) +
-          "</span>" +
-          '<span class="inline-block bg-cream-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium border border-cream-200">' +
-          escapeHTML(art.source) +
-          "</span>" +
-          "</div>" +
-          dateBadgeHTML +
-          "</div>" +
-          '<h3 class="text-xl sm:text-2xl font-black text-forest-900 leading-snug mb-3">' +
-          escapeHTML(art.title) +
-          "</h3>" +
-          '<p class="text-gray-800 font-bold bg-cream-50/80 p-4 rounded-xl border border-cream-200/80 mb-4">' +
-          escapeHTML(art.lead) +
-          "</p>" +
-          '<div id="details-' + art.id + '" class="article-details ' + (isOpen ? "block" : "hidden") + ' pt-1">' +
-          paragraphsHTML +
-          bulletsHTML +
-          actionHTML +
-          "</div>" +
-          '<div class="no-print mt-5 pt-4 border-t border-cream-200 flex items-center justify-between">' +
-          '<span class="text-sm text-gray-500 font-medium">記事 No.' + (idx + 1) + "</span>" +
-          '<button type="button" onclick="toggleArticle(\'' + art.id + '\')" aria-expanded="' + isOpen + '" class="bg-forest-50 hover:bg-forest-100 text-forest-800 font-bold px-4 py-2 rounded-xl border border-forest-700/30 transition flex items-center gap-1.5">' +
-          "<span>" + (isOpen ? "詳細を閉じる ▲" : "詳細をすべて読む ▼") + "</span>" +
-          "</button>" +
-          "</div>";
-
-        container.appendChild(card);
-      });
-    }
-
-    function toggleArticle(id) {
-      expandedState[id] = expandedState[id] === false ? true : false;
-      renderArticles();
-    }
-
-    function toggleAllArticles(openAll) {
-      articles.forEach(function (art) {
-        expandedState[art.id] = openAll;
-      });
-      renderArticles();
-      showToast(openAll ? "すべての記事を詳細表示にしました" : "すべての記事をコンパクト表示にしました");
-    }
-
-    function openEditorModal() {
-      const modal = document.getElementById("editor-modal");
-      modal.classList.remove("hidden");
-      document.body.classList.add("overflow-hidden");
-    }
-
-    function closeEditorModal() {
-      const modal = document.getElementById("editor-modal");
-      modal.classList.add("hidden");
-      document.body.classList.remove("overflow-hidden");
-    }
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        const modal = document.getElementById("editor-modal");
-        if (!modal.classList.contains("hidden")) {
-          closeEditorModal();
-        }
+        details.classList.add('collapsed');
+        btn.textContent = '詳細をすべて読む ▼';
       }
     });
+  }
 
-    document.getElementById("editor-modal").addEventListener("click", function (e) {
-      if (e.target.id === "editor-modal") {
-        closeEditorModal();
-      }
-    });
-
-    function handleAddArticle(event) {
-      event.preventDefault();
-
-      const title = document.getElementById("new-title").value.trim();
-      const category = document.getElementById("new-category").value;
-      const source = document.getElementById("new-source").value.trim();
-      const date = document.getElementById("new-date").value.trim() || "追加メモ";
-      const summaryRaw = document.getElementById("new-summary").value.trim();
-      const pointsRaw = document.getElementById("new-points").value.trim();
-      const actionPoint = document.getElementById("new-action").value.trim();
-
-      if (!title || !source || !summaryRaw) return;
-
-      const summaryLines = summaryRaw
-        .split(/\r?\n/)
-        .map(function (line) { return line.trim(); })
-        .filter(Boolean);
-
-      const lead = summaryLines[0];
-      const paragraphs = summaryLines.slice(1);
-
-      const bullets = pointsRaw
-        ? pointsRaw.split(/\r?\n/).map(function (line) { return line.trim(); }).filter(Boolean)
-        : [];
-
-      const newArticle = {
-        id: "art-" + Date.now(),
-        category: category,
-        title: title,
-        source: source,
-        date: date,
-        lead: lead,
-        paragraphs: paragraphs,
-        listTitle: bullets.length > 0 ? "重要ポイントまとめ" : "",
-        bullets: bullets,
-        actionPoint: actionPoint
-      };
-
-      articles.unshift(newArticle);
-      expandedState[newArticle.id] = true;
-
-      document.getElementById("add-article-form").reset();
-      currentCategory = "すべて";
-      renderCategoryTabs();
-      renderArticles();
-
-      showToast("新しい要約記事を一覧に追加しました！");
-    }
-
-    // Safely build a clean standalone HTML file without literal closing script/html tags
-    function buildUpdatedStandaloneHTML() {
-      const docClone = document.documentElement.cloneNode(true);
-
-      const modalClone = docClone.querySelector("#editor-modal");
-      if (modalClone) modalClone.classList.add("hidden");
-
-      const toastClone = docClone.querySelector("#toast");
-      if (toastClone) toastClone.classList.add("hidden");
-
-      const bodyClone = docClone.querySelector("body");
-      if (bodyClone) bodyClone.classList.remove("overflow-hidden");
-
-      const articlesContainerClone = docClone.querySelector("#articles-container");
-      if (articlesContainerClone) articlesContainerClone.innerHTML = "";
-
-      const tabsContainerClone = docClone.querySelector("#category-tabs");
-      if (tabsContainerClone) tabsContainerClone.innerHTML = "";
-
-      const bufferClone = docClone.querySelector("#export-buffer");
-      if (bufferClone) bufferClone.value = "";
-
-      // Escape '<' inside serialized JSON so no closing script tag can ever break HTML parsing
-      const safeArticlesJson = JSON.stringify(articles, null, 2).replace(/</g, "\\u003c");
-
-      const scripts = docClone.querySelectorAll("script");
-      const appScript = scripts[scripts.length - 1];
-      if (appScript) {
-        appScript.textContent = appScript.textContent.replace(
-          /const INITIAL_ARTICLES = \[[\s\S]*?\n    \];/,
-          "const INITIAL_ARTICLES = " + safeArticlesJson + ";"
-        );
-      }
-
-      return "<!DOCTYPE html>\n" + docClone.outerHTML;
-    }
-
-    function downloadStandaloneHTML() {
-      try {
-        const htmlContent = buildUpdatedStandaloneHTML();
-        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "index.html";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-
-        showToast("更新済みの index.html をダウンロードしました！");
-      } catch (err) {
-        console.error(err);
-        showToast("ダウンロード中にエラーが発生しました。コピー機能をお試しください。");
-      }
-    }
-
-    function copyStandaloneHTML() {
-      try {
-        const htmlContent = buildUpdatedStandaloneHTML();
-        const buffer = document.getElementById("export-buffer");
-        buffer.value = htmlContent;
-        buffer.classList.remove("sr-only");
-        buffer.select();
-        buffer.setSelectionRange(0, buffer.value.length);
-
-        const success = document.execCommand("copy");
-        buffer.classList.add("sr-only");
-
-        if (success) {
-          showToast("更新済みのHTMLコードをコピーしました！");
-        } else {
-          showToast("コピーに失敗しました。ダウンロードボタンをご利用ください。");
-        }
-      } catch (err) {
-        console.error(err);
-        showToast("コピーに失敗しました。ダウンロードボタンをご利用ください。");
-      }
-    }
-
-    function escapeHTML(str) {
-      if (!str) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    let toastTimeout = null;
-    function showToast(message) {
-      const toast = document.getElementById("toast");
-      const msgEl = document.getElementById("toast-message");
-      msgEl.textContent = message;
-
-      toast.classList.remove("hidden");
-      requestAnimationFrame(function () {
-        toast.classList.remove("translate-y-4", "opacity-0");
-      });
-
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(function () {
-        toast.classList.add("translate-y-4", "opacity-0");
-        setTimeout(function () {
-          toast.classList.add("hidden");
-        }, 300);
-      }, 3500);
-    }
-  </script>
+  function toggleFontSize() {
+    isLarge = !isLarge;
+    document.documentElement.style.setProperty('--base-font-size', isLarge ? '21px' : '17px');
+    document.getElementById('fontBtn').textContent = isLarge ? '文字の大きさ：大きく（拡大中）' : '文字の大きさ：標準';
+  }
+</script>
 </body>
 </html>
-```
